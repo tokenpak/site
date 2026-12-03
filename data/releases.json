@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.31.1",
+    "published_at": "2026-12-02T22:35:36Z",
+    "title": "TokenPak v1.31.1",
+    "summary": "### Fixed",
+    "body_markdown": "\n### Fixed\n\n- Spend Guard no longer blocks sessions on images it miscounted. It counted an\n  image's encoded bytes as text, so a session with a few screenshots was\n  projected at several times the size the provider reported and could be\n  blocked far below its limits. Images are now estimated from their dimensions\n  with the provider's formula, and later estimates in a session start from the\n  usage the provider reported for the previous request. (#369)\n- Spend Guard approvals no longer strand a session. A TIP directive in the\n  latest user turn releases the held request. Turns that carry only tool\n  results or notifications keep the hold without using up your reply. A late\n  \"yes\" approves the current request within the allowed growth instead of\n  replaying an expired one. 15-minute and session grants keep the scope you\n  gave them; a bare \"yes\" still approves one request. No approval crosses the\n  context window, a breached rolling cap or the session cap, and hard stops are\n  unchanged. (#369)\n- The companion status-line writer stops using CPU while a session is idle. It\n  backs off while its inputs are unchanged, bounds its cache cleanup, and exits\n  when its session ends or stays inactive. (#368)\n- The Windows launchers for Claude and Codex ship in the package. They existed\n  only as local patches, so a reinstall or upgrade removed the entry point\n  Windows sessions start through. Each starts the local proxy on the\n  configured port when it is not healthy and exits non-zero if it still is\n  not. (#370)\n- Every launcher, Claude and Codex on Windows, Linux and macOS, now routes\n  through the same configured proxy address: `TOKENPAK_PROXY_URL`, else\n  `TOKENPAK_PORT` on `127.0.0.1`, else the default port. The Windows Codex\n  launcher ignored `TOKENPAK_PROXY_URL`, `tokenpak claude` ignored\n  `TOKENPAK_PORT`, and `tokenpak codex` used a fixed address. Launch health\n  probes take their timeout from `TOKENPAK_PROXY_PROBE_TIMEOUT_SECONDS` (each\n  launcher keeps its previous default) and are bounded in wall-clock time.\n  (#370)\n- The Codex session lease for your own Codex home no longer fails on Windows.\n  It called a POSIX-only permission function and compared POSIX permission\n  bits, which Windows does not have; both now apply only where the platform has\n  them. (#372)\n- The proxy no longer refuses all of a provider's traffic because several\n  sessions started at once. Claude Code opens each session with a one-token\n  check, and a refusal of that check counted toward the shared provider\n  breaker, so five session starts in a minute opened it. The first such check\n  from each identified client session is now counted separately instead: at\n  most once per session per hour, and at most 60 times per provider per hour.\n  Both bounds and the startup-check size are settings, listed with the other\n  breaker settings in `tokenpak/proxy/circuit_breaker.py`. A check without a\n  session identity, a repeat from the same session and every other request\n  count exactly as before. Session identities are held only as keyed digests,\n  the client still receives the provider's reply unchanged, and\n  `/circuit-breakers` reports the exempted checks. (#373)\n\n### Changed\n\n- `tokenpak claude` no longer starts Claude without the proxy when the proxy\n  does not answer. It used to probe once for one second and then start Claude\n  directly, with no spend guard or telemetry and no message. It now keeps\n  probing for up to `TOKENPAK_PROXY_WAIT_SECONDS` (default 10), then exits with\n  code 7 and one line that names the URL, `tokenpak start` and the override.\n  The wait holds however the proxy answers: each probe ends at its timeout or\n  at the end of the wait, whichever comes first, so a proxy that answers\n  slowly cannot extend it. Set `TOKENPAK_ALLOW_DIRECT=1` to start Claude\n  without the proxy; the banner then says so. An `ANTHROPIC_BASE_URL` you\n  export yourself is still used without waiting. `tokenpak claude` now exits\n  with the launcher's status instead of 0. (#371)\n- The default proxy address the launchers use is now `http://127.0.0.1:8766`,\n  the proxy's default listen address, instead of `http://localhost:8766`. Set\n  `TOKENPAK_PROXY_URL` to use another address. (#370, #371)\n\n### Compatibility\n\n- **If you run `tokenpak claude` without the proxy**, start it first with\n  `tokenpak start`, or set `TOKENPAK_ALLOW_DIRECT=1`.\n- The upgrade is package-only: no migration and no configuration change. To\n  roll back, install `tokenpak==1.31.0`.\n- The [official TokenPak docs](https://docs.tokenpak.ai/) list OSS 1.31.0 as\n  the exact supported version for Pro 0.6.1. Hosts with Pro stay\n  on 1.31.0 until a Pro release that accepts 1.31.1 is published; upgrade the\n  pair together. See the [1.31.1 release log](docs/release-log/v1.31.1.md).\n- All 4,925 public API symbols from 1.31.0 are preserved, including\n  `tokenpak.status.worker.valid_session`. (#377)\n\n### Security\n\n- The development lockfile pins NLTK 3.10.4, the first version listed as\n  patched for [GHSA-8mgp-746c-j5xp](https://github.com/advisories/GHSA-8mgp-746c-j5xp).\n",
+    "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
+    "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.31.1",
+    "pypi_url": "https://pypi.org/project/tokenpak/1.31.1/",
+    "prerelease": false,
+    "latest": true
+  },
+  {
     "version": "1.31.0",
     "published_at": "2026-10-09T17:44:49Z",
     "title": "TokenPak v1.31.0",
@@ -9,7 +21,7 @@
     "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.31.0",
     "pypi_url": "https://pypi.org/project/tokenpak/1.31.0/",
     "prerelease": false,
-    "latest": true
+    "latest": false
   },
   {
     "version": "1.30.3",
@@ -584,18 +596,6 @@
     "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
     "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.5.5",
     "pypi_url": "https://pypi.org/project/tokenpak/1.5.5/",
-    "prerelease": false,
-    "latest": false
-  },
-  {
-    "version": "1.5.4",
-    "published_at": "2026-05-09T14:52:07Z",
-    "title": "TokenPak v1.5.4",
-    "summary": "Release v1.5.4",
-    "body_markdown": "Release v1.5.4\n\n## Installation\n\n```bash\npip install tokenpak==1.5.4\n```\n\n## What's New\n\nSee [CHANGELOG.md](https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md) for details.\n\n## Checksums\n\n```\na3344eb45ea0033d131b5442ba35bf2f46d4a0975e384b08117676996cfba147  tokenpak-1.5.4-py3-none-any.whl\n0fdaf70ceed321174210c0661af8e2ab5d8a0832341b03071cb0bb820d22cd87  tokenpak-1.5.4.tar.gz\n```\n\n",
-    "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
-    "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.5.4",
-    "pypi_url": "https://pypi.org/project/tokenpak/1.5.4/",
     "prerelease": false,
     "latest": false
   }
