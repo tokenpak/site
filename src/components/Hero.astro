@@ -8,7 +8,7 @@ interface Props {
 
 const {
   tagline = 'Know how far your agent can go.',
-  lede = 'TokenPak is a local proxy for coding agents that records each request and shows how far the session can go: measured usage, estimated cost, burn and runway.',
+  lede = 'TokenPak is a local proxy for Claude Code and Codex: prompt-cache forensics, calibrated token spend and time forecasting, pre-send Spend Guard circuit breakers, and cache-safe ICA context packs.',
 } = Astro.props;
 ---
 <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-12">
@@ -37,9 +37,10 @@ const {
     <dl class="rounded-card border border-tp-rule p-6 bg-tp-paper">
       <dt class="text-caption text-tp-mute uppercase tracking-wide">Today</dt>
       <dd class="mt-1 text-small text-tp-ink">
-        Request records and receipts, a session trip computer whose forecasts
-        are ranges, not guarantees, and appear only once a model has enough
-        local history, Spend Guard limits and explicit context tools.
+        Prompt-cache forensics (<code>tokenpak cache-audit</code>), calibrated
+        per-request and session token/time forecasts (ranges from your own
+        history, never guessed), pre-send Spend Guard limits, and cache-safe
+        ICA context packs.
       </dd>
       <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">Planned</dt>
       <dd class="mt-1 text-small text-tp-ink">
