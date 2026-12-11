@@ -1,21 +1,12 @@
 ---
-/*
- * Diagram A — request flow (literal). Render rules:
- *   - Linear flow: Raw context -> Packing Station -> Route -> Send -> Provider -> Receipt.
- *   - "Reuse" (PAKs) is a FEED into the Packing Station, NOT a stage on the line.
- *   - "Guard" (Gatehouse) is a side-channel OVERLAY before Send, never an inline
- *     box between two stages.
- *   - "Dispatch" does NOT appear in this per-request flow.
- * Static, no motion.
- */
-const stages = ['Raw context', 'Packing Station', 'Route', 'Send', 'Provider', 'Receipt'];
+const stages = ['Agent turn', 'Spend Guard & Reroute', 'Byte-preserved send', 'Provider', 'Flight recorder & audit'];
 ---
 <figure
   class="rounded-card border border-tp-rule bg-tp-paper p-6"
   role="group"
-  aria-label="Conceptual request flow. Packing is an explicit context operation; the default proxy preserves conversation turns. Requests go to the configured provider and available usage is recorded. Companion vault recall and planned Pak reuse are separate; configured guards apply before Send."
+  aria-label="Request flow through the local TokenPak proxy: each agent turn passes Spend Guard and Session Reroute checks, forwards byte-preserved to your provider so prompt caches stay intact, and records telemetry into the local SQLite flight recorder."
 >
-  <figcaption class="text-small text-tp-mute mb-4">Conceptual request flow — packing is optional; default conversation turns remain intact</figcaption>
+  <figcaption class="text-small text-tp-mute mb-4">Request flow — byte-preserved passthrough keeps provider prompt caches intact</figcaption>
 
   <!-- main linear line -->
   <ol class="flex flex-wrap items-center gap-2 list-none p-0 m-0">
@@ -34,13 +25,14 @@ const stages = ['Raw context', 'Packing Station', 'Route', 'Send', 'Provider', '
   <!-- side-channel feeds / overlays -->
   <div class="mt-4 grid gap-3 sm:grid-cols-2">
     <p class="text-small text-tp-mute m-0">
-      <span class="font-semibold text-tp-ink">Reuse feed:</span> Today the companion
-      path uses BM25 vault recall; the planned Pak reuse path feeds the Packing
-      Station so context can be reused instead of rebuilt.
+      <span class="font-semibold text-tp-ink">TIP Spine (Handoff &amp; Vault Paks):</span> When
+      Session Reroute recommends a fresh start, TokenPak generates a compact TIP-1.x Handoff Pak
+      (<code>seed_prompt</code> + <code>.pak.json</code>) and supports lazy <code>ctx://</code> pulls.
     </p>
     <p class="text-small text-tp-mute m-0">
-      <span class="font-semibold text-tp-ink">Gatehouse (Guard):</span> Spend Guard
-      limits are checked as a side-channel overlay before Send.
+      <span class="font-semibold text-tp-ink">Pre-send circuit breakers:</span> Spend Guard and
+      opt-in Session Reroute enforce limits before provider send with HTTP 402 and inline
+      <code>[TIP: ...]</code> release directives.
     </p>
   </div>
 </figure>

@@ -7,7 +7,6 @@ import ReleaseCard from '../components/ReleaseCard.astro';
 import { latestRelease } from '../lib/releases';
 import DocLinkCard from '../components/DocLinkCard.astro';
 import { docsLinks } from '../lib/docs-links';
-import { config } from '../lib/config';
 import DiagramRequestFlow from '../components/DiagramRequestFlow.astro';
 import DiagramWhereItFits from '../components/DiagramWhereItFits.astro';
 
@@ -16,31 +15,49 @@ const featuredDocs = docsLinks.slice(0, 3);
 
 // Six-card capability grid. Render as a grid, NEVER an arrow pipeline.
 const pillars = [
-  { title: 'Pack',     body: 'Explicit context tools can reduce eligible content. The default proxy preserves conversation turns and can report zero tokens saved.' },
-  { title: 'Route',    body: 'Configure routing policies and inspect observe-mode records. Automatic model changes and fallback enforcement are not active by default.' },
-  { title: 'Reuse',    body: 'Use local vault recall and read-only Pak inspection. Broader Pak reuse is a separate capability with its own availability requirements.' },
-  { title: 'Guard',    body: "Spend Guard checks each proxied request before it is sent and holds one that would exceed a limit. By default the limit is the model's context window; dollar and rolling session caps are opt-in." },
-  { title: 'Dispatch', body: 'Inspect scoped workflows, routing decisions and a local run ledger. Packaged alpha with optional dependencies; live station execution and delivery receipts remain unfinished.' },
-  { title: 'Receipt',  body: 'Inspect locally recorded request receipts: observed usage and available cost attribution. Missing coverage remains visible; a receipt can truthfully report zero tokens saved.' },
+  {
+    title: 'Session Reroute',
+    body: 'Computes continue-vs-cold-start break-even economics across warm caches, expired 1.25x TTL rewrites, and off-topic pivots — generating a compact TIP Handoff Pak in advise or enforce (HTTP 402) mode.',
+  },
+  {
+    title: 'Spend Guard',
+    body: "Pre-send circuit breaker that stops runaway token spikes and rolling session drain before the provider call, returning HTTP 402 with inline [TIP: allow=once max=$X] release.",
+  },
+  {
+    title: 'Cache Forensics',
+    body: 'tokenpak cache-audit reads local telemetry to expose prompt-cache hit rates, net provider cache savings vs. write overhead, median TTFB, and the exact event that busted your cached prefix.',
+  },
+  {
+    title: 'Forecasting',
+    body: 'Empirical-Bayes p50/p90 output token, cost, TTFB, and duration bands blended from your own history (/v1/messages/forecast), plus split-conformal session runway in Claude Code and Codex.',
+  },
+  {
+    title: 'TIP Spine',
+    body: 'Portable, local-first TIP-1.x Knowledge Paks (Handoff Paks, Vault Paks), lazy content-addressed ctx:// chunks, and semantic vault search so context moves cleanly across sessions.',
+  },
+  {
+    title: 'Flight Recorder',
+    body: 'Every request logged locally in SQLite (monitor.db) with causal attribution — separating provider prompt-cache reuse from optional explicit context compaction.',
+  },
 ];
 
-// "Where TokenPak fits" — 3-row comparison. Observability row uses the interim
-// safe wording (no integration arrow); MCP row uses "composes with".
 const fitsRows = [
-  { type: 'Gateways / routers',     overlap: 'routing',                    adds: 'explicit context tools + local request records',                together: 'Run both.' },
-  { type: 'Observability tools',    overlap: 'measurement',                adds: 'explicit context tools + local attribution records',    together: 'Run both.' },
-  { type: 'MCP-based workflows',    overlap: 'ecosystem coordination',     adds: 'a semantic contract (TIP) for packing, routing, cost, telemetry', together: 'Composes.' },
+  { type: 'Gateways / routers',  overlap: 'routing',                adds: 'Session Reroute, Spend Guard, cache forensics, and local TIP Paks', together: 'Run both.' },
+  { type: 'Observability tools', overlap: 'measurement',            adds: 'pre-send circuit breakers, continue-vs-cold-start economics, and local flight recorder', together: 'Run both.' },
+  { type: 'MCP-based workflows', overlap: 'ecosystem coordination', adds: 'a semantic contract (TIP) for handoff Paks, spend controls, and causal telemetry', together: 'Composes.' },
 ];
 ---
-<BaseLayout title="TokenPak — the open logistics layer for AI context">
+<BaseLayout title="TokenPak — The TIP Control Plane for Coding Agents">
   <Hero />
 
   <!-- Narrative band -->
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>TokenPak doesn't replace your AI stack.</h2>
+    <h2>Keep prompt caches warm. Cut sessions before they bleed.</h2>
     <p class="mt-2 text-tp-mute">
-      It adds the missing logistics layer: packing, routing, reusable context,
-      guardrails, orchestration, and per-request records.
+      Long coding-agent threads fail quietly: an expired 5-minute cache triggers a 1.25x rewrite bomb,
+      an off-topic pivot drags 100k stale tokens into every turn, or a runaway tool loop burns through
+      your budget before you notice. TokenPak puts pre-send economics, cache forensics, and TIP Handoff
+      Paks directly on your local proxy path.
     </p>
   </section>
 
@@ -55,7 +72,10 @@ const fitsRows = [
   <!-- Diagram A — request flow -->
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>How a request flows</h2>
-    <p class="mt-2 text-tp-mute">The default path forwards conversation turns without shortening them. Explicit context tools and configured guards have separate roles.</p>
+    <p class="mt-2 text-tp-mute">
+      Default passthrough leaves conversation turns byte-identical so provider prompt caches stay intact,
+      while Spend Guard, Session Reroute, and local telemetry run on every turn.
+    </p>
     <div class="mt-6">
       <DiagramRequestFlow />
     </div>
@@ -65,7 +85,7 @@ const fitsRows = [
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>Where TokenPak fits</h2>
     <p class="mt-2 text-tp-mute">
-      TokenPak overlaps with tools you may already run — and adds a layer they
+      TokenPak overlaps with tools you may already run — and adds the local TIP control plane they
       don't. Run them together.
     </p>
 
@@ -107,14 +127,14 @@ const fitsRows = [
     </details>
   </section>
 
-  <!-- Savings posture (qualitative only — no numeric % on v1) -->
+  <!-- Honest measurement posture -->
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Savings</h2>
+    <h2>Measured, never guessed</h2>
     <p class="mt-2 text-tp-ink">
-      The default proxy preserves conversation turns and does not promise token
-      savings. Explicit compression tools can reduce eligible content. Provider
-      cache reuse is measured separately from product-attributed reduction;
-      inspect your recorded usage and its coverage before drawing conclusions.
+      Every forecast band is calibrated from your own local request ledger; models without enough
+      history report <code>learning</code>. Provider prompt-cache reuse is always reported separately
+      from optional explicit compaction, and Session Reroute prints the exact turn-by-turn break-even
+      curve before recommending a fresh session.
     </p>
   </section>
 
@@ -149,8 +169,8 @@ const fitsRows = [
   )}
 
   <CTASection
-    heading="Try it locally."
-    body="python -m pip install tokenpak && tokenpak setup --start — then point your AI client at the local proxy. No cloud component; credentials stay in your environment and provider flow."
+    heading="Run it locally."
+    body="uv tool install tokenpak && tokenpak serve --stats-footer — then launch Claude Code or Codex. No cloud relay; credentials stay in your environment."
     showPrimary={false}
   />
 </BaseLayout>

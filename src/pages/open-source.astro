@@ -6,54 +6,64 @@ import FeatureCard from '../components/FeatureCard.astro';
 import CTASection from '../components/CTASection.astro';
 import { config } from '../lib/config';
 
-// Pro-tier framing is parked; only OSS features that ship today are surfaced
-// here.
-const ossHighlights = [
-  { title: 'Context tools and request records', body: 'Explicit compression operations can reduce eligible content. The built-in Pak builder preserves conversation turns; byte-preserved routes report zero product-attributed reduction.' },
-  { title: 'Local proxy, no cloud',         body: 'Runs at 127.0.0.1. Byte-preserved passthrough; your prompts and credentials stay in your environment and the provider flow you already use.' },
-  { title: 'Client integrations',           body: 'Tested SDK adapters: OpenAI SDK, Anthropic SDK and LiteLLM. First-class integrations: Claude Code and Codex. Compatibility targets (not yet independently verified): Cursor, Cline, Continue and Aider.' },
-  { title: 'Savings Ledger + Spend Guard',  body: "Local telemetry store, A/B replay, 57 built-in compression recipes, semantic vault indexing, and Spend Guard, a pre-send circuit breaker that holds a request before it reaches the provider when it would exceed a limit. By default the limit is the model's context window; dollar and rolling caps are opt-in." },
+const highlights = [
+  {
+    title: 'Session Reroute + TIP Handoff Paks',
+    body: 'Evaluates continue-vs-cold-start break-even economics across warm caches, expired 1.25x TTL rewrites, and topic pivots — emitting compact TIP-1.x Handoff Paks in advise or enforce (HTTP 402) mode.',
+  },
+  {
+    title: 'Spend Guard + Cache Forensics',
+    body: "Pre-send circuit breaker that stops runaway requests before provider send (HTTP 402 + inline [TIP: allow=once max=$X] release), paired with tokenpak cache-audit to diagnose cache invalidations.",
+  },
+  {
+    title: 'Calibrated Forecasting + Local Flight Recorder',
+    body: 'Empirical-Bayes per-request output/cost/TTFB/duration bands (/v1/messages/forecast) and split-conformal session runway stored locally in SQLite (monitor.db) with zero cloud relay.',
+  },
+  {
+    title: 'First-Class Integrations & TIP Spine',
+    body: 'First-class Claude Code and Codex launchers, tested Anthropic SDK / OpenAI SDK / LiteLLM adapters, lazy ctx:// context store, semantic vault indexing, and optional cache-safe compression tools.',
+  },
 ];
 ---
-<BaseLayout title="Open source — TokenPak" description="TokenPak's OSS core is Apache 2.0 licensed. Install in one command.">
+<BaseLayout title="Open source — TokenPak" description="TokenPak is Apache 2.0 licensed and runs locally on 127.0.0.1. Install in one command.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Open source</p>
     <h1>TokenPak is open source.</h1>
     <p class="mt-4 text-body text-tp-ink max-w-prose">
-      The proxy, Prompt Packing engine, client integrations, local dashboard,
-      Savings Ledger, and Spend Guard are <strong>Apache 2.0 licensed</strong> and
-      run entirely on your machine. This page lists what ships today; anything
-      not yet verified is labeled as such.
+      The local proxy, Session Reroute engine, Spend Guard circuit breaker,
+      prompt-cache forensics, calibrated forecaster, TIP Pak spine, and client
+      integrations are <strong>Apache 2.0 licensed</strong> and run entirely on
+      your machine.
     </p>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-6">
     <h2>Install</h2>
     <div class="mt-4 grid grid-cols-1 gap-4">
-      <CodeBlock language="bash" title="pip">
-{`python -m pip install ${config.package_public}
-${config.package_public} setup --start`}
+      <CodeBlock language="bash" title="uv / pip">
+{`uv tool install ${config.package_public}
+${config.package_public} serve --stats-footer`}
       </CodeBlock>
     </div>
     <p class="mt-3 text-small text-tp-mute">
-      The setup wizard detects optional provider API keys, asks which
-      compression profile to use, and writes your configuration. With
-      <code class="font-mono">--start</code> it also starts the proxy on
-      <code class="font-mono">127.0.0.1:8766</code> (the default port); without
-      it, run <code class="font-mono">{config.package_public} start</code> later.
+      Or run <code class="font-mono">{config.package_public} setup --start</code> for the
+      guided setup wizard. The local proxy listens on
+      <code class="font-mono">127.0.0.1:8766</code> by default; connect Claude Code with
+      <code class="font-mono">{config.package_public} claude</code> or Codex with
+      <code class="font-mono">{config.package_public} codex</code>.
     </p>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>What's in the open-source core</h2>
+    <h2>What's included</h2>
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-      {ossHighlights.map((card) => <FeatureCard title={card.title} body={card.body} />)}
+      {highlights.map((card) => <FeatureCard title={card.title} body={card.body} />)}
     </div>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>What ships today</h2>
-    <p class="mt-2 text-tp-mute">Inventory of the open-source features in the current release.</p>
+    <p class="mt-2 text-tp-mute">Inventory of capabilities in the current release.</p>
     <div class="mt-6">
       <ComparisonTable />
     </div>
@@ -68,5 +78,5 @@ ${config.package_public} setup --start`}
     </ul>
   </section>
 
-  <CTASection heading="Ready to try it?" body={`${config.package_public} runs entirely on your machine. Nothing to sign up for.`} />
+  <CTASection heading="Ready to run it?" body={`${config.package_public} runs entirely on your machine. Nothing to sign up for.`} />
 </BaseLayout>
