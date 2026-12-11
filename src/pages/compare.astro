@@ -2,30 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { config } from '../lib/config';
 
-// This page makes no feature claims about other projects. It names the
-// categories TokenPak overlaps with and links each tool to its own
-// documentation. TokenPak's own statements are limited to what the
-// open-source package ships today.
-
 const diff = [
   {
-    title: 'Local-first',
+    title: 'Continue vs. cold-start Session Reroute',
     body:
-      'The proxy and request records run locally. Provider-bound prompts and credentials still travel to the provider you configure; TokenPak operates no cloud relay. See the privacy page for logging details.',
+      'Models warm cache reads, expired 1.25x TTL rewrite penalties, and off-topic topic pivots on every turn — emitting a compact TIP-1.x Handoff Pak automatically in advise or enforce (HTTP 402) mode.',
   },
   {
-    title: 'A reproducible fixture benchmark for explicit compression',
+    title: 'Pre-send Spend Guard & cache forensics',
     body:
-      'The headline benchmark exercises a fixed agent-style fixture (`make benchmark-headline`). Its reduction is not a default-proxy savings receipt; applicable CI paths select the benchmark.',
+      "Spend Guard stops runaway requests before they hit the provider (HTTP 402 with inline [TIP: allow=once max=$X] release). tokenpak cache-audit pinpoints the exact event that busted your cached prefix.",
   },
   {
-    title: 'Causal cost attribution + a pre-send circuit breaker',
+    title: 'Local-first with causal attribution',
     body:
-      "Savings attribution is causal — proxy-caused hits are never mixed with provider-side cache hits. Spend Guard holds a request that would exceed its limit before it reaches the provider and returns HTTP 402 with a release directive. By default the limit is the model's context window; dollar and rolling caps are opt-in.",
+      'Runs on 127.0.0.1 with zero cloud relay. Provider prompt-cache reuse is always reported separately from optional explicit compaction, and forecasts are calibrated from your own local SQLite history.',
   },
 ];
 
-// Each entry links to the project's own documentation.
 const overlaps = [
   {
     kind: 'Gateways and routers',
@@ -49,19 +43,20 @@ const overlaps = [
 ---
 <BaseLayout
   title="How TokenPak compares — TokenPak"
-  description="How TokenPak relates to LLM gateways and observability tools: where it overlaps with them, what it adds, and why you can run both."
+  description="How TokenPak relates to LLM gateways and observability tools: where it overlaps with them, what the local TIP control plane adds, and why you can run both."
 >
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Compare</p>
     <h1>How TokenPak compares.</h1>
     <p class="mt-6 text-body">
       TokenPak overlaps with gateways on routing and with observability tools on
-      measurement. It adds local request records, session economics and Spend
-      Guard, and runs beside them. Run both.
+      measurement. It adds local pre-send Spend Guard, automatic Session Reroute
+      with TIP Handoff Paks, prompt-cache forensics, and calibrated session runway —
+      and runs cleanly alongside both.
     </p>
     <p class="mt-4 text-small text-tp-mute">
-      This page does not compare features across projects. Each tool below links
-      to its own documentation, which is the place to check what it offers today.
+      This page does not make feature claims about other projects. Each tool below links
+      to its own documentation.
     </p>
   </section>
 
@@ -111,20 +106,16 @@ const overlaps = [
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Reproduce the headline benchmark</h2>
+    <h2>Test Session Reroute economics locally</h2>
     <p class="mt-2 text-body">
-      Run <code class="font-mono">make benchmark-headline</code> to inspect a fixed
-      agent-style fixture. This is an explicit benchmark, not evidence that the
-      default proxy shortens provider conversation turns. Clone the OSS repo and run:
+      Verify continue-vs-cold-start break-even math offline with zero API calls:
     </p>
-    <pre class="mt-4 rounded-card border border-tp-rule p-4 bg-tp-paper font-mono text-small overflow-x-auto" tabindex="0" role="region" aria-label="Quick-start commands"><code>git clone {config.github_repo}
-cd tokenpak
-make dev
-make benchmark-headline</code></pre>
+    <pre class="mt-4 rounded-card border border-tp-rule p-4 bg-tp-paper font-mono text-small overflow-x-auto" tabindex="0" role="region" aria-label="Quick-start commands"><code>uv tool install tokenpak
+tokenpak reroute simulate --history-tokens 80000 --cache expired
+tokenpak reroute simulate --history-tokens 95000 --cache warm --drift 0.85</code></pre>
     <p class="mt-4 text-small text-tp-mute">
-      The owning CI workflow selects this benchmark for applicable changed paths.
-      Its fixture measurements do not establish savings on your requests. Keep
-      observed provider cache reuse separate from TokenPak context reduction.
+      Or inspect your own live proxy sessions with <code class="font-mono">tokenpak cache-audit --hours 24</code>
+      and <code class="font-mono">tokenpak reroute status --hours 24</code>.
     </p>
   </section>
 

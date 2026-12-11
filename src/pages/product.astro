@@ -5,60 +5,57 @@ import ModuleCard from '../components/ModuleCard.astro';
 import CTASection from '../components/CTASection.astro';
 import { config } from '../lib/config';
 
-// Copy states only what the README and docs support. No invented framings.
-
 const capabilities = [
   {
-    title: 'Prompt Packing',
-    body: 'Explicit compression operations can reduce eligible content. The default proxy preserves conversation turns; byte-preserved routes report zero product-attributed reduction.',
+    title: 'Automatic Session Reroute',
+    body: 'Evaluates continue-vs-cold-start break-even economics on every turn across warm caches, expired 1.25x TTL rewrites, and off-topic pivots — generating a compact TIP-1.x Handoff Pak in advise or enforce (HTTP 402) mode.',
   },
   {
-    title: 'Model routing',
-    body: 'Routing policy configuration and observe-mode records. Automatic model changes and fallback enforcement are not active by default.',
+    title: 'Pre-Send Spend Guard',
+    body: "Stops runaway token spikes and rolling session drain before provider send with HTTP 402 and inline [TIP: allow=once max=$X] release. Context-window protection is on by default; dollar and session caps are opt-in.",
   },
   {
-    title: 'Caching',
-    body: 'Byte-preserved passthrough keeps provider-side cache hits intact. When TokenPak caches something itself it says so in the telemetry store — never mixed with provider cache hits.',
+    title: 'Prompt-Cache Forensics',
+    body: 'tokenpak cache-audit reads local telemetry to report prompt-cache hit rates, net provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation root causes.',
   },
   {
-    title: 'Savings Ledger',
-    body: 'Available request records are stored locally in SQLite; failed writes and missing usage remain coverage limitations. Savings are attributed by cause (Prompt Packing, cache hit) and origin (proxy vs. provider) — never conflated. Surfaces in the local dashboard and via tokenpak savings.',
+    title: 'Calibrated Forecasting & Flight Recorder',
+    body: 'Empirical-Bayes per-request cost, output token, TTFB, and duration bands (/v1/messages/forecast) plus split-conformal session runway — all backed by your local SQLite ledger (monitor.db) with causal attribution.',
   },
 ];
 
 const planes = [
   {
     label: 'Data plane',
-    title: 'The traffic path',
-    body: 'proxy/ + services/. Byte-level work: compression, cache, routing, wire-side telemetry. Every outbound request flows through here exactly once.',
+    title: 'Local proxy & pre-send control',
+    body: 'proxy/ + services/. Byte-preserved passthrough, Spend Guard, Session Reroute, wire-side telemetry, and optional cache-safe context tools.',
   },
   {
     label: 'Control plane',
-    title: 'Capability + diagnostics',
-    body: 'MCP over stdio. Tools such as session info and budget checks. No model requests flow on this plane — it only describes and observes.',
+    title: 'Diagnostics & MCP',
+    body: 'CLI, web dashboard, and MCP over stdio for session runway, cache audits, reroute checks, and budget status — zero extra provider tokens.',
   },
   {
     label: 'Semantic layer',
-    title: 'TIP-1.0 contracts',
-    body: 'Canonical headers, metadata fields, telemetry events, capability labels. TokenPak is the reference implementation of the TokenPak Integrity Protocol.',
+    title: 'TIP-1.0 spine',
+    body: 'Portable Knowledge Paks (Handoff Paks, Vault Paks), lazy ctx:// chunks, canonical headers, and telemetry contracts defined by the TokenPak Integrity Protocol.',
   },
 ];
 ---
-<BaseLayout title="Product — TokenPak" description="TokenPak is a local LLM proxy with request records and explicit context tools. Conversation turns are preserved by default.">
+<BaseLayout title="Product — TokenPak" description="TokenPak is the local TIP control plane for coding agents: automatic Session Reroute, pre-send Spend Guard, prompt-cache forensics, calibrated forecasting, and portable Paks.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Product overview</p>
-    <h1>A local LLM proxy with request records and explicit context tools.</h1>
+    <h1>The local TIP control plane for coding agents.</h1>
     <p class="mt-6 text-body">
-      TokenPak runs on <code class="font-mono">127.0.0.1</code> between your LLM client and the
-      model provider. The default proxy preserves conversation turns. Explicit
-      compression operations can reduce eligible content, while byte-preserved
-      requests report zero product-attributed reduction. The <strong>Savings
-      Ledger</strong> records available usage and attribution; missing coverage
-      remains a limitation.
+      TokenPak runs on <code class="font-mono">127.0.0.1</code> between Claude Code, Codex, or
+      your LLM SDK and your upstream provider. Default passthrough preserves conversation turns
+      byte-for-byte so provider prompt caches stay warm, while Spend Guard, automatic Session
+      Reroute, and local telemetry run on every turn.
     </p>
     <p class="mt-4 text-body">
-      Prompt Packing, routing policy, cache attribution and the Savings Ledger sit in the same
-      local layer. Routing policy is configuration and observe-mode records.
+      When a session's cache expires, drifts off-topic, or grows past its economic break-even point,
+      TokenPak calculates the exact continue-vs-cold-start curve and emits a compact
+      <strong>TIP Handoff Pak</strong> so you can start fresh without losing your work.
     </p>
   </section>
 
@@ -90,21 +87,21 @@ const planes = [
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">TokenPak</dt>
         <dd class="mt-2 text-small text-tp-ink">
-          The product — a local logistics layer for AI context that runs on your machine.
+          The local proxy, CLI, and control plane that runs on your machine.
         </dd>
       </div>
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">TIP</dt>
         <dd class="mt-2 text-small text-tp-ink">
-          TokenPak's semantic contract: it defines what the packing, routing, cost, and
-          telemetry fields mean, so results are consistent and portable.
+          The TokenPak Integrity Protocol — the semantic spine defining Portable Knowledge Paks,
+          pre-send directives (<code>[TIP: ...]</code>), routing, cost, and causal telemetry fields.
         </dd>
       </div>
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">MCP</dt>
         <dd class="mt-2 text-small text-tp-ink">
-          The Model Context Protocol. TokenPak is designed to compose with MCP-based
-          workflows — TIP adds the semantic layer that MCP doesn't define.
+          The Model Context Protocol. TokenPak composes with MCP-based workflows — TIP adds the
+          semantic contract for handoff Paks, spend guardrails, and session economics.
         </dd>
       </div>
     </dl>
@@ -113,18 +110,19 @@ const planes = [
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>Who it's for</h2>
     <p class="mt-2 text-body">
-      Developers and tech leads running long coding-agent sessions in Claude Code or Codex who
-      want to see what a session has used, what finishing will likely cost, and how far it can go.
+      Developers and teams running long coding-agent sessions in Claude Code, Codex, or custom SDK
+      pipelines who want to protect prompt caches, enforce pre-send spend limits, forecast session
+      runway, and know the exact turn to cold-start with a clean Handoff Pak.
     </p>
     <p class="mt-4 text-body">
-      First-class integrations: Claude Code and Codex. Tested adapters: the OpenAI SDK, the
-      Anthropic SDK and LiteLLM. Cursor, Cline, Continue and Aider are compatibility targets,
-      not yet verified. Details are on <a href="/open-source">the open-source page</a>.
+      First-class integrations: Claude Code and Codex. Tested adapters: Anthropic SDK, OpenAI SDK,
+      and LiteLLM. Cursor, Cline, Continue, and Aider are compatibility targets, not yet independently
+      verified. Details are on <a href="/open-source">the open-source page</a>.
     </p>
   </section>
 
   <CTASection
-    heading="Try it locally."
-    body={`python -m pip install ${config.package_public} && ${config.package_public} integrate claude-code --apply.`}
+    heading="Run it locally."
+    body={`uv tool install ${config.package_public} && ${config.package_public} serve --stats-footer.`}
   />
 </BaseLayout>

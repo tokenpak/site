@@ -4,14 +4,11 @@ import ModuleCard from '../components/ModuleCard.astro';
 import CTASection from '../components/CTASection.astro';
 import { config } from '../lib/config';
 
-// Copy states only what the README and docs support. No invented narrative;
-// no founder mythology.
-
 const surfaces = [
   {
     label: 'Package',
     title: 'tokenpak',
-    body: 'The Python package — proxy, companion, CLI, integrations. Published to PyPI; Apache 2.0. What a user installs.',
+    body: 'The Python package — local proxy, Spend Guard, Session Reroute, cache forensics, TIP Paks, CLI, and companion integrations. Published to PyPI under Apache-2.0.',
   },
   {
     label: 'Docs',
@@ -21,49 +18,48 @@ const surfaces = [
   {
     label: 'Registry',
     title: 'tokenpak/registry',
-    body: 'Machine-readable TIP-1.0 schemas, manifest schemas, capability catalog, adapter + plugin manifests. Published as tokenpak-tip-validator on PyPI.',
+    body: 'Machine-readable TIP-1.0 schemas, manifest schemas, capability catalog, and adapter manifests. Published as tokenpak-tip-validator on PyPI.',
   },
   {
     label: 'Site',
     title: 'tokenpak.ai',
-    body: 'This page — the public marketing surface. Astro static site; source in tokenpak/site.',
+    body: 'This page — the public overview surface. Astro static site; source in tokenpak/site.',
   },
 ];
 ---
-<BaseLayout title="About — TokenPak" description="Local request records and explicit context tools. The default proxy preserves conversation turns and does not promise token savings.">
+<BaseLayout title="About — TokenPak" description="Local TIP control plane for coding agents: Spend Guard, Session Reroute, prompt-cache forensics, calibrated forecasting, and portable Knowledge Paks.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">About</p>
-    <h1>Local request records and explicit context tools.</h1>
+    <h1>Pre-send economics and portable context for coding agents.</h1>
     <p class="mt-4 text-tp-mute text-small">
-      The default proxy preserves conversation turns. Explicit tools can reduce
-      eligible content; byte-preserved requests report zero product-attributed
-      reduction. Provider cache reuse is a separate measurement.
+      Byte-preserved passthrough by default keeps provider prompt caches warm. Spend Guard,
+      Session Reroute, cache forensics, and local forecasting run directly on <code>127.0.0.1</code>.
     </p>
     <p class="mt-6 text-body">
-      TokenPak is the local layer between a developer's LLM client and the provider.
-      It forwards requests and records available usage. Provider-bound prompts and
-      credentials still travel to the configured provider; TokenPak operates no cloud relay.
+      TokenPak is the local control plane between a developer's LLM client and the upstream
+      provider. Provider-bound prompts and credentials travel directly to the configured provider;
+      TokenPak operates no cloud relay.
     </p>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>Product identity</h2>
     <p class="mt-4 text-body">
-      <strong>TokenPak is a local LLM proxy with request records and explicit context tools.</strong>
-      The default forwarding path preserves conversation turns. Integration support
-      is tiered; see the tested SDK adapters, first-class integrations and compatibility
-      targets on the <a href="/open-source">open-source page</a>.
+      <strong>TokenPak is the TIP control plane for coding agents.</strong> It combines pre-send
+      Spend Guard circuit breakers, automatic continue-vs-cold-start Session Reroute with TIP
+      Handoff Paks, prompt-cache forensics (<code>tokenpak cache-audit</code>), and calibrated
+      session forecasting in one local proxy. See supported clients on the
+      <a href="/open-source">open-source page</a>.
     </p>
     <p class="mt-4 text-body">
-      <strong>Prompt Packing</strong> describes explicit context operations.
-      It does not mean that every proxy request is shortened. The <strong>Savings
-      Ledger</strong> records available usage and cache attribution; a request can
-      correctly show zero savings.
+      <strong>Causal telemetry, never conflated.</strong> Provider prompt-cache reuse is measured
+      separately from optional explicit context compaction, and every forecast band is derived from
+      your own local SQLite history (<code>monitor.db</code>).
     </p>
     <p class="mt-4 text-body">
-      <strong>Who it's for.</strong> Developers and tech leads running long coding-agent sessions
-      in Claude Code or Codex who want to see what a session has used, what finishing will likely
-      cost, and how far it can go.
+      <strong>Who it's for.</strong> Developers running long coding-agent sessions in Claude Code,
+      Codex, or SDK agents who want clear spend control, cache visibility, and automatic handoff
+      decisions when a thread goes stale or off-topic.
     </p>
   </section>
 
@@ -71,15 +67,15 @@ const surfaces = [
     <h2>TIP-1.0 — the TokenPak Integrity Protocol</h2>
     <p class="mt-4 text-body">
       TokenPak is the <strong>reference implementation</strong> of the TokenPak Integrity
-      Protocol, version 1.0 — a small specification that defines what TokenPak-compatible behavior
-      means: canonical headers, metadata fields, telemetry event schemas, capability labels,
-      manifest shapes. TIP is a profile/spec, not a transport; the normative text lives in the
-      docs repo and the machine-readable schemas live in the registry repo.
+      Protocol, version 1.0 — a compact specification defining Portable Knowledge Paks (Handoff,
+      Vault, Decision, Recall), canonical <code>[TIP: ...]</code> directives, wire headers,
+      telemetry schemas, and capability labels. TIP is a semantic contract, not a transport; the
+      normative text lives in the docs repo and machine-readable schemas live in the registry repo.
     </p>
     <p class="mt-4 text-body text-tp-mute">
-      TokenPak is designed to compose with <a href="https://modelcontextprotocol.io/">MCP (Model Context Protocol)</a>-based
-      workflows. MCP and TIP are different layers: MCP is a transport for tool and context
-      exchange; TIP is TokenPak's semantic contract for packing, routing, cost, and telemetry.
+      TokenPak composes cleanly with <a href="https://modelcontextprotocol.io/">MCP (Model Context Protocol)</a>
+      workflows. MCP handles tool and context transport; TIP defines the semantic contract for
+      portable Paks, spend guardrails, session rerouting, and causal telemetry.
     </p>
   </section>
 
@@ -96,5 +92,5 @@ const surfaces = [
     </p>
   </section>
 
-  <CTASection heading="Ready to try it?" body={`python -m pip install ${config.package_public}. See the documented integration tiers before configuring your client.`} />
+  <CTASection heading="Ready to run it?" body={`uv tool install ${config.package_public} — runs locally with your existing coding-agent workflow.`} />
 </BaseLayout>

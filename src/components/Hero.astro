@@ -7,14 +7,14 @@ interface Props {
 }
 
 const {
-  tagline = 'Know how far your agent can go.',
-  lede = 'TokenPak is a local proxy for Claude Code and Codex: prompt-cache forensics, calibrated token spend and time forecasting, pre-send Spend Guard circuit breakers, and cache-safe ICA context packs.',
+  tagline = 'Know how far your agent can go — and when to start fresh.',
+  lede = 'TokenPak is the local TIP control plane for Claude Code, Codex, and LLM SDKs: automatic Session Reroute with TIP Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache forensics, and calibrated spend & time forecasting.',
 } = Astro.props;
 ---
 <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-12">
   <div class="grid grid-cols-1 md:grid-cols-[2fr,1fr] gap-10 items-center">
     <div>
-      <p class="text-small text-tp-mute mb-2">TokenPak is the open logistics layer for AI context.</p>
+      <p class="text-small text-tp-mute mb-2">Built on the TokenPak Integrity Protocol (TIP).</p>
       <h1 class="text-display leading-tight text-balance">{tagline}</h1>
       <p class="mt-4 text-body text-tp-ink max-w-prose">{lede}</p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -32,21 +32,19 @@ const {
         </a>
       </div>
     </div>
-    {/* What ships today versus what is planned. The direction line (the
-        heading) is only ever shown next to this statement. */}
     <dl class="rounded-card border border-tp-rule p-6 bg-tp-paper">
-      <dt class="text-caption text-tp-mute uppercase tracking-wide">Today</dt>
+      <dt class="text-caption text-tp-mute uppercase tracking-wide">Ships today</dt>
       <dd class="mt-1 text-small text-tp-ink">
-        Prompt-cache forensics (<code>tokenpak cache-audit</code>), calibrated
-        per-request and session token/time forecasts (ranges from your own
-        history, never guessed), pre-send Spend Guard limits, and cache-safe
-        ICA context packs.
+        Automatic Session Reroute (<code>tokenpak reroute</code>) with TIP
+        Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache
+        forensics (<code>tokenpak cache-audit</code>), calibrated per-request
+        and session forecasts, and local-first TIP Paks.
       </dd>
-      <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">Planned</dt>
+      <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">By design</dt>
       <dd class="mt-1 text-small text-tp-ink">
-        Calibrated forecasts for more model and effort combinations, and
-        reroute recommendations once calibration evidence exists. Any
-        automation comes later, and separately gated.
+        Runs locally on <code>127.0.0.1</code> with no cloud relay. Default
+        passthrough preserves conversation turns byte-for-byte so provider
+        prompt caches stay intact.
       </dd>
     </dl>
   </div>
