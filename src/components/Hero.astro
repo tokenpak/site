@@ -8,7 +8,7 @@ interface Props {
 
 const {
   tagline = 'Know how far your agent can go — and when to start fresh.',
-  lede = 'TokenPak is the local TIP control plane for Claude Code, Codex, and LLM SDKs: automatic Session Reroute with TIP Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache forensics, and calibrated spend & time forecasting.',
+  lede = 'See what your coding agent is spending, how much context it reuses and when to hand work to a fresh session. TokenPak runs locally with Claude Code, Codex and Python.',
 } = Astro.props;
 ---
 <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-12">
@@ -19,10 +19,10 @@ const {
       <p class="mt-4 text-body text-tp-ink max-w-prose">{lede}</p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a
-          href={config.cta_urls.get_started}
+          href="#try-it"
           class="inline-flex items-center rounded-card bg-tp-accent px-5 py-3 font-semibold text-tp-ink no-underline"
         >
-          Get Started
+          Try the offline demo
         </a>
         <a
           href={config.cta_urls.view_on_github}
@@ -33,18 +33,14 @@ const {
       </div>
     </div>
     <dl class="rounded-card border border-tp-rule p-6 bg-tp-paper">
-      <dt class="text-caption text-tp-mute uppercase tracking-wide">Ships today</dt>
+      <dt class="text-caption text-tp-mute uppercase tracking-wide">Before a request</dt>
       <dd class="mt-1 text-small text-tp-ink">
-        Automatic Session Reroute (<code>tokenpak reroute</code>) with TIP
-        Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache
-        forensics (<code>tokenpak cache-audit</code>), calibrated per-request
-        and session forecasts, and local-first TIP Paks.
+        Set spending limits and review when a fresh session could cost less.
       </dd>
-      <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">By design</dt>
+      <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">After a request</dt>
       <dd class="mt-1 text-small text-tp-ink">
-        Runs locally on <code>127.0.0.1</code> with no cloud relay. Default
-        passthrough preserves conversation turns byte-for-byte so provider
-        prompt caches stay intact.
+        Inspect usage and cache activity on your machine. Live requests go to
+        your chosen provider. TokenPak adds no cloud relay.
       </dd>
     </dl>
   </div>

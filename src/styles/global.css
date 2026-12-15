@@ -115,3 +115,43 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Preserve readable link and text contrast when the visitor chooses a dark theme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  .bg-tp-paper {
+    background-color: var(--tp-charcoal);
+    background-color: color-mix(in srgb, var(--tp-charcoal) 95%, var(--tp-paper));
+  }
+
+  .border-tp-rule {
+    border-color: var(--tp-mute);
+    border-color: color-mix(in srgb, var(--tp-mute) 55%, var(--tp-charcoal));
+  }
+
+  .text-tp-ink {
+    color: var(--panel-ink);
+  }
+
+  .text-tp-mute {
+    color: var(--tp-rule);
+    color: color-mix(in srgb, var(--tp-mute) 36%, var(--tp-paper));
+  }
+
+  .bg-tp-accent.text-tp-ink,
+  .bg-tp-signal-value.text-tp-ink,
+  .bg-tp-warn.text-tp-ink {
+    color: var(--tp-ink);
+  }
+}
+
+/* Keep the logo readable on a light header and footer. */
+@media (prefers-color-scheme: light) {
+  [data-wordmark-accent] {
+    color: var(--tp-ink);
+    color: color-mix(in srgb, var(--tp-accent) 62%, var(--tp-ink));
+  }
+}

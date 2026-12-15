@@ -12,7 +12,7 @@ const stages = ['Agent turn', 'Spend Guard & Reroute', 'Byte-preserved send', 'P
   <ol class="flex flex-wrap items-center gap-2 list-none p-0 m-0">
     {stages.map((stage, i) => (
       <>
-        <li class="rounded-card border border-tp-rule px-3 py-2 text-small text-tp-ink bg-white whitespace-nowrap">
+        <li class="rounded-card border border-tp-rule px-3 py-2 text-small text-tp-ink bg-tp-paper whitespace-nowrap">
           {stage}
         </li>
         {i < stages.length - 1 && (

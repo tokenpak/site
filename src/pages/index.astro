@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import CodeBlock from '../components/CodeBlock.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import CTASection from '../components/CTASection.astro';
 import ReleaseCard from '../components/ReleaseCard.astro';
@@ -17,27 +18,27 @@ const featuredDocs = docsLinks.slice(0, 3);
 const pillars = [
   {
     title: 'Session Reroute',
-    body: 'Computes continue-vs-cold-start break-even economics across warm caches, expired 1.25x TTL rewrites, and off-topic pivots — generating a compact TIP Handoff Pak in advise or enforce (HTTP 402) mode.',
+    body: 'Compare the cost of staying in a long thread with starting fresh. When a new session makes sense, take a compact handoff with you.',
   },
   {
     title: 'Spend Guard',
-    body: "Pre-send circuit breaker that stops runaway token spikes and rolling session drain before the provider call, returning HTTP 402 with inline [TIP: allow=once max=$X] release.",
+    body: 'Set limits on a single request or an entire session. Stop an over-budget request before it reaches your provider.',
   },
   {
     title: 'Cache Forensics',
-    body: 'tokenpak cache-audit reads local telemetry to expose prompt-cache hit rates, net provider cache savings vs. write overhead, median TTFB, and the exact event that busted your cached prefix.',
+    body: 'Run tokenpak cache-audit to see which prompts reused cached input, how much cache writes cost and when reuse dropped.',
   },
   {
     title: 'Forecasting',
-    body: 'Empirical-Bayes p50/p90 output token, cost, TTFB, and duration bands blended from your own history (/v1/messages/forecast), plus split-conformal session runway in Claude Code and Codex.',
+    body: 'Use your own session history to estimate response time, cost and how much work fits in the remaining budget.',
   },
   {
     title: 'TIP Spine',
-    body: 'Portable, local-first TIP-1.x Knowledge Paks (Handoff Paks, Vault Paks), lazy content-addressed ctx:// chunks, and semantic vault search so context moves cleanly across sessions.',
+    body: 'Carry decisions and project context into the next session with a handoff. Retrieve additional material from your local vault when you need it.',
   },
   {
     title: 'Flight Recorder',
-    body: 'Every request logged locally in SQLite (monitor.db) with causal attribution — separating provider prompt-cache reuse from optional explicit context compaction.',
+    body: 'Inspect request records on your machine. See the difference between input your provider reused and text TokenPak removed through optional compression.',
   },
 ];
 
@@ -50,15 +51,31 @@ const fitsRows = [
 <BaseLayout title="TokenPak — The TIP Control Plane for Coding Agents">
   <Hero />
 
-  <!-- Narrative band -->
-  <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Keep prompt caches warm. Cut sessions before they bleed.</h2>
-    <p class="mt-2 text-tp-mute">
-      Long coding-agent threads fail quietly: an expired 5-minute cache triggers a 1.25x rewrite bomb,
-      an off-topic pivot drags 100k stale tokens into every turn, or a runaway tool loop burns through
-      your budget before you notice. TokenPak puts pre-send economics, cache forensics, and TIP Handoff
-      Paks directly on your local proxy path.
-    </p>
+  <section id="try-it" aria-labelledby="start-title" class="mx-auto max-w-prose-wide px-6 py-8">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h2 id="start-title">Try a coding session offline</h2>
+        <p class="mt-3 text-body text-tp-ink">
+          See when a long thread gets expensive, how a handoff works and
+          when a spending limit would stop a request. The demo uses sample
+          data and makes no model call.
+        </p>
+        <p class="mt-4 text-small">
+          <a href="/open-source/#python">Connect a Python project</a>
+          <span aria-hidden="true" class="mx-2">·</span>
+          <a href="https://docs.tokenpak.ai/QUICKSTART/">Run your first live request</a>
+        </p>
+      </div>
+      <div class="min-w-0">
+        <CodeBlock language="bash" title="In your Python environment">
+{`python -m pip install tokenpak
+tokenpak demo`}
+        </CodeBlock>
+        <p class="mt-2 text-small text-tp-mute">
+          Python 3.10+ · No provider account needed for the demo
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- Six-card capability grid (grid, never arrows) -->
@@ -129,12 +146,12 @@ const fitsRows = [
 
   <!-- Honest measurement posture -->
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Measured, never guessed</h2>
-    <p class="mt-2 text-tp-ink">
-      Every forecast band is calibrated from your own local request ledger; models without enough
-      history report <code>learning</code>. Provider prompt-cache reuse is always reported separately
-      from optional explicit compaction, and Session Reroute prints the exact turn-by-turn break-even
-      curve before recommending a fresh session.
+    <h2>What a receipt tells you</h2>
+    <p class="mt-2 max-w-prose text-tp-ink">
+      A forwarded request can show zero tokens removed. Provider cache reads and
+      explicit compression appear separately. Compare similar tasks on the same
+      model before estimating savings. Forecasts use local history and may show
+      <code>learning</code> when there are too few examples.
     </p>
   </section>
 
@@ -170,7 +187,7 @@ const fitsRows = [
 
   <CTASection
     heading="Run it locally."
-    body="uv tool install tokenpak && tokenpak serve --stats-footer — then launch Claude Code or Codex. No cloud relay; credentials stay in your environment."
-    showPrimary={false}
+    body="Start with a sample session. Connect Claude Code, Codex or the Python SDK when you want to inspect your own requests."
+    showPrimary={true}
   />
 </BaseLayout>
