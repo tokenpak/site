@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  tagline = 'Know how far your agent can go — and when to start fresh.',
-  lede = 'See what your coding agent is spending, how much context it reuses and when to hand work to a fresh session. TokenPak runs locally with Claude Code, Codex and Python.',
+  tagline = 'Give your coding agent the context it needs.',
+  lede = 'Start with a failing test. See how a shorter prompt keeps the evidence your agent needs. Then track costs and plan handoffs locally with Claude Code, Codex or Python.',
 } = Astro.props;
 ---
 <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-12">
@@ -22,13 +22,13 @@ const {
           href="#try-it"
           class="inline-flex items-center rounded-card bg-tp-accent px-5 py-3 font-semibold text-tp-ink no-underline"
         >
-          Try the offline demo
+          Try a failing test
         </a>
         <a
-          href={config.cta_urls.view_on_github}
+          href="#install"
           class="inline-flex items-center rounded-card border border-tp-rule px-5 py-3 font-semibold text-tp-ink no-underline hover:border-tp-accent"
         >
-          View on GitHub
+          Install TokenPak
         </a>
       </div>
     </div>
@@ -41,6 +41,7 @@ const {
       <dd class="mt-1 text-small text-tp-ink">
         Inspect usage and cache activity on your machine. Live requests go to
         your chosen provider. TokenPak adds no cloud relay.
+          <a class="block mt-3" href={config.cta_urls.view_on_github}>View on GitHub</a>
       </dd>
     </dl>
   </div>

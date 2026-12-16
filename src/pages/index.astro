@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import CodingPrompt from '../components/CodingPrompt.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import CTASection from '../components/CTASection.astro';
@@ -50,13 +51,14 @@ const fitsRows = [
 ---
 <BaseLayout title="TokenPak — The TIP Control Plane for Coding Agents">
   <Hero />
+  <CodingPrompt />
 
-  <section id="try-it" aria-labelledby="start-title" class="mx-auto max-w-prose-wide px-6 py-8">
+  <section id="install" aria-labelledby="start-title" class="mx-auto max-w-prose-wide px-6 py-8">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
       <div>
-        <h2 id="start-title">Try a coding session offline</h2>
+        <h2 id="start-title">Install the released CLI</h2>
         <p class="mt-3 text-body text-tp-ink">
-          See when a long thread gets expensive, how a handoff works and
+          The CLI demo shows when a long thread gets expensive, how a handoff works and
           when a spending limit would stop a request. The demo uses sample
           data and makes no model call.
         </p>
