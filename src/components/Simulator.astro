@@ -1,0 +1,88 @@
+---
+import Command from './Command.astro';
+import Icon from './Icon.astro';
+import { config } from '../lib/config';
+
+// Cumulative USD values from the turn_curve in TokenPak v1.35.0, using
+// the two commands below with --json. The handoff curve is identical.
+const curves = {
+  warm: [.0369, .0741, .1116, .1494, .1875, .2259, .2646, .3036],
+  expired: [.3405, .3777, .4152, .453, .4911, .5295, .5682, .6072],
+  fresh: [.049875, .063825, .078075, .092625, .107475, .122625, .138075, .153825],
+};
+const turns = 4;
+const states = ['warm', 'expired'];
+---
+<div class="sim" data-curves={JSON.stringify(curves)}>
+  <div class="sim-title">
+    <h3><Icon name="route" /> Session Reroute</h3>
+    <span>Simulation</span>
+  </div>
+  <fieldset hidden>
+    <legend class="sr-only">Prompt cache state</legend>
+    {states.map((state,i) => (
+      <label>
+        <input class="sr-only" type="radio" name="cache" value={state} checked={i===0}/>
+        <span>{i===0 ? 'Warm cache' : 'Expired cache'}</span>
+      </label>
+    ))}
+  </fieldset>
+  <label for="turns">Upcoming turns <span data-turns>{turns}</span></label>
+  <input hidden type="range" min="1" max="8" value={turns} id="turns" />
+  <noscript>Warm cache</noscript>
+  <div class="chart" aria-live="polite" aria-atomic="true">
+    {['Continue session', 'Start with a handoff'].map((label,i) => {
+      const cost = (i ? curves.fresh : curves.warm)[turns-1];
+      return (
+        <div>
+          <div class="row">{label} <strong>${cost.toFixed(4)}</strong></div>
+          <div class="track"><div class="bar" style={`width:${cost / curves.warm[turns-1] * 100}%`}></div></div>
+        </div>
+      );
+    })}
+    <p class="verdict"><Icon name="check" size={17} /><span>Starting fresh costs less over {turns} turns.</span></p>
+  </div>
+  <p class="note">Estimated USD for Claude Sonnet 4.6 with a 2,500-token handoff. Actual costs vary by model, cache, and session.</p>
+  <details>
+    <summary>Reproduce this example</summary>
+    <p class="note">Run this offline in TokenPak 1.35.0 and check the row for the selected turn. The simulation uses 8,000 system tokens, 400 input tokens and an estimated 600 output tokens per turn.</p>
+    {states.map((state,i) => (
+      <div data-scenario={state} hidden={i>0}>
+        <Command command={`${config.package_public} reroute simulate --history-tokens 80000 --cache ${state}`} />
+      </div>
+    ))}
+  </details>
+</div>
+<script is:inline src="/simulation.js" defer></script>
+<style>
+  .sim { padding:clamp(21px,2.6vw,38px); background:var(--tp-base); border-radius:18px; border:1px solid #293735; font-size:.945rem; }
+  .sim-title, h3, .row, .verdict, label[for] { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  h3 { font-size:1.1rem; }
+  h3 :global(svg), .verdict, [data-turns] { color:var(--tp-accent); }
+  .sim-title > span { font:.76rem var(--mono); color:var(--tp-mute); }
+  fieldset:not([hidden]) { display:flex; background:#101618; padding:4px; border-radius:9px; margin-top:24px; }
+  fieldset label { flex:1; text-align:center; cursor:pointer; }
+  label input + span { display:block; padding:8px; font-size:.89rem; border-radius:6px; color:var(--tp-mute); }
+  label input:focus-visible + span { outline:2px solid var(--tp-accent); }
+  label input:checked + span { background:#223735; color:var(--tp-accent); }
+  label[for] { margin:21px 0 5px; }
+  [type=range] { width:100%; min-height:30px; margin:0; accent-color:var(--tp-accent); cursor:pointer; }
+  .chart { padding-top:22px; }
+  .row strong { font:500 .925rem var(--mono); }
+  .track { height:7px; background:var(--tp-paper); border-radius:6px; margin:9px 0 18px; }
+  .bar { border-radius:inherit; height:100%; background:#97adb7; transition:width .18s; }
+  .chart > div + div .bar { background:var(--tp-accent); }
+  .verdict { justify-content:start; font-weight:525; margin:24px 0 8px; }
+  .note { font-size:.835rem; line-height:1.6; color:var(--tp-mute); }
+  details { padding-top:16px; font-size:.85rem; }
+  summary { cursor:pointer; }
+  summary:hover { color:var(--tp-accent); }
+  details p { margin-block:14px; }
+  details :global(.command) { font-size:.815rem; }
+  @media(max-width:420px) {
+    .sim { font-size:.85rem; padding:18px; }
+    h3 { font-size:.98rem; }
+    .sim-title > span { font-size:.69rem; }
+    label input + span { padding:8px 2px; font-size:.83rem; }
+  }
+</style>

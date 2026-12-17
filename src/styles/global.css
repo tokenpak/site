@@ -2,13 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Brand tokens exposed as CSS custom properties for non-Tailwind consumers
- * (inline styles, third-party snippets, etc.). The values are read from
- * tailwind.config.mjs through theme(), the single definition of the palette,
- * so nothing here is hand-copied.
- */
 :root {
+  color-scheme: dark;
+  --tp-base: theme('colors.tp-base');
   --tp-ink: theme('colors.tp-ink');
   --tp-paper: theme('colors.tp-paper');
   --tp-charcoal: theme('colors.tp-charcoal');
@@ -18,100 +14,68 @@
   --tp-danger: theme('colors.tp-danger');
   --tp-mute: theme('colors.tp-mute');
   --tp-rule: theme('colors.tp-rule');
-
-  --panel: var(--tp-paper);
-  --panel-ink: var(--tp-ink);
-  /* Focus ring: tp-ink on tp-paper is 17.9:1. tp-accent on tp-paper is
-     2.42:1, below the 3:1 minimum for focus indicators. */
-  --focus-ring: var(--tp-ink);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --panel: var(--tp-charcoal);
-    --panel-ink: var(--tp-paper);
-    /* tp-accent on tp-charcoal is 6.4:1. */
-    --focus-ring: var(--tp-accent);
-  }
+  --mono: theme('fontFamily.mono');
+  --focus-ring: var(--tp-accent);
 }
 
 @layer base {
   html {
     font-family: theme('fontFamily.sans');
-    color: var(--panel-ink);
-    background-color: var(--panel);
+    color: var(--tp-ink);
+    background: var(--tp-base);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
-
-  body {
-    @apply text-body leading-relaxed;
-  }
-
-  h1 {
-    @apply text-h1 font-bold;
-  }
-
-  h2 {
-    @apply text-h2 font-bold;
-  }
-
-  h3 {
-    @apply text-h3 font-semibold;
-  }
-
-  code,
-  pre {
-    font-family: theme('fontFamily.mono');
-  }
-
-  /*
-   * Links use panel-ink, not tp-accent. tp-accent on tp-paper is
-   * 2.42:1, which fails WCAG AA 4.5:1 for text in every state, hover
-   * and focus included. Link text therefore never shifts to tp-accent
-   * on a light background; underline is the affordance, and hover and
-   * focus thicken it.
-   */
-  a {
-    color: var(--panel-ink);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  a:hover,
-  a:focus-visible {
-    text-decoration-thickness: 2px;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  a:focus-visible {
-    border-radius: 2px;
-  }
-
-  /* Code blocks sit on tp-charcoal inside a clipped figure, so the ring is
-     drawn inside the block in tp-accent (6.4:1 on tp-charcoal). */
-  pre:focus-visible {
-    outline-color: var(--tp-accent);
-    outline-offset: -4px;
-  }
+  body { @apply text-body leading-relaxed; }
+  main { min-width:0; overflow-wrap:anywhere; }
+  main:focus { outline:none; }
+  h1, h2, h3 { text-wrap:balance; }
+  h1 { font-size:clamp(2rem, 4.6vw, 3.6rem); line-height:1.08; font-weight:620; letter-spacing:-.054em; }
+  h2 { @apply text-h2; letter-spacing:-.033em; font-weight:600; }
+  h3 { @apply text-h3; letter-spacing:-.024em; }
+  code, pre { font-family:var(--mono); }
+  a { color:var(--tp-accent); text-decoration:underline; text-underline-offset:3px; }
+  a:hover { text-decoration-thickness:2px; }
+  a, button, summary { transition:color .18s, background-color .18s, border-color .18s; }
+  :focus-visible { outline:2px solid var(--focus-ring); outline-offset:4px; }
+  pre:focus-visible { outline-offset:-3px; }
+  ::selection { background:#86ffe0; color:var(--tp-base); }
 }
-
-/*
- * Motion kill-switch. All non-essential transitions + animations stop
- * when the user has requested reduced motion. Components adding new
- * animation must respect this.
- */
+.skip { position:fixed; left:12px; top:-80px; background:var(--tp-base); padding:12px; z-index:10; }
+.skip:focus { top:12px; }
+.wrap { width:min(86%, 1192px); margin-inline:auto; }
+.primary {
+  display:inline-flex; flex:none; gap:15px; justify-content:center; align-items:center;
+  padding:0 23px; min-height:52px; font-size:1rem; font-weight:610; letter-spacing:-.02em;
+  color:#041410; text-decoration:none; border-radius:9px; background:var(--tp-accent);
+}
+.primary:hover, .bg-tp-accent[href]:hover { background:#88ffe2; }
+.primary svg, .more svg { transition:transform .2s; }
+.primary:hover svg, .more:hover svg { transform:translateX(3px); }
+.more {
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:540; font-size:.95rem; text-decoration:none;
+}
+.more:hover { text-decoration:underline; }
+.eyebrow {
+  display:flex; align-items:center; gap:11px; margin-bottom:20px; color:var(--tp-accent);
+  font: 500 .77rem/1.4 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+}
+.eyebrow::before { content:""; height:1px; width:24px; background:currentColor; }
+.display { font-size:clamp(2.1rem, 3.6vw, 3.25rem); line-height:1.11; font-weight:560; letter-spacing:-.052em; }
+.block-pad { padding-block:clamp(68px, 7vw, 108px); }
+.sub { max-width:48ch; margin-top:20px; font-size:1.065rem; color:var(--tp-mute); line-height:1.65; }
+.prose h2 { margin:2rem 0 .9rem; }
+.prose ul { margin:1rem 0; list-style:disc; padding-left:1.4rem; }
+.prose p + p, .prose li + li { margin-top:.7rem; }
+@media (max-width:1080px) { .wrap { width:90%; } }
+@media (max-width:600px) { .wrap { width:calc(100% - 40px); } }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  *, *::before, *::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
   }
 }

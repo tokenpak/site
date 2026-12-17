@@ -1,41 +1,78 @@
 ---
 import { config } from '../lib/config';
+import Mark from './Mark.astro';
+import Icon from './Icon.astro';
+import github from '@lobehub/icons-static-svg/icons/github.svg?raw';
 
 const navItems = [
-  { label: 'Open Source',  href: '/open-source' },
-  { label: 'Compare',      href: '/compare' },
-  { label: 'Releases',     href: config.cta_urls.see_latest_release },
-  { label: 'Docs',         href: config.cta_urls.read_docs },
-  ...(config.feature_flags.show_product_page ? [{ label: 'Product', href: '/product' }] : []),
-  ...(config.feature_flags.show_paid_page    ? [{ label: 'Pro',     href: config.cta_urls.explore_pro }] : []),
+  { label: 'Features', href: '/#features' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Releases', href: config.cta_urls.see_latest_release },
+  { label: 'Docs', href: config.cta_urls.read_docs, external: true },
+  ...(config.feature_flags.show_product_page ? [{ label: 'Product', href: '/product', external:false }] : []),
+  ...(config.feature_flags.show_paid_page ? [{ label: 'Pro', href:config.cta_urls.explore_pro, external:false }] : []),
 ];
 ---
-<header class="border-b border-tp-rule bg-tp-paper">
-  <div class="mx-auto max-w-prose-wide px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-    {/* Split-color wordmark. Parent <a> carries the accessible name
-        via aria-label; the two visible spans remain in reading order.
-        The 'Pak' span's tp-accent-on-tp-paper contrast is the
-        documented wordmark exception and is suppressed from the a11y
-        audit via the scripts/audit-a11y.ts exclude list. */}
-    <a href="/" class="font-bold text-h3 no-underline shrink-0" aria-label={config.brand_name}>
-      <span class="text-tp-ink">Token</span><span class="text-tp-accent" data-wordmark-accent>Pak</span>
-    </a>
-    <nav aria-label="Primary" class="flex items-center gap-4 sm:gap-6 text-small">
-      {/* Auxiliary nav hidden below sm (640px). At 375px mobile the wordmark
-          + Get Started CTA alone stay well within viewport. Every page must
-          be reachable within two clicks — Get Started links to the docs
-          quickstart, which exposes the full nav on that side. */}
-      <div class="hidden sm:flex items-center gap-6">
-        {navItems.map((item) => (
-          <a href={item.href} class="text-tp-ink no-underline hover:underline focus-visible:underline">{item.label}</a>
-        ))}
-      </div>
-      <a
-        href={config.cta_urls.get_started}
-        class="rounded-card bg-tp-accent px-3 py-2 sm:px-4 font-semibold text-tp-ink no-underline"
-      >
-        Get Started
-      </a>
+<header>
+  <div class="wrap bar">
+    <Mark />
+    <nav aria-label="Primary">
+      {navItems.map(item => (
+        <a href={item.href}>{item.label}{item.external && <Icon name="external" size={14} />}</a>
+      ))}
     </nav>
+    <div class="actions">
+      <a class="repo" href={config.github_repo} aria-label="GitHub">
+        <span aria-hidden="true" set:html={github} /><span class="repo-label">GitHub</span>
+      </a>
+      <a class="primary" href="/#start">Get started <Icon name="arrow" size={17} /></a>
+      <details class="compact" data-nav>
+        <summary aria-label="Navigation menu">
+          <Icon name="menu" size={22} /><Icon name="close" size={22} />
+        </summary>
+        <nav aria-label="Mobile">
+          {navItems.map(item => <a href={item.href}>{item.label}</a>)}
+          <a href={config.github_repo}>GitHub <Icon name="external" size={16} /></a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
+<script is:inline src="/site.js" defer></script>
+<style>
+  header { border-bottom:1px solid #ffffff17; position:relative; z-index:5; }
+  .bar, nav, .actions, a { display:flex; align-items:center; }
+  .bar { height:82px; justify-content:space-between; }
+  nav { gap:clamp(21px,2.8vw,42px); margin-left:4%; }
+  .actions { gap:28px; }
+  a:not(.primary) { color:#c0c7cd; gap:5px; text-decoration:none; font-weight:480; font-size:.925rem; }
+  a:not(.primary):hover { color:var(--tp-accent); }
+  a.repo { gap:9px; color:var(--tp-ink); }
+  .repo span:first-child { font-size:21px; }
+  .primary { min-height:40px; padding:0 17px; gap:12px; font-size:.905rem; border-radius:8px; }
+  .compact { display:none; }
+  @media (max-width:960px) {
+    nav { margin:0; }
+    .actions { gap:18px; }
+    .repo-label { display:none; }
+    a.repo { padding:8px; }
+  }
+  @media (max-width:830px) {
+    .bar { height:70px; }
+    .bar > nav, .repo { display:none; }
+    .compact { display:block; }
+    .compact nav {
+      position:absolute; top:100%; left:0; right:0; padding:12px 5% 18px; display:grid; gap:0;
+      border-block:1px solid var(--tp-rule); background:var(--tp-paper); box-shadow:0 22px 24px #0007;
+    }
+    .compact a { min-height:48px; font-size:1rem; }
+    .actions { gap:10px; }
+    summary { display:grid; place-items:center; width:40px; height:44px; cursor:pointer; list-style:none; margin-right:-8px; }
+    summary::-webkit-details-marker { display:none; }
+    details:not([open]) summary :global(svg:last-child), details[open] summary :global(svg:first-child) { display:none; }
+  }
+  @media (max-width:520px) {
+    .primary { min-height:36px; padding:0 12px; font-size:.825rem; gap:8px; }
+  }
+  @media (max-width:380px) { .primary :global(svg) { display:none; } }
+</style>

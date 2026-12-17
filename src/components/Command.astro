@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+interface Props { command: string }
+const { command } = Astro.props;
+---
+<div class="command">
+  <span aria-hidden="true">$</span>
+  <code>{command}</code>
+  <button type="button" data-copy hidden title="Copy command" aria-label={`Copy ${command}`}>
+    <Icon name="copy" size={17} /><Icon name="check" size={17} />
+  </button>
+  <span role="status"></span>
+</div>
+<style>
+  .command {
+    display:flex; gap:11px; align-items:center; min-width:0; padding:0 6px 0 17px;
+    position:relative; background:#101518; border:1px solid #30383c; border-radius:9px;
+    font:.935rem/1.5 var(--mono); color:#edf2f4; min-height:52px; text-align:left;
+  }
+  .command > span:first-child { color:var(--tp-accent); user-select:none; }
+  code { font:inherit; overflow-wrap:anywhere; padding-block:11px; }
+  button { flex:none; color:#a8b2b7; margin-left:auto; padding:11px; border-radius:6px; }
+  button:hover { background:#ffffff0e; color:white; }
+  button[data-done] { color:var(--tp-accent); }
+  button:not([data-done]) :global(svg:last-child), button[data-done] :global(svg:first-child) { display:none; }
+  [role=status]:not(:empty) {
+    position:absolute; right:0; bottom:calc(100% + 6px); padding:5px 10px; border:1px solid var(--tp-rule);
+    border-radius:6px; font:500 .8rem/1.5 'Geist Variable', sans-serif; background:#223233; z-index:2;
+  }
+</style>

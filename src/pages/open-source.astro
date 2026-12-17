@@ -8,47 +8,45 @@ import { config } from '../lib/config';
 
 const highlights = [
   {
-    title: 'Session Reroute + TIP Handoff Paks',
-    body: 'Evaluates continue-vs-cold-start break-even economics across warm caches, expired 1.25x TTL rewrites, and topic pivots — emitting compact TIP-1.x Handoff Paks in advise or enforce (HTTP 402) mode.',
+    title: 'Session Reroute',
+    body: 'Estimate when a new session would cost less. Create a Handoff Pak to carry the work into the next thread.',
   },
   {
-    title: 'Spend Guard + Cache Forensics',
-    body: "Pre-send circuit breaker that stops runaway requests before provider send (HTTP 402 + inline [TIP: allow=once max=$X] release), paired with tokenpak cache-audit to diagnose cache invalidations.",
+    title: 'Spend Guard',
+    body: 'Set optional limits for a request or a whole session. Review held requests before allowing an exception.',
   },
   {
-    title: 'Calibrated Forecasting + Local Flight Recorder',
-    body: 'Empirical-Bayes per-request output/cost/TTFB/duration bands (/v1/messages/forecast) and split-conformal session runway stored locally in SQLite (monitor.db) with zero cloud relay.',
+    title: 'Cache and cost history',
+    body: 'Inspect cache hits, changes to your prompt, and estimates of future spend using a local SQLite database.',
   },
   {
-    title: 'First-Class Integrations & TIP Spine',
-    body: 'First-class Claude Code and Codex launchers, tested Anthropic SDK / OpenAI SDK / LiteLLM adapters, lazy ctx:// context store, semantic vault indexing, and optional cache-safe compression tools.',
+    title: 'Agent integrations',
+    body: 'Launch Claude Code and Codex from the CLI, or connect through the Anthropic SDK, OpenAI SDK, or LiteLLM.',
   },
 ];
 ---
 <BaseLayout title="Open source — TokenPak" description="TokenPak is Apache 2.0 licensed and runs locally on 127.0.0.1. Install in one command.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
-    <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Open source</p>
-    <h1>TokenPak is open source.</h1>
-    <p class="mt-4 text-body text-tp-ink max-w-prose">
-      The local proxy, Session Reroute engine, Spend Guard circuit breaker,
-      prompt-cache forensics, calibrated forecaster, TIP Pak spine, and client
-      integrations are <strong>Apache 2.0 licensed</strong> and run entirely on
-      your machine.
+    <p class="eyebrow">Open source</p>
+    <h1>Run TokenPak on your machine.</h1>
+    <p class="sub">
+      The proxy, command-line tools, and client integrations are available under the Apache 2.0 license.
+      <a href={config.github_repo}>Browse the source on GitHub</a>.
     </p>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-6">
     <h2>Install</h2>
     <div class="mt-4 grid grid-cols-1 gap-4">
-      <CodeBlock language="bash" title="uv / pip">
+      <CodeBlock language="bash" title="Install with uv">
 {`uv tool install ${config.package_public}
-${config.package_public} serve --stats-footer`}
+${config.package_public} serve --profile balanced --stats-footer`}
       </CodeBlock>
     </div>
     <p class="mt-3 text-small text-tp-mute">
-      Or run <code class="font-mono">{config.package_public} setup --start</code> for the
+      For pip, follow the <a href="/#start">three setup steps</a>. You can also run <code class="font-mono">{config.package_public} setup --start</code> for the
       guided setup wizard. The local proxy listens on
-      <code class="font-mono">127.0.0.1:8766</code> by default; connect Claude Code with
+      <code class="font-mono">127.0.0.1:8766</code> by default. Connect Claude Code with
       <code class="font-mono">{config.package_public} claude</code> or Codex with
       <code class="font-mono">{config.package_public} codex</code>.
     </p>
@@ -62,15 +60,15 @@ ${config.package_public} serve --stats-footer`}
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>What ships today</h2>
-    <p class="mt-2 text-tp-mute">Inventory of capabilities in the current release.</p>
+    <h2>Compatibility and availability</h2>
+    <p class="mt-2 text-tp-mute">Check which integrations have been tested and which are still unverified.</p>
     <div class="mt-6">
       <ComparisonTable />
     </div>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Source + package</h2>
+    <h2>Project links</h2>
     <ul class="mt-4 space-y-2">
       <li><a href={config.github_repo}>GitHub — {config.github_repo.replace('https://github.com/', '')}</a></li>
       <li><a href={config.pypi_repo}>PyPI — {config.package_public}</a></li>

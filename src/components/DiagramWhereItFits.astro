@@ -24,7 +24,7 @@ const boxes = [
   <ol class="flex flex-col sm:flex-row sm:items-stretch gap-2 list-none p-0 m-0">
     {boxes.map((box, i) => (
       <>
-        <li class={`flex-1 rounded-card border px-4 py-3 ${box.accent ? 'border-tp-accent bg-white' : 'border-tp-rule bg-white'}`}>
+        <li class={`flex-1 rounded-card border px-4 py-3 ${box.accent ? 'border-tp-accent bg-tp-paper' : 'border-tp-rule bg-tp-paper'}`}>
           <p class="text-small font-semibold m-0 text-tp-ink">{box.title}</p>
           {box.lines.map((l) => <p class="text-small text-tp-mute m-0">{l}</p>)}
         </li>

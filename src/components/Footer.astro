@@ -1,35 +1,37 @@
 ---
 import { config } from '../lib/config';
-
-const year = new Date().getFullYear();
+import Mark from './Mark.astro';
+const groups = [
+  { title: 'TokenPak', links: [['Features','/#features'], ['How it works','/#how-it-works'], ['Compare','/compare/'], ['Open source','/open-source/']] },
+  { title: 'Developers', links: [['Documentation',config.docs_base_url],['GitHub',config.github_repo],['PyPI',config.pypi_repo],['Releases',config.cta_urls.see_latest_release]] },
+  { title: 'Project', links: [['About','/about/'],['Status','/status/'],['Privacy','/compliance/privacy/'],['License',config.github_repo+'/blob/main/LICENSE']] },
+];
 ---
-<footer class="border-t border-tp-rule bg-tp-paper mt-16">
-  <div class="mx-auto max-w-prose-wide px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-small">
-    <div>
-      {/* Decorative wordmark. Wordmark exception for tp-accent-on-tp-paper;
-          suppressed from the a11y audit via the scripts/audit-a11y.ts
-          exclude list. */}
-      <div class="font-bold text-body">
-        <span class="text-tp-ink">Token</span><span class="text-tp-accent" data-wordmark-accent>Pak</span>
+<footer>
+  <div class="wrap">
+    <div class="signature">
+      <Mark />
+      <p>Open source under Apache 2.0.</p>
+      <p>© {new Date().getFullYear()} TokenPak · <a href="/third-party-notices.txt">Notices</a></p>
+    </div>
+    {groups.map(group => (
+      <div><h2>{group.title}</h2>
+        <ul>{group.links.map(([name,href]) => <li><a href={href}>{name}</a></li>)}</ul>
       </div>
-      <p class="text-tp-mute mt-2">Local TIP control plane for coding agents: Spend Guard, Session Reroute, cache forensics, and portable Paks.</p>
-    </div>
-    <div>
-      <div class="font-semibold text-tp-ink">Project</div>
-      <ul class="mt-2 space-y-1">
-        <li><a href={config.cta_urls.view_on_github} class="text-tp-ink no-underline hover:underline focus-visible:underline">GitHub</a></li>
-        <li><a href={config.pypi_repo}               class="text-tp-ink no-underline hover:underline focus-visible:underline">PyPI</a></li>
-        <li><a href={config.cta_urls.read_docs}      class="text-tp-ink no-underline hover:underline focus-visible:underline">Docs</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="font-semibold text-tp-ink">Legal</div>
-      <ul class="mt-2 space-y-1">
-        <li><a href="/compliance/privacy" class="text-tp-ink no-underline hover:underline focus-visible:underline">Privacy</a></li>
-        <li><a href="/status"             class="text-tp-ink no-underline hover:underline focus-visible:underline">Status</a></li>
-        <li class="text-tp-mute">Apache 2.0 licensed</li>
-        <li class="text-tp-mute">© {year} TokenPak</li>
-      </ul>
-    </div>
+    ))}
   </div>
 </footer>
+<style>
+  footer { border-top:1px solid var(--tp-rule); color:var(--tp-mute); font-size:.9rem; }
+  .wrap { padding-block:58px 66px; display:grid; grid-template-columns:2fr repeat(3,1fr); gap:30px; }
+  h2 { color:var(--tp-ink); letter-spacing:0; font-size:.94rem; margin-bottom:16px; }
+  li + li { margin-top:9px; }
+  a { text-decoration:none; color:inherit; }
+  a:hover { color:var(--tp-accent); }
+  .signature p:first-of-type { margin:15px 0 5px; }
+  @media (max-width:770px) {
+    .wrap { grid-template-columns:repeat(3,1fr); gap:30px 10px; font-size:.825rem; }
+    .signature { grid-column:1/-1; }
+  }
+  @media (max-width:420px) { .wrap { grid-template-columns:1fr 1fr; } }
+</style>

@@ -7,18 +7,20 @@ export default {
       // exposes these values as CSS custom properties through theme(), so a
       // color is changed here and nowhere else.
       colors: {
-        'tp-ink': '#0B0F14',
-        'tp-paper': '#F6F7F9',
-        'tp-charcoal': '#1A1F26',
-        'tp-accent': '#00B4AA',
+        'tp-base': '#070a0c',
+        'tp-ink': '#f5f8f9',
+        'tp-paper': '#0e1316',
+        'tp-charcoal': '#090e10',
+        'tp-accent': '#47f2cd',
         'tp-signal-value': '#EDE085',
         'tp-warn': '#F5A623',
         'tp-danger': '#E5484D',
-        'tp-mute': '#6B7280',
-        'tp-rule': '#E4E7EB',
+        'tp-mute': '#a6b1b9',
+        'tp-rule': '#242c30',
       },
       fontFamily: {
         sans: [
+          '"Geist Variable"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"Segoe UI"',

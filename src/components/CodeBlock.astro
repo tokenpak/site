@@ -8,15 +8,13 @@ const { language = 'bash', title, copyable = false } = Astro.props;
 ---
 <figure class="rounded-card overflow-hidden border border-tp-rule">
   {title && (
-    <figcaption class="flex items-center justify-between bg-tp-ink text-tp-paper text-caption font-mono px-4 py-2">
+    <figcaption class="flex items-center justify-between bg-tp-paper text-tp-mute text-caption font-mono px-4 py-2">
       <span>{title}</span>
-      {/* Language label inherits figcaption's tp-paper-on-tp-ink (AA-compliant).
-          Previous 'text-tp-mute' override was 2.98:1 on tp-ink (fails AA). */}
-      <span class="opacity-80">{language}</span>
+      <span class="text-tp-accent">{language}</span>
     </figcaption>
   )}
   <pre
-    class="bg-tp-charcoal text-tp-paper text-small font-mono px-4 py-3 overflow-x-auto leading-relaxed"
+    class="bg-tp-charcoal text-tp-ink text-small font-mono px-4 py-3 overflow-x-auto leading-relaxed"
     role="region"
     aria-label={title ? `${title} code block` : 'Code block'}
     tabindex="0"

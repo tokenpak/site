@@ -1,51 +1,121 @@
 ---
 import { config } from '../lib/config';
+import { latestRelease } from '../lib/releases';
+import Command from './Command.astro';
+import Icon from './Icon.astro';
 
-interface Props {
-  tagline?: string;
-  lede?: string;
-}
-
-const {
-  tagline = 'Know how far your agent can go — and when to start fresh.',
-  lede = 'TokenPak is the local TIP control plane for Claude Code, Codex, and LLM SDKs: automatic Session Reroute with TIP Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache forensics, and calibrated spend & time forecasting.',
-} = Astro.props;
+const latest = latestRelease();
 ---
-<section class="mx-auto max-w-prose-wide px-6 pt-16 pb-12">
-  <div class="grid grid-cols-1 md:grid-cols-[2fr,1fr] gap-10 items-center">
-    <div>
-      <p class="text-small text-tp-mute mb-2">Built on the TokenPak Integrity Protocol (TIP).</p>
-      <h1 class="text-display leading-tight text-balance">{tagline}</h1>
-      <p class="mt-4 text-body text-tp-ink max-w-prose">{lede}</p>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a
-          href={config.cta_urls.get_started}
-          class="inline-flex items-center rounded-card bg-tp-accent px-5 py-3 font-semibold text-tp-ink no-underline"
-        >
-          Get Started
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap stage">
+    <div class="intro">
+      {latest && (
+        <a href={`/releases/${latest.version}/`} class="version">
+          <span class="dot"></span>
+          <span class="number">v{latest.version}</span>
+          <span class="update">What’s new</span>
+          <Icon name="arrow" size={14} />
         </a>
-        <a
-          href={config.cta_urls.view_on_github}
-          class="inline-flex items-center rounded-card border border-tp-rule px-5 py-3 font-semibold text-tp-ink no-underline hover:border-tp-accent"
-        >
-          View on GitHub
-        </a>
+      )}
+      <h1 id="headline">Keep context.<br /><span>Control spend.</span></h1>
+      <p>TokenPak is a local proxy for AI coding agents. Carry context across sessions, track token usage, and set spending limits before requests go out.</p>
+      <div class="install">
+        <a href="#start" class="primary">Get started <Icon name="arrow" size={19} /></a>
+        <Command command={`pip install ${config.package_public}`} />
+      </div>
+      <div class="trust">
+        <a href="/open-source/"><Icon name="code" size={16} /> Open source</a>
+        <span class="separator">·</span>
+        <span>Apache 2.0</span>
+        <span class="divider"></span>
+        <a href="/compliance/privacy/"><Icon name="lock" size={15} /> Local-first</a>
       </div>
     </div>
-    <dl class="rounded-card border border-tp-rule p-6 bg-tp-paper">
-      <dt class="text-caption text-tp-mute uppercase tracking-wide">Ships today</dt>
-      <dd class="mt-1 text-small text-tp-ink">
-        Automatic Session Reroute (<code>tokenpak reroute</code>) with TIP
-        Handoff Paks, pre-send Spend Guard circuit breakers, prompt-cache
-        forensics (<code>tokenpak cache-audit</code>), calibrated per-request
-        and session forecasts, and local-first TIP Paks.
-      </dd>
-      <dt class="mt-4 text-caption text-tp-mute uppercase tracking-wide">By design</dt>
-      <dd class="mt-1 text-small text-tp-ink">
-        Runs locally on <code>127.0.0.1</code> with no cloud relay. Default
-        passthrough preserves conversation turns byte-for-byte so provider
-        prompt caches stay intact.
-      </dd>
-    </dl>
+    <div class="art" aria-hidden="true">
+      <img src="/context-stack.webp" width="1536" height="1024" fetchpriority="high" alt="" />
+    </div>
   </div>
 </section>
+
+<style>
+  .hero { position:relative; overflow:hidden; isolation:isolate; background:var(--tp-base); }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 38% 67% at 73% 54%, #07282573, transparent);
+  }
+  .hero::after {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background:radial-gradient(circle at 1px 1px, #91efd039 1px, transparent 1.2px) 0 0 / 26px 26px;
+    mask-image:radial-gradient(ellipse 46% 68% at 77% 49%, black 10%, transparent 100%);
+  }
+  .stage { position:relative; display:flex; align-items:center; min-height:clamp(566px, 46vw, 660px); }
+  .intro { width:54%; position:relative; z-index:1; padding-block:76px; }
+  .version {
+    display:inline-flex; align-items:center; gap:9px; padding:6px 12px; border:1px solid #2a3939;
+    text-decoration:none; border-radius:30px; color:#c2cfce; background:#0c1516;
+    font-size:.815rem; font-weight:460; line-height:1.36;
+  }
+  .version:hover { color:white; border-color:#47f2cd99; }
+  .number { color:var(--tp-accent); font:500 .79rem/1 var(--mono); }
+  .dot { width:6px; height:6px; border-radius:50%; background:var(--tp-accent); box-shadow:0 0 10px #47f2cd78; }
+  .update { border-left:1px solid #334545; padding-left:12px; margin-left:3px; line-height:1.1; }
+  h1 {
+    margin-top:26px; font-size:clamp(3.45rem, 6.06vw, 5.35rem); font-weight:610;
+    letter-spacing:-.052em; line-height:1.037; white-space:nowrap;
+  }
+  h1 span { color:var(--tp-accent); }
+  p { margin-top:24px; color:#acb6bf; max-width:27em; font-size:clamp(1.07rem, 1.38vw, 1.225rem); line-height:1.58; letter-spacing:-.012em; }
+  .install { display:flex; align-items:center; gap:14px; margin-top:33px; }
+  .trust, .trust a { display:flex; align-items:center; gap:8px; }
+  .trust { margin-top:19px; gap:10px; color:#99a5ad; font-size:.835rem; }
+  .trust a { color:inherit; text-decoration:none; }
+  .trust a:hover { color:var(--tp-accent); }
+  .divider { height:13px; background:var(--tp-rule); width:1px; margin-inline:5px; }
+  .art {
+    position:absolute; width:69%; left:76%; top:50%; transform:translate(-50%,-50%);
+    mix-blend-mode:screen;
+    mask-image:linear-gradient(90deg, transparent 3%, #000 22% 85%, transparent);
+  }
+  .art img { width:100%; height:auto; mask-image:linear-gradient(transparent, black 9% 91%, transparent); }
+  @media (min-width:831px) and (max-width:1190px) {
+    p { max-width:46vw; }
+    .art { mask-image:linear-gradient(90deg,transparent 14%,#000 24% 87%,transparent); }
+  }
+  @media (min-width:981px) and (max-height:800px) {
+    .stage { min-height:clamp(540px, 73vh, 585px); }
+    .intro { padding-block:52px; }
+    .art { max-width:794px; }
+  }
+  @media (min-width:831px) and (max-width:980px) {
+    .stage { min-height:536px; }
+    .intro { width:57%; padding-block:60px; }
+    .art { left:77%; width:70%; }
+    .install { gap:10px; }
+    .primary { padding-inline:16px; }
+    .intro :global(.command) { padding-left:12px; gap:6px; font-size:.85rem; }
+  }
+  @media (max-width:830px) {
+    .stage { flex-direction:column; min-height:auto; }
+    .intro { width:100%; text-align:center; padding:54px 0 0; }
+    h1 { font-size:clamp(2.75rem, 11.65vw, 4.75rem); margin-top:21px; }
+    p { margin:18px auto 0; max-width:29em; text-wrap:balance; }
+    .trust, .install { justify-content:center; }
+    .install { margin-top:26px; }
+    .art { position:relative; width:min(128%,650px); left:auto; top:auto; transform:none; margin:6px 0 14px; }
+    .hero::after { mask-image:radial-gradient(ellipse 80% 48% at 50% 77%,#000,transparent); }
+    .hero::before { background:radial-gradient(ellipse 60% 38% at 50% 73%, #08282489, transparent); }
+  }
+  @media (max-width:535px) {
+    .intro { padding-top:42px; }
+    h1 { font-size:11.8vw; }
+    p { font-size:1rem; }
+    .install { flex-wrap:wrap; gap:10px; max-width:340px; margin-inline:auto; }
+    .primary, .intro :global(.command) { width:100%; min-height:48px; }
+    .intro :global(.command) { padding-left:20px; }
+    .trust { gap:7px; font-size:.76rem; }
+    .divider { margin-inline:2px; }
+    .trust a { gap:5px; }
+    .art { width:140%; }
+  }
+  @media (max-width:359px) { .trust :global(svg) { display:none; } }
+</style>

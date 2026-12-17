@@ -11,9 +11,22 @@ This repo is the fifth public surface in the TokenPak topology. It is **marketin
 - TypeScript
 - GitHub Pages (custom domain: `tokenpak.ai`)
 
-## Status
+## Local development
 
-Phase 1 bootstrap — the site is being built out through a planned, governed PR sequence.
+Use Node 20 and run `npm ci` followed by `npm run dev`. Run `npm run build` to validate the manifests, run the test suites and generate the static site in `dist/`. Use `npm run preview` to inspect the production build over HTTP. The site uses root-relative paths.
+
+## Homepage data
+
+The version badge reads `data/releases.json` and the integration links read `data/docs-links.json`. The launch examples use the package name in `data/product-config.json`. The font, artwork and icons ship with the site. The browser does not call the proxy or a model provider.
+
+The session comparison uses the cumulative USD estimates from the offline TokenPak 1.35.0 CLI. To update it, run both commands with the same version and default settings.
+
+```sh
+tokenpak reroute simulate --history-tokens 80000 --cache warm --json
+tokenpak reroute simulate --history-tokens 80000 --cache expired --json
+```
+
+In `src/components/Simulator.astro`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. Check the model, token assumptions, version label, and all eight steps of the slider. These are example costs for one workload.
 
 ## Contributing
 

@@ -1,6 +1,7 @@
 ---
 import type { ReleaseEntry } from '../lib/releases';
 import { releaseSummary } from '../lib/markdown';
+import Icon from './Icon.astro';
 
 interface Props {
   release: ReleaseEntry;
@@ -8,35 +9,38 @@ interface Props {
 }
 
 const { release, compact = false } = Astro.props;
-const summary = releaseSummary(release.body_markdown || release.summary);
+const summary = compact ? '' : releaseSummary(release.body_markdown || release.summary);
 const dateText = new Date(release.published_at).toLocaleDateString('en-US', {
-  year: 'numeric', month: 'short', day: 'numeric',
+  year: 'numeric', month: 'short', day: 'numeric', timeZone:'UTC',
 });
 ---
-<article class="rounded-card border border-tp-rule p-6 bg-tp-paper">
-  <div class="flex items-center justify-between gap-3">
-    <div>
-      <p class="text-caption text-tp-mute uppercase tracking-wide">Release</p>
-      <h3 class="mt-1">
-        <a href={`/releases/${release.version}/`} class="text-tp-ink no-underline hover:underline focus-visible:underline">
-          {release.title}
-        </a>
-      </h3>
-      <p class="mt-1 font-mono text-small text-tp-mute">v{release.version} · {dateText}</p>
+<article class:list={['rounded-card border border-tp-rule bg-tp-paper', {compact}]}>
+  <h3>
+    <a href={`/releases/${release.version}/`} class="text-tp-ink no-underline">
+      {compact ? `v${release.version}` : release.title}
+      <time datetime={release.published_at}>{dateText}</time>
+      <Icon name="arrow" size={18} />
+    </a>
+  </h3>
+  {summary && <p class="mt-4 text-tp-mute">{summary}</p>}
+  {!compact && (
+    <div class="mt-4 flex flex-wrap gap-4 text-small">
+      {release.github_release_url && <a href={release.github_release_url}>GitHub</a>}
+      {release.pypi_url && <a href={release.pypi_url}>PyPI</a>}
+      {release.changelog_url && <a href={release.changelog_url}>Changelog</a>}
     </div>
-    {release.latest && (
-      <span class="font-mono text-caption px-2 py-1 rounded-input bg-tp-accent text-tp-ink">
-        latest
-      </span>
-    )}
-  </div>
-  {!compact && summary && (
-    <p class="mt-4 text-small text-tp-ink">{summary}</p>
   )}
-  <div class="mt-4 flex flex-wrap gap-3 text-small">
-    {/* Links inherit the baseline a{} rule from global.css: tp-ink with an underline. */}
-    {release.github_release_url && <a href={release.github_release_url}>GitHub</a>}
-    {release.pypi_url           && <a href={release.pypi_url}>PyPI</a>}
-    {release.changelog_url      && <a href={release.changelog_url}>Changelog</a>}
-  </div>
 </article>
+<style>
+  article:not(.compact) { padding:24px; }
+  h3 a { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  h3 a:hover { color:var(--tp-accent); }
+  time { color:var(--tp-mute); margin-left:auto; font:400 .83rem/1.4 var(--mono); letter-spacing:0; }
+  .compact a { padding:17px 20px; font-size:1.03rem; font-weight:540; }
+  @media (max-width:560px) {
+    article:not(.compact) { padding:18px; }
+    article:not(.compact) time { order:3; flex-basis:100%; }
+    article:not(.compact) :global(svg) { margin-left:auto; }
+    .compact a { padding:14px; }
+  }
+</style>
