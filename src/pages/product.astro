@@ -45,17 +45,14 @@ const planes = [
 <BaseLayout title="Product — TokenPak" description="TokenPak is the local TIP control plane for coding agents: automatic Session Reroute, pre-send Spend Guard, prompt-cache forensics, calibrated forecasting, and portable Paks.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Product overview</p>
-    <h1>The local TIP control plane for coding agents.</h1>
+    <h1>Context and cost controls for coding agents.</h1>
     <p class="mt-6 text-body">
       TokenPak runs on <code class="font-mono">127.0.0.1</code> between Claude Code, Codex, or
-      your LLM SDK and your upstream provider. Default passthrough preserves conversation turns
-      byte-for-byte so provider prompt caches stay warm, while Spend Guard, automatic Session
-      Reroute, and local telemetry run on every turn.
+      your LLM SDK and your upstream provider. By default, TokenPak passes conversation turns through unchanged so providers can reuse cached prompts.
     </p>
     <p class="mt-4 text-body">
-      When a session's cache expires, drifts off-topic, or grows past its economic break-even point,
-      TokenPak calculates the exact continue-vs-cold-start curve and emits a compact
-      <strong>TIP Handoff Pak</strong> so you can start fresh without losing your work.
+      When a cache expires or a task changes, compare the estimated cost of keeping the thread with starting fresh.
+      A <strong>TIP Handoff Pak</strong> can carry the decisions you want to keep.
     </p>
   </section>
 
@@ -82,7 +79,7 @@ const planes = [
 
   {/* TIP vs MCP explainer — three-noun discipline: TokenPak != TIP != MCP. */}
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>TokenPak, TIP, and MCP are three different things.</h2>
+    <h2>How TokenPak, TIP, and MCP work together</h2>
     <dl class="mt-6 grid grid-cols-1 gap-4">
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">TokenPak</dt>
@@ -112,7 +109,7 @@ const planes = [
     <p class="mt-2 text-body">
       Developers and teams running long coding-agent sessions in Claude Code, Codex, or custom SDK
       pipelines who want to protect prompt caches, enforce pre-send spend limits, forecast session
-      runway, and know the exact turn to cold-start with a clean Handoff Pak.
+      runway, and estimate when a fresh session might cost less.
     </p>
     <p class="mt-4 text-body">
       First-class integrations: Claude Code and Codex. Tested adapters: Anthropic SDK, OpenAI SDK,

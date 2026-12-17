@@ -4,19 +4,16 @@ import { config } from '../lib/config';
 
 const diff = [
   {
-    title: 'Continue vs. cold-start Session Reroute',
-    body:
-      'Models warm cache reads, expired 1.25x TTL rewrite penalties, and off-topic topic pivots on every turn — emitting a compact TIP-1.x Handoff Pak automatically in advise or enforce (HTTP 402) mode.',
+    title: 'Before a request',
+    body: 'Set a spending limit for a single request or a session. Spend Guard can hold a request locally when it would exceed your limit.',
   },
   {
-    title: 'Pre-send Spend Guard & cache forensics',
-    body:
-      "Spend Guard stops runaway requests before they hit the provider (HTTP 402 with inline [TIP: allow=once max=$X] release). tokenpak cache-audit pinpoints the exact event that busted your cached prefix.",
+    title: 'During a long session',
+    body: 'Check whether the provider can reuse your prompt cache. Compare the estimated cost of keeping the thread with starting a new one.',
   },
   {
-    title: 'Local-first with causal attribution',
-    body:
-      'Runs on 127.0.0.1 with zero cloud relay. Provider prompt-cache reuse is always reported separately from optional explicit compaction, and forecasts are calibrated from your own local SQLite history.',
+    title: 'When switching tools',
+    body: 'Take a portable Handoff Pak with you. Its task, decisions, and remaining checks help the next agent pick up the work.',
   },
 ];
 
@@ -46,22 +43,16 @@ const overlaps = [
   description="How TokenPak relates to LLM gateways and observability tools: where it overlaps with them, what the local TIP control plane adds, and why you can run both."
 >
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
-    <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Compare</p>
-    <h1>How TokenPak compares.</h1>
-    <p class="mt-6 text-body">
-      TokenPak overlaps with gateways on routing and with observability tools on
-      measurement. It adds local pre-send Spend Guard, automatic Session Reroute
-      with TIP Handoff Paks, prompt-cache forensics, and calibrated session runway —
-      and runs cleanly alongside both.
-    </p>
-    <p class="mt-4 text-small text-tp-mute">
-      This page does not make feature claims about other projects. Each tool below links
-      to its own documentation.
+    <p class="eyebrow">Compare</p>
+    <h1>Where TokenPak fits</h1>
+    <p class="sub">
+      A gateway routes requests. An observability tool helps you inspect them.
+      TokenPak runs on your machine and can check the cost of a request before your gateway or provider receives it.
     </p>
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Where TokenPak is different</h2>
+    <h2>When to use TokenPak</h2>
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
       {diff.map((d) => (
         <div class="rounded-card border border-tp-rule p-5 bg-tp-paper">
@@ -75,7 +66,7 @@ const overlaps = [
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>Where TokenPak overlaps</h2>
     <p class="mt-2 text-small text-tp-mute">
-      Tools you may already run, grouped by the job they overlap with TokenPak on.
+      Follow the links to compare each project’s documentation.
     </p>
     <div class="mt-6 overflow-x-auto rounded-card border border-tp-rule" role="region" aria-label="Tools TokenPak overlaps with" tabindex="0">
       <table class="w-full text-small">
@@ -106,9 +97,9 @@ const overlaps = [
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>Test Session Reroute economics locally</h2>
+    <h2>Compare session costs locally</h2>
     <p class="mt-2 text-body">
-      Verify continue-vs-cold-start break-even math offline with zero API calls:
+      Run two offline simulations, one with an expired cache and one with a change of topic. You can also <a href="/#how-it-works">try the interactive example</a>.
     </p>
     <pre class="mt-4 rounded-card border border-tp-rule p-4 bg-tp-paper font-mono text-small overflow-x-auto" tabindex="0" role="region" aria-label="Quick-start commands"><code>uv tool install tokenpak
 tokenpak reroute simulate --history-tokens 80000 --cache expired

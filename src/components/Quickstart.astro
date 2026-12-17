@@ -1,0 +1,63 @@
+---
+import { config } from '../lib/config';
+import Command from './Command.astro';
+import Icon from './Icon.astro';
+
+const pkg = config.package_public;
+---
+<section id="start" class="wrap block-pad">
+  <div>
+    <p class="eyebrow">Get started</p>
+    <h2 class="display">Run it locally.</h2>
+    <p class="sub">Use Python 3.10 or later in a virtual environment. Sign in to Claude Code or Codex as usual.</p>
+    <p class="sub">TokenPak runs on your machine. Requests go directly to your configured provider, and your provider’s usual charges apply.</p>
+    <a href={config.cta_urls.get_started} class="more">Full setup guide <Icon name="external" size={16} /></a>
+  </div>
+  <ol>
+    <li>
+      <h3>Install TokenPak</h3>
+      <Command command={`pip install ${pkg}`} />
+    </li>
+    <li>
+      <h3>Start the proxy</h3>
+      <p>Leave this terminal running.</p>
+      <Command command={`${pkg} serve --profile balanced --stats-footer`} />
+    </li>
+    <li>
+      <h3>Launch your agent</h3>
+      <p>In a second terminal, activate the same environment. Choose one command.</p>
+      <div class="agents">
+        <Command command={`${pkg} claude`} />
+        <Command command={`${pkg} codex`} />
+      </div>
+      <p class="receipt">Send a request and check the first terminal for a receipt. Zero tokens saved is normal when TokenPak forwards your conversation unchanged.</p>
+    </li>
+  </ol>
+</section>
+<style>
+  section { display:grid; grid-template-columns:.85fr 1.15fr; align-items:start; gap:8%; }
+  .more { margin-top:26px; }
+  ol { counter-reset:step; }
+  li { counter-increment:step; padding-left:48px; position:relative; }
+  li::before {
+    content:counter(step); display:grid; place-items:center; position:absolute; left:0; top:0;
+    width:31px; height:31px; font:.88rem var(--mono); border-radius:50%; color:var(--tp-accent);
+    background:#0b1e1b; border:1px solid #205049;
+  }
+  li:not(:last-child)::after { content:""; position:absolute; width:1px; left:15px; top:31px; height:100%; background:var(--tp-rule); }
+  li + li { margin-top:32px; }
+  .receipt { margin-top:14px; }
+  h3 { line-height:31px; font-size:1.13rem; }
+  li p { font-size:.915rem; color:var(--tp-mute); margin-top:4px; }
+  li > :global(.command), .agents { margin-top:14px; }
+  .agents { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:1150px) {
+    section { gap:4%; }
+    ol :global(.command) { gap:5px; font-size:.835rem; padding-left:10px; }
+  }
+  @media (max-width:830px) { section { grid-template-columns:100%; gap:36px; } }
+  @media (max-width:580px), (min-width:831px) and (max-width:960px) {
+    .agents { grid-template-columns:100%; }
+    li { padding-left:40px; }
+  }
+</style>
