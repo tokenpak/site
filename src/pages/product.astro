@@ -8,18 +8,18 @@ import { config } from '../lib/config';
 const capabilities = [
   {
     title: 'Automatic Session Reroute',
-    body: 'Evaluates continue-vs-cold-start break-even economics on every turn across warm caches, expired 1.25x TTL rewrites, and off-topic pivots — generating a compact TIP-1.x Handoff Pak in advise or enforce (HTTP 402) mode.',
+    body: 'Evaluates continue-vs-cold-start break-even economics on every turn across warm caches, expired 1.25x TTL rewrites, and off-topic pivots — generating a compact TPK-1.x Handoff Pak in advise or enforce (HTTP 402) mode.',
   },
   {
-    title: 'Pre-Send Spend Guard',
-    body: "Stops runaway token spikes and rolling session drain before provider send with HTTP 402 and inline [TIP: allow=once max=$X] release. Context-window protection is on by default; dollar and session caps are opt-in.",
+    title: 'Pre-Send TokenPakGuard',
+    body: "Stops runaway token spikes and rolling session drain before provider send with HTTP 402 and inline [TPK: allow=once max=$X] release. Context-window protection is on by default; dollar and session caps are opt-in.",
   },
   {
     title: 'Prompt-Cache Forensics',
     body: 'tokenpak cache-audit reads local telemetry to report prompt-cache hit rates, net provider cache savings vs. write overhead, median TTFB, and exact cache-invalidation root causes.',
   },
   {
-    title: 'Calibrated Forecasting & Flight Recorder',
+    title: 'Calibrated Forecasting & Request Log',
     body: 'Empirical-Bayes per-request cost, output token, TTFB, and duration bands (/v1/messages/forecast) plus split-conformal session runway — all backed by your local SQLite ledger (monitor.db) with causal attribution.',
   },
 ];
@@ -28,7 +28,7 @@ const planes = [
   {
     label: 'Data plane',
     title: 'Local proxy & pre-send control',
-    body: 'proxy/ + services/. Byte-preserved passthrough, Spend Guard, Session Reroute, wire-side telemetry, and optional cache-safe context tools.',
+    body: 'proxy/ + services/. Byte-preserved passthrough, TokenPakGuard, Session Reroute, wire-side telemetry, and optional cache-safe context tools.',
   },
   {
     label: 'Control plane',
@@ -37,12 +37,12 @@ const planes = [
   },
   {
     label: 'Semantic layer',
-    title: 'TIP-1.0 spine',
-    body: 'Portable Knowledge Paks (Handoff Paks, Vault Paks), lazy ctx:// chunks, canonical headers, and telemetry contracts defined by the TokenPak Integrity Protocol.',
+    title: 'TPK-1.0 spine',
+    body: 'Knowledge Paks (Handoff Paks, Vault Paks), lazy ctx:// chunks, canonical headers, and telemetry contracts defined by the TokenPak Protocol.',
   },
 ];
 ---
-<BaseLayout title="Product — TokenPak" description="TokenPak is the local TIP control plane for coding agents: automatic Session Reroute, pre-send Spend Guard, prompt-cache forensics, calibrated forecasting, and portable Paks.">
+<BaseLayout title="Product — TokenPak" description="TokenPak is the local TokenPak Protocol (TPK) control plane for coding agents: automatic Session Reroute, pre-send TokenPakGuard, prompt-cache forensics, calibrated forecasting, and Knowledge Paks.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="text-caption text-tp-mute uppercase tracking-wide mb-2">Product overview</p>
     <h1>Context and cost controls for coding agents.</h1>
@@ -52,7 +52,7 @@ const planes = [
     </p>
     <p class="mt-4 text-body">
       When a cache expires or a task changes, compare the estimated cost of keeping the thread with starting fresh.
-      A <strong>TIP Handoff Pak</strong> can carry the decisions you want to keep.
+      A <strong>TPK Handoff Pak</strong> can carry the decisions you want to keep.
     </p>
   </section>
 
@@ -77,9 +77,9 @@ const planes = [
     </p>
   </section>
 
-  {/* TIP vs MCP explainer — three-noun discipline: TokenPak != TIP != MCP. */}
+  {/* TPK vs MCP explainer — three-noun discipline: TokenPak != TPK != MCP. */}
   <section class="mx-auto max-w-prose-wide px-6 py-8">
-    <h2>How TokenPak, TIP, and MCP work together</h2>
+    <h2>How TokenPak, TPK, and MCP work together</h2>
     <dl class="mt-6 grid grid-cols-1 gap-4">
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">TokenPak</dt>
@@ -88,17 +88,17 @@ const planes = [
         </dd>
       </div>
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
-        <dt class="text-h3">TIP</dt>
+        <dt class="text-h3">TPK (TokenPak Protocol)</dt>
         <dd class="mt-2 text-small text-tp-ink">
-          The TokenPak Integrity Protocol — the semantic spine defining Portable Knowledge Paks,
-          pre-send directives (<code>[TIP: ...]</code>), routing, cost, and causal telemetry fields.
+          The TokenPak Protocol — the semantic spine defining Knowledge Paks,
+          pre-send directives (<code>[TPK: ...]</code>), routing, cost, and causal telemetry fields.
         </dd>
       </div>
       <div class="rounded-card border border-tp-rule p-6 bg-tp-paper">
         <dt class="text-h3">MCP</dt>
         <dd class="mt-2 text-small text-tp-ink">
-          The Model Context Protocol. TokenPak composes with MCP-based workflows — TIP adds the
-          semantic contract for handoff Paks, spend guardrails, and session economics.
+          The Model Context Protocol. TokenPak composes with MCP-based workflows — TPK adds the
+          semantic contract for handoff Paks, TokenPakGuard limits, and session economics.
         </dd>
       </div>
     </dl>
