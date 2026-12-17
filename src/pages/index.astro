@@ -9,7 +9,7 @@ import { config } from '../lib/config';
 
 const features = [
   { icon:'stack', title:'Handoff Paks', body:'Pack your task, decisions, and open questions into a portable record. Bring it into a new session or share it with a teammate.' },
-  { icon:'shield', title:'Spend Guard', body:'Set a cap for one request or a whole session. TokenPak can pause a request before it reaches your provider.' },
+  { icon:'shield', title:'TokenPakGuard', body:'Set a cap for one request or a whole session. TokenPak can pause a request before it reaches your provider.' },
   { icon:'cache', title:'Cache insights', body:'See which prompts hit the cache and what changed when they missed, down to a new tool or a system prompt edit.' },
   { icon:'route', title:'Session Reroute', body:'Compare the cost of continuing a thread with starting fresh. See how many turns it takes for a handoff to pay off.' },
   { icon:'forecast', title:'Spend forecasts', body:'Estimate the cost and duration of the next request from past sessions. New models show “learning” until there’s enough history.' },
@@ -36,8 +36,8 @@ const features = [
       ))}
     </div>
     <details class="pak">
-      <summary>What’s in a Pak, and where does TIP fit?</summary>
-      <p>A Pak is a bundle of context you can reuse. The TokenPak Integrity Protocol (TIP) defines its format so different tools can read it.</p>
+      <summary>What’s in a Pak, and where does the TokenPak Protocol fit?</summary>
+      <p>A Pak (Portable AI Knowledge) is a bundle of context you can reuse. The TokenPak Protocol (TPK) defines its format so different tools can read it.</p>
       <p>For example, a teammate taking over a bug fix could start with this handoff.</p>
       <ul>
         <li><strong>Task</strong> · Fix duplicate receipts after checkout.</li>

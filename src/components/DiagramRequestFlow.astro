@@ -1,10 +1,10 @@
 ---
-const stages = ['Agent turn', 'Spend Guard & Reroute', 'Byte-preserved send', 'Provider', 'Flight recorder & audit'];
+const stages = ['Agent turn', 'TokenPakGuard & Reroute', 'Byte-preserved send', 'Provider', 'Request log & audit'];
 ---
 <figure
   class="rounded-card border border-tp-rule bg-tp-paper p-6"
   role="group"
-  aria-label="Request flow through the local TokenPak proxy: each agent turn passes Spend Guard and Session Reroute checks, forwards byte-preserved to your provider so prompt caches stay intact, and records telemetry into the local SQLite flight recorder."
+  aria-label="Request flow through the local TokenPak proxy: each agent turn passes TokenPakGuard and Session Reroute checks, forwards byte-preserved to your provider so prompt caches stay intact, and records telemetry into the local SQLite request log."
 >
   <figcaption class="text-small text-tp-mute mb-4">Request flow — byte-preserved passthrough keeps provider prompt caches intact</figcaption>
 
@@ -25,14 +25,14 @@ const stages = ['Agent turn', 'Spend Guard & Reroute', 'Byte-preserved send', 'P
   <!-- side-channel feeds / overlays -->
   <div class="mt-4 grid gap-3 sm:grid-cols-2">
     <p class="text-small text-tp-mute m-0">
-      <span class="font-semibold text-tp-ink">TIP Spine (Handoff &amp; Vault Paks):</span> When
-      Session Reroute recommends a fresh start, TokenPak generates a compact TIP-1.x Handoff Pak
+      <span class="font-semibold text-tp-ink">TPK Spine (Handoff &amp; Vault Paks):</span> When
+      Session Reroute recommends a fresh start, TokenPak generates a compact TPK-1.x Handoff Pak
       (<code>seed_prompt</code> + <code>.pak.json</code>) and supports lazy <code>ctx://</code> pulls.
     </p>
     <p class="text-small text-tp-mute m-0">
-      <span class="font-semibold text-tp-ink">Pre-send circuit breakers:</span> Spend Guard and
+      <span class="font-semibold text-tp-ink">Pre-send circuit breakers:</span> TokenPakGuard and
       opt-in Session Reroute enforce limits before provider send with HTTP 402 and inline
-      <code>[TIP: ...]</code> release directives.
+      <code>[TPK: ...]</code> release directives.
     </p>
   </div>
 </figure>

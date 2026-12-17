@@ -9,16 +9,16 @@ interface Props {
 }
 
 const defaultRows: Row[] = [
-  { feature: 'Automatic Session Reroute (tokenpak reroute + /v1/messages/reroute + TIP Handoff Paks)', status: 'Shipped' },
-  { feature: 'Spend Guard — pre-send circuit breaker (context-window limits on by default; dollar and rolling caps opt-in)', status: 'Shipped' },
+  { feature: 'Automatic Session Reroute (tokenpak reroute + /v1/messages/reroute + TPK Handoff Paks)', status: 'Shipped' },
+  { feature: 'TokenPakGuard — pre-send circuit breaker (context-window limits on by default; dollar and rolling caps opt-in)', status: 'Shipped' },
   { feature: 'Prompt-cache forensics (tokenpak cache-audit: hit rates, net savings, invalidation causes)', status: 'Shipped' },
   { feature: 'Calibrated per-request & session spend/time forecasting (/v1/messages/forecast + terminal footer)', status: 'Shipped' },
   { feature: 'Local proxy at 127.0.0.1 with byte-preserved passthrough by default', status: 'Shipped' },
-  { feature: 'TIP-1.0 protocol contracts, Handoff & Vault Paks, lazy ctx:// store, and conformance gate', status: 'Shipped' },
+  { feature: 'TokenPak Protocol (TPK-1.0) contracts, Handoff & Vault Paks, lazy ctx:// store, and conformance gate', status: 'Shipped' },
   { feature: 'First-class integrations: Claude Code and Codex', status: 'Shipped' },
   { feature: 'Tested SDK adapters: Anthropic SDK, OpenAI SDK, LiteLLM', status: 'Shipped' },
   { feature: 'Compatibility targets: Cursor, Cline, Continue, Aider', status: 'Unverified' },
-  { feature: 'Local SQLite flight recorder (monitor.db) + causal Savings Ledger + TUI/web dashboard', status: 'Shipped' },
+  { feature: 'Local SQLite request log (monitor.db) + causal Savings Ledger + TUI/web dashboard', status: 'Shipped' },
   { feature: 'Vault indexing + local semantic search', status: 'Shipped' },
   { feature: 'Optional explicit context tools (compress, preview, A/B replay, 57 YAML recipes)', status: 'Shipped' },
   { feature: 'Routing policy configuration and observe-mode records', status: 'Shipped; enforcement opt-in' },
