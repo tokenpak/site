@@ -1,0 +1,29 @@
+[
+  {
+    "label": "Repeated log",
+    "budget": 320,
+    "before": 727,
+    "after": 134,
+    "folded": 593,
+    "omitted": 0,
+    "prompt": "Fix the empty cart without changing prices for a populated cart.\n\n---\n\nFile keep-1 \"cart.py\"\ndef total(items):\n    if items:\n        return sum(item.price for item in items)\n\n\n---\n\nFile keep-2 \"test_cart.py\"\nfrom cart import total\n\ndef test_empty_cart():\n    assert total([]) == 0\n\n\n---\n\nLog log-1 \"test-output.log\"\nStarting cart tests\nINFO inventory fixture loaded for the cart integration tests (×40)\nAssertionError: expected 0, got None\n1 failed, 9 passed\n\n\n---\n\nFile include-1 \"notes.md\"\n# Storefront\nAn empty cart should cost zero.\n"
+  },
+  {
+    "label": "Short log",
+    "budget": 320,
+    "before": 117,
+    "after": 117,
+    "folded": 0,
+    "omitted": 0,
+    "prompt": "Fix the empty cart without changing prices for a populated cart.\n\n---\n\nFile keep-1 \"cart.py\"\ndef total(items):\n    if items:\n        return sum(item.price for item in items)\n\n\n---\n\nFile keep-2 \"test_cart.py\"\nfrom cart import total\n\ndef test_empty_cart():\n    assert total([]) == 0\n\n\n---\n\nLog log-1 \"short-output.log\"\nStarting cart tests\nAssertionError: expected 0, got None\n1 failed, 9 passed\n\n\n---\n\nFile include-1 \"notes.md\"\n# Storefront\nAn empty cart should cost zero.\n"
+  },
+  {
+    "label": "Tight budget",
+    "budget": 120,
+    "before": 727,
+    "after": 114,
+    "folded": 593,
+    "omitted": 20,
+    "prompt": "Fix the empty cart without changing prices for a populated cart.\n\n---\n\nFile keep-1 \"cart.py\"\ndef total(items):\n    if items:\n        return sum(item.price for item in items)\n\n\n---\n\nFile keep-2 \"test_cart.py\"\nfrom cart import total\n\ndef test_empty_cart():\n    assert total([]) == 0\n\n\n---\n\nLog log-1 \"test-output.log\"\nStarting cart tests\nINFO inventory fixture loaded for the cart integration tests (×40)\nAssertionError: expected 0, got None\n1 failed, 9 passed\n"
+  }
+]

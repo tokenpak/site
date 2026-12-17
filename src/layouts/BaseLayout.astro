@@ -41,7 +41,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    {/* Content Security Policy. Static site; no JS, no analytics, no
+    {/* The sample interaction uses a same-origin script. No analytics, no
         third-party embeds. Allows own-origin assets + inline styles
         (Tailwind generates some). Data URIs allowed for SVG favicons /
         small inlined images. */}

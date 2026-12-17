@@ -38,19 +38,50 @@ const highlights = [
   </section>
 
   <section class="mx-auto max-w-prose-wide px-6 py-6">
-    <h2>Install</h2>
-    <div class="mt-4 grid grid-cols-1 gap-4">
-      <CodeBlock language="bash" title="uv / pip">
-{`uv tool install ${config.package_public}
-${config.package_public} serve --stats-footer`}
+    <h2>Start with a sample session</h2>
+    <p class="mt-2 max-w-prose text-tp-ink">
+      In a Python 3.10+ virtual environment, install the CLI and SDK together.
+      The demo runs offline and shows sample data.
+    </p>
+    <div class="mt-4 min-w-0">
+      <CodeBlock language="bash" title="Install and try the demo">
+{`python -m pip install ${config.package_public}
+${config.package_public} demo`}
       </CodeBlock>
     </div>
-    <p class="mt-3 text-small text-tp-mute">
-      Or run <code class="font-mono">{config.package_public} setup --start</code> for the
-      guided setup wizard. The local proxy listens on
-      <code class="font-mono">127.0.0.1:8766</code> by default; connect Claude Code with
-      <code class="font-mono">{config.package_public} claude</code> or Codex with
-      <code class="font-mono">{config.package_public} codex</code>.
+  </section>
+
+  <section id="python" class="mx-auto max-w-prose-wide scroll-mt-24 px-6 py-6">
+    <h2>Connect a Python project</h2>
+    <p class="mt-2 max-w-prose text-tp-ink">
+      Start the proxy in one terminal. In a second terminal, use the same
+      Python environment to run the health check. It reads the local version
+      without sending a prompt or starting a paid request.
+    </p>
+    <div class="mt-4 grid min-w-0 grid-cols-1 gap-4">
+      <CodeBlock language="bash" title="Start the local proxy">
+{`${config.package_public} serve --stats-footer`}
+      </CodeBlock>
+      <CodeBlock language="python" title="Check the connection">
+{`from tokenpak import sdk
+
+with sdk.TokenPakClient(
+    "http://127.0.0.1:8766"
+) as client:
+    info = client.health()
+    print(info["status"])
+    print(info["version"])`}
+      </CodeBlock>
+    </div>
+    <p class="mt-4 max-w-prose text-tp-ink">
+      Look for <code>ok</code> and the running version. When you’re ready to work,
+      launch <code>tokenpak codex</code> or <code>tokenpak claude</code> in your
+      repository. Live requests use your provider account and can incur charges.
+    </p>
+    <p class="mt-3 text-small">
+      <a href={`${config.docs_base_url}/installation/`}>Installation guide</a>
+      <span aria-hidden="true" class="mx-2">·</span>
+      <a href={`${config.docs_base_url}/upgrading/`}>Upgrading an existing setup</a>
     </p>
   </section>
 

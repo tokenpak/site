@@ -1,0 +1,63 @@
+---
+import samples from '../lib/coding-samples.json';
+
+// Captured from the SDK's --demo and --short-log examples. The third run
+// uses the same files and a 312-token window with 192 reserved for the reply.
+const first = samples[0];
+---
+<section id="try-it" aria-labelledby="prompt-title" class="mx-auto max-w-prose-wide px-6 py-8">
+  <p class="text-caption font-mono uppercase tracking-wide text-tp-mute">SDK preview · Sample project</p>
+  <h2 id="prompt-title" class="mt-2">Fix a failing test with a smaller prompt</h2>
+  <p class="mt-3 max-w-prose">
+    An empty cart returns <code>None</code> instead of zero. See what reaches your
+    coding assistant when the test log repeats, the log is short or space is tight.
+    No install or model call needed.
+  </p>
+  <div class="mt-6 grid min-w-0 gap-5 lg:grid-cols-[2fr,3fr]" data-cart>
+    <div class="min-w-0">
+      <div data-controls hidden>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Test run">
+          {samples.map((sample, index) => (
+            <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}
+              class="choice rounded-card px-3 py-2 text-small font-semibold"
+              data-sample={JSON.stringify(sample)}>{sample.label}</button>
+          ))}
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true" class="mt-5">
+        <p class="text-small text-tp-mute">Estimated tokens · input → prompt</p>
+        <p data-count class="mt-1 text-h1 font-mono font-semibold">{first.before} → {first.after}</p>
+        <div class="mt-3 grid gap-1" aria-hidden="true">
+          <div class="h-2 rounded-full bg-tp-mute"></div>
+          <div data-bar class="h-2 rounded-full bg-tp-accent" style={{width: (first.after / first.before * 100) + '%'}}></div>
+        </div>
+        <p data-effect class="mt-4">Folding 40 copies of one line saves {first.folded} estimated tokens. All four files fit.</p>
+        <p data-budget class="mt-2 text-small text-tp-mute">Prompt limit of {first.budget} tokens, plus 192 for the reply.</p>
+      </div>
+      <p class="mt-5 text-small text-tp-mute">
+        These recorded SDK runs use about four characters per token.
+        Your model may count differently. Savings here measure prompt size only.
+      </p>
+      <a class="mt-3 inline-block text-small" href="https://github.com/tokenpak/tokenpak/pull/742">Follow the Python SDK preview</a>
+    </div>
+    <div class="min-w-0 rounded-card border border-tp-rule bg-tp-charcoal text-tp-paper">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tp-mute px-4 py-3">
+        <h3 class="text-small">Prompt for your assistant</h3>
+        <button data-copy hidden type="button" class="rounded-card bg-tp-accent text-tp-ink px-3 py-2 text-small font-semibold">Copy prompt</button>
+      </div>
+      <pre tabindex="0" role="region" aria-label="Sample coding prompt" class="max-h-96 overflow-auto whitespace-pre-wrap break-words p-4 text-small leading-relaxed"><code data-prompt>{first.prompt}</code></pre>
+      <p data-status role="status" class="px-4 text-small"></p>
+    </div>
+  </div>
+</section>
+<style>
+  .choice { border: 1px solid var(--tp-mute); }
+  .choice[aria-pressed="true"] {
+    color: var(--panel);
+    background: var(--panel-ink);
+    border-color: var(--panel-ink);
+  }
+  [data-status]:not(:empty) { padding-bottom: 1rem; }
+  [data-copy]:focus-visible { outline-color: var(--tp-paper); }
+</style>
+<script is:inline defer src="/coding-prompt.js"></script>
