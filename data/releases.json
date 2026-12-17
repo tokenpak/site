@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.35.0",
+    "published_at": "2026-12-16T21:26:47Z",
+    "title": "TokenPak v1.35.0",
+    "summary": "### Added",
+    "body_markdown": "\n### Added\n\n- Opt-in context recovery, signed TIP checks, session progress estimates, advisory routing scenarios, forecast selection and paired cost evaluation. ([#746](https://github.com/tokenpak/tokenpak/pull/746))\n\n### Changed\n\n- The redesigned local dashboard lets you select time ranges, search recent requests, review Spend Guard warnings and blocks, and estimate savings from rerouting a session. ([#735](https://github.com/tokenpak/tokenpak/pull/735))\n- Raised the minimum Axios version for the source-only TypeScript SDK from 1.21.1 to 1.22.0. ([#737](https://github.com/tokenpak/tokenpak/pull/737))\n- The README and bundled documentation explain when TokenPak can help developers and teams. ([#743](https://github.com/tokenpak/tokenpak/pull/743))\n\n### Fixed\n\n- Reroute estimates and copied commands keep distinct session IDs separate. The dashboard explains when it cannot offer an exact command. ([#741](https://github.com/tokenpak/tokenpak/pull/741))\n- Compile latency checks now measure both commits on the same runner for every pull request. ([#694](https://github.com/tokenpak/tokenpak/pull/694))\n- Dashboard totals stay on the selected time window when responses arrive out of order, and missing summaries are marked unavailable. ([#748](https://github.com/tokenpak/tokenpak/pull/748))\n",
+    "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
+    "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.35.0",
+    "pypi_url": "https://pypi.org/project/tokenpak/1.35.0/",
+    "prerelease": false,
+    "latest": true
+  },
+  {
     "version": "1.34.0",
     "published_at": "2026-12-11T21:36:49Z",
     "title": "TokenPak v1.34.0",
@@ -9,7 +21,7 @@
     "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.34.0",
     "pypi_url": "https://pypi.org/project/tokenpak/1.34.0/",
     "prerelease": false,
-    "latest": true
+    "latest": false
   },
   {
     "version": "1.33.0",
@@ -584,18 +596,6 @@
     "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
     "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.7.1",
     "pypi_url": "https://pypi.org/project/tokenpak/1.7.1/",
-    "prerelease": false,
-    "latest": false
-  },
-  {
-    "version": "1.7.0",
-    "published_at": "2026-05-30T18:41:49Z",
-    "title": "TokenPak v1.7.0",
-    "summary": "Release v1.7.0",
-    "body_markdown": "Release v1.7.0\n\n## Installation\n\n```bash\npip install tokenpak==1.7.0\n```\n\n## What's New\n\nSee [CHANGELOG.md](https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md) for details.\n\n## Checksums\n\n```\n9bb39a5c4010aa9452963db622abfaaf4280dde4d5ec2a0787f3395d87bd498d  tokenpak-1.7.0-py3-none-any.whl\na4885c0eca35f263cb5b45368b184251eea4493aa0360bd67bb2fefebd1a6dba  tokenpak-1.7.0.tar.gz\n```\n\n",
-    "changelog_url": "https://github.com/tokenpak/tokenpak/blob/main/CHANGELOG.md",
-    "github_release_url": "https://github.com/tokenpak/tokenpak/releases/tag/v1.7.0",
-    "pypi_url": "https://pypi.org/project/tokenpak/1.7.0/",
     "prerelease": false,
     "latest": false
   }
