@@ -3,14 +3,18 @@ import Command from './Command.astro';
 import Icon from './Icon.astro';
 import { config } from '../lib/config';
 
-// Cumulative USD values from the turn_curve in TokenPak v1.35.0, using
-// the two commands below with --json. The handoff curve is identical.
+// Rebuild both turn_curve arrays together with --json (see README).
+const version = '1.37.0';
+const model = 'claude-fable-5-2';
 const curves = {
-  warm: [.0369, .0741, .1116, .1494, .1875, .2259, .2646, .3036],
-  expired: [.3405, .3777, .4152, .453, .4911, .5295, .5682, .6072],
-  fresh: [.049875, .063825, .078075, .092625, .107475, .122625, .138075, .153825],
+  warm: [.0456, .09728, .14916, .20124, .25352, .306, .35868, .41156],
+  expired: [.908, .95968, 1.01156, 1.06364, 1.11592, 1.1684, 1.22108, 1.27396],
+  fresh: [.133, .16918, .20556, .24214, .27892, .3159, .35308, .39046],
 };
 const turns = 4;
+const current = curves.warm[turns - 1];
+const handoff = curves.fresh[turns - 1];
+const choice = current < handoff ? 'Continuing' : 'Starting fresh';
 const states = ['warm', 'expired'];
 ---
 <div class="sim" data-curves={JSON.stringify(curves)}>
@@ -28,27 +32,28 @@ const states = ['warm', 'expired'];
     ))}
   </fieldset>
   <label for="turns">Upcoming turns <span data-turns>{turns}</span></label>
-  <input hidden type="range" min="1" max="8" value={turns} id="turns" />
+  <input hidden type="range" min="1" max={curves.warm.length} value={turns} id="turns" />
   <noscript>Warm cache</noscript>
   <div class="chart" aria-live="polite" aria-atomic="true">
     {['Continue session', 'Start with a handoff'].map((label,i) => {
-      const cost = (i ? curves.fresh : curves.warm)[turns-1];
+      const cost = i ? handoff : current;
       return (
         <div>
           <div class="row">{label} <strong>${cost.toFixed(4)}</strong></div>
-          <div class="track"><div class="bar" style={`width:${cost / curves.warm[turns-1] * 100}%`}></div></div>
+          <div class="track"><div class="bar" style={`width:${cost / Math.max(current, handoff) * 100}%`}></div></div>
         </div>
       );
     })}
-    <p class="verdict"><Icon name="check" size={17} /><span>Starting fresh costs less over {turns} turns.</span></p>
+    <p class="verdict"><Icon name="check" size={17} /><span>{choice} costs less over {turns} turns.</span></p>
   </div>
-  <p class="note">Estimated USD for Claude Sonnet 4.6 with a 2,500-token handoff. Actual costs vary by model, cache, and session.</p>
+  <p class="note">Claude Fable 5.2 · TokenPak {version} · USD estimates as of Dec 21, 2026. The handoff includes 2,500 input tokens. Extra work to prepare it or recover context is excluded.</p>
   <details>
     <summary>Reproduce this example</summary>
-    <p class="note">Run this offline in TokenPak 1.35.0 and check the row for the selected turn. The simulation uses 8,000 system tokens, 400 input tokens and an estimated 600 output tokens per turn.</p>
+    <p class="note">Run this command offline with TokenPak {version}. Read the row for the selected turn. The example uses 8,000 system tokens and assumes 400 input and 600 output tokens per turn.</p>
+    <p class="note">After the first turn, each request reuses the cached prompt and adds the previous answer and your next message as new input. These estimates use five-minute cache writes and assume the cache stays warm between turns.</p>
     {states.map((state,i) => (
       <div data-scenario={state} hidden={i>0}>
-        <Command command={`${config.package_public} reroute simulate --history-tokens 80000 --cache ${state}`} />
+        <Command command={`${config.package_public} reroute simulate --model ${model} --history-tokens 80000 --cache ${state}`} />
       </div>
     ))}
   </details>

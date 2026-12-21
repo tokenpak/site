@@ -19,11 +19,13 @@ Use Node 20 and run `npm ci` followed by `npm run dev`. Run `npm run build` to v
 
 The version badge reads `data/releases.json` and the integration links read `data/docs-links.json`. The launch examples use the package name in `data/product-config.json`. The font, artwork and icons ship with the site. The browser does not call the proxy or a model provider.
 
-The session comparison uses the cumulative USD estimates from the offline TokenPak 1.35.0 CLI. To update it, run both commands with the same version and default settings.
+The session comparison uses TokenPak 1.37.0 and Claude Fable 5.2. On December 21, 2026 the [current models](https://platform.claude.com/docs/en/models/overview) and [standard global text prices](https://platform.claude.com/docs/en/about-claude/pricing) matched the CLI catalog for this model. Per million tokens the example uses $8 input, $40 output, $10 for a five-minute cache write and $0.20 for a cache read.
+
+Before refreshing the example, confirm a current model and exact catalog rates. Rerun both commands with the same release and default settings. If the model or prices become obsolete, refresh the example or withdraw it until verified.
 
 ```sh
-tokenpak reroute simulate --history-tokens 80000 --cache warm --json
-tokenpak reroute simulate --history-tokens 80000 --cache expired --json
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache warm --json
+tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired --json
 ```
 
 In `src/components/Simulator.astro`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. Check the model, token assumptions, version label, and all eight steps of the slider. These are example costs for one workload.
