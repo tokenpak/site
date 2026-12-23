@@ -2,6 +2,12 @@
 import { Image } from 'astro:assets';
 import box from '../assets/tokenpak.png';
 import Icon from './Icon.astro';
+
+// Original accent squares in the overlay's 680 × 600 viewBox.
+const accents = [
+  [452, 86, 11], [481, 186, 17], [418, 258, 10], [546, 323, 13],
+  [388, 383, 11], [613, 85, 5], [621, 94, 9],
+];
 ---
 <section class="hero" aria-labelledby="headline">
   <div class="wrap stage">
@@ -30,18 +36,32 @@ import Icon from './Icon.astro';
         ))}
       </svg>
       <Image src={box} alt="A TokenPak box breaking into pixels" widths={[440, 720, 1000, 1254]} sizes="(max-width: 830px) min(98vw, 540px), min(48vw, 700px)" format="webp" quality={87} loading="eager" fetchpriority="high" />
+      <canvas class="fragments" width="760" height="1200" aria-hidden="true"></canvas>
       <svg viewBox="0 0 680 600" class="bits" aria-hidden="true" fill="none">
-        <g fill="var(--aqua)">
-          <path d="M452 86h11v11h-11zM481 186h17v17h-17zM418 258h10v10h-10zM546 323h13v13h-13zM388 383h11v11h-11z"/>
-          <path d="M62 95h5v7h7v5h-7v7h-5v-7h-7v-5h7zM613 85h5v5h-5zM621 94h9v9h-9z"/>
+        <defs>
+          <!-- Trace the attached squares in the original 1254 × 1254 coordinate system. -->
+          <clipPath id="box-edge" clipPathUnits="objectBoundingBox">
+            <path transform={`scale(${1 / 1254})`} clip-rule="evenodd"
+              d="M0 0H650V206L788 248H819V294H844V380H889V459H864V480H889V525
+                 H861V568H844V591H815V632H796V669H801V731H806V793H826V837H846
+                 V898H800V927H815V962H805V993H825V1024H1254V1254H0Z
+                 M782 1001H802V1021H782Z M813 1034H824V1046H813Z"/>
+          </clipPath>
+        </defs>
+        <g class="still-pixels">
+          {accents.map(([x, y, size]) => (
+            <rect x={x} y={y} width={size} height={size} fill="var(--aqua)" />
+          ))}
+          <g stroke="var(--turquoise)" stroke-width="3">
+            <rect x="461" y="156" width="11" height="11" />
+            <rect x="578" y="292" width="13" height="13" />
+            <rect x="465" y="363" width="10" height="10" />
+          </g>
+          <rect x="478" y="79" width="6" height="6" fill="var(--tangerine)" />
         </g>
-        <g stroke="var(--turquoise)" stroke-width="3">
-          <path d="M461 156h11v11h-11zM578 292h13v13h-13zM465 363h10v10h-10z"/>
-          <path d="M581 212l-11 10 11 10m22-20 11 10-11 10m-7-25-8 30"/>
-        </g>
-        <g fill="var(--tangerine)">
-          <path d="M504 59h5v8h8v5h-8v8h-5v-8h-8v-5h8zM478 79h6v6h-6zM627 344h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>
-        </g>
+        <path fill="var(--aqua)" d="M62 95h5v7h7v5h-7v7h-5v-7h-7v-5h7z"/>
+        <path stroke="var(--turquoise)" stroke-width="3" d="M581 212l-11 10 11 10m22-20 11 10-11 10m-7-25-8 30"/>
+        <path fill="var(--tangerine)" d="M504 59h5v8h8v5h-8v8h-5v-8h-8v-5h8zM627 344h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>
         <g transform="translate(37 490) rotate(-8)">
           <rect x="-26" y="-21" width="52" height="42" rx="8" fill="var(--midnight)"/>
           <path stroke="var(--aqua-light)" stroke-width="4" d="M-14-9-4 0l-10 9M1 9h14"/>
@@ -54,6 +74,7 @@ import Icon from './Icon.astro';
     </div>
   </div>
 </section>
+<script is:inline src="/hero-pixels.js" defer></script>
 <style>
   .hero { background:radial-gradient(ellipse at 75% 48%,#defff8a1,transparent 56%); overflow:hidden; position:relative; isolation:isolate; }
   .hero::before {
@@ -82,7 +103,15 @@ import Icon from './Icon.astro';
   .art img { position:absolute; width:95%; left:-2%; top:-4%; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 64% 63%,#000 78%,transparent 100%); }
   .route { width:100%; overflow:visible; }
   .bits { position:absolute; inset:0; width:100%; pointer-events:none; }
+  /* Only the rightmost 380 units of the illustration need repainting. */
+  .fragments {
+    display:none; position:absolute; top:0; right:0; width:calc(100% * 380 / 680);
+    height:100%; pointer-events:none;
+  }
   @media (prefers-reduced-motion:no-preference) {
+    .art[data-drifting] img { clip-path:url(#box-edge); }
+    .art[data-drifting] .still-pixels { display:none; }
+    .art[data-drifting] .fragments { display:block; }
     .trail { animation:route 2.7s linear infinite; }
     .label:is(:hover,:focus-visible) b::after {
       content:""; position:absolute; inset:0 0 auto; height:2px;
