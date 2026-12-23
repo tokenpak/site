@@ -15,9 +15,19 @@ function updateEstimate() {
     costs[i].textContent = '$' + cost.toFixed(4);
     bars[i].style.width = cost / Math.max(current, handoff) * 100 + '%';
   });
-  const choice = current < handoff ? 'Continuing' : 'Starting fresh';
-  const period = turns === 1 ? 'for the next turn' : 'over ' + turns + ' turns';
-  sim.querySelector('.verdict span').textContent = choice + ' costs less ' + period + '.';
+  const firstCheaper = curves[state].findIndex((cost, i) => cost > curves.fresh[i]) + 1;
+  const threshold = firstCheaper === 1
+    ? 'The handoff costs less from the first message.'
+    : firstCheaper
+      ? 'The handoff starts to cost less at message ' + firstCheaper + '.'
+      : 'The handoff never costs less over these messages.';
+  sim.querySelector('.threshold').textContent = threshold;
+  slider.setAttribute('aria-valuetext', turns + (turns === 1 ? ' message' : ' messages'));
+  const choice = current < handoff ? 'Keeping this chat' : 'Starting fresh';
+  const difference = Math.abs(current - handoff).toFixed(4);
+  sim.querySelector('.verdict span').textContent = current === handoff
+    ? 'Both options cost the same.'
+    : choice + ' costs $' + difference + ' less in total.';
   commands.forEach(el => { el.hidden = el.dataset.scenario !== state; });
 }
 

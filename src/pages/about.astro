@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Parcel from '../components/Parcel.astro';
 import CTASection from '../components/CTASection.astro';
 import { config } from '../lib/config';
 ---
-<BaseLayout title="About — TokenPak" description="How TokenPak helps developers carry project context between coding sessions and understand the cost of long conversations.">
+<BaseLayout title="About the TokenPak Protocol" description="Learn how TokenPak gives AI agents a shared format for context, spending limits, and request receipts.">
   <section class="mx-auto max-w-prose-wide px-6 pt-16 pb-8">
     <p class="eyebrow">About TokenPak</p>
-    <h1>Pick up where the last session left off.</h1>
+    <h1>Open infrastructure for AI agents.</h1>
     <p class="sub">Your agent has traced a bug to one function and ruled out two fixes. Tomorrow, a teammate takes over in a different editor. What should they bring into their first prompt?</p>
   </section>
   <section class="mx-auto max-w-prose-wide px-6 py-8">
@@ -17,7 +18,7 @@ import { config } from '../lib/config';
     </p>
     <p class="mt-4 max-w-prose text-tp-mute">
       TokenPak also helps you decide when a handoff is worth the effort. Keeping a thread with a warm cache can cost less for a quick follow-up.
-      With more turns ahead, a short handoff may be cheaper. <a href="/#how-it-works">Try a comparison</a>.
+      With more turns ahead, a short handoff may be cheaper. <a href="/#features">Try a comparison</a>.
     </p>
   </section>
   <section class="mx-auto max-w-prose-wide px-6 py-8">
@@ -39,6 +40,13 @@ import { config } from '../lib/config';
       Explore the <a href={config.github_repo}>source code</a>, <a href={config.cta_urls.read_docs}>protocol documentation</a>,
       and <a href={new URL('/tokenpak/registry',config.github_repo).href}>schema registry</a>.
     </p>
+  </section>
+  <section class="mx-auto max-w-prose-wide px-6 py-8 flex items-center gap-8 flex-wrap">
+    <Parcel compact />
+    <div class="flex-1 min-w-48">
+      <h2>Why a box?</h2>
+      <p class="mt-3 text-tp-mute">The box stands for a Pak. The pixels represent the parts of a project that move between tools. You choose which decisions, evidence, and next steps to carry forward.</p>
+    </div>
   </section>
   <CTASection heading="Try a project handoff" body="Start with an agent you already use. You’ll need Python 3.10 or later." />
 </BaseLayout>

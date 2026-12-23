@@ -5,9 +5,9 @@ import Icon from './Icon.astro';
 import github from '@lobehub/icons-static-svg/icons/github.svg?raw';
 
 const navItems = [
-  { label: 'Features', href: '/#features' },
   { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Releases', href: config.cta_urls.see_latest_release },
+  { label: 'Use cases', href: '/#use-cases' },
+  { label: 'Features', href: '/#features' },
   { label: 'Docs', href: config.cta_urls.read_docs, external: true },
   ...(config.feature_flags.show_product_page ? [{ label: 'Product', href: '/product', external:false }] : []),
   ...(config.feature_flags.show_paid_page ? [{ label: 'Pro', href:config.cta_urls.explore_pro, external:false }] : []),
@@ -40,12 +40,14 @@ const navItems = [
 </header>
 <script is:inline src="/site.js" defer></script>
 <style>
-  header { border-bottom:1px solid #ffffff17; position:relative; z-index:5; }
+  header { background:var(--tp-base); border-bottom:1px solid var(--tp-rule); position:relative; z-index:5; }
+  @media (min-height:660px) { header { position:sticky; top:0; } }
+  .primary { box-shadow:0 2px 0 #063b380d; }
   .bar, nav, .actions, a { display:flex; align-items:center; }
   .bar { height:82px; justify-content:space-between; }
   nav { gap:clamp(21px,2.8vw,42px); margin-left:4%; }
   .actions { gap:28px; }
-  a:not(.primary) { color:#c0c7cd; gap:5px; text-decoration:none; font-weight:480; font-size:.925rem; }
+  a:not(.primary) { color:var(--tp-ink); gap:5px; text-decoration:none; font-weight:510; font-size:.94rem; letter-spacing:-.013em; }
   a:not(.primary):hover { color:var(--tp-accent); }
   a.repo { gap:9px; color:var(--tp-ink); }
   .repo span:first-child { font-size:21px; }
@@ -63,7 +65,7 @@ const navItems = [
     .compact { display:block; }
     .compact nav {
       position:absolute; top:100%; left:0; right:0; padding:12px 5% 18px; display:grid; gap:0;
-      border-block:1px solid var(--tp-rule); background:var(--tp-paper); box-shadow:0 22px 24px #0007;
+      border-block:1px solid var(--tp-rule); background:var(--tp-base); box-shadow:0 22px 24px #003b4112;
     }
     .compact a { min-height:48px; font-size:1rem; }
     .actions { gap:10px; }

@@ -21,7 +21,7 @@ const highlights = [
   },
   {
     title: 'Agent integrations',
-    body: 'Launch Claude Code and Codex from the CLI, or connect through the Anthropic SDK, OpenAI SDK, or LiteLLM.',
+    body: 'Launch Claude Code, Codex, Google Antigravity CLI or Google Gemini CLI. You can also connect through the Anthropic SDK, OpenAI SDK or LiteLLM.',
   },
 ];
 ---
@@ -44,11 +44,11 @@ ${config.package_public} serve --profile balanced --stats-footer`}
       </CodeBlock>
     </div>
     <p class="mt-3 text-small text-tp-mute">
-      For pip, follow the <a href="/#start">three setup steps</a>. You can also run <code class="font-mono">{config.package_public} setup --start</code> for the
+      For pip, follow the <a href="/#start">setup instructions</a>. You can also run <code class="font-mono">{config.package_public} setup --start</code> for the
       guided setup wizard. The local proxy listens on
-      <code class="font-mono">127.0.0.1:8766</code> by default. Connect Claude Code with
-      <code class="font-mono">{config.package_public} claude</code> or Codex with
-      <code class="font-mono">{config.package_public} codex</code>.
+      <code class="font-mono">127.0.0.1:8766</code> by default. Follow the steps for <a href="/#claude">Claude Code</a> or <a href="/#codex">Codex</a>.
+      For Google tools, choose the launch command for <a href="/#antigravity">Antigravity CLI</a>
+      or <a href="/#gemini">Gemini CLI</a>.
     </p>
   </section>
 
@@ -76,5 +76,5 @@ ${config.package_public} serve --profile balanced --stats-footer`}
     </ul>
   </section>
 
-  <CTASection heading="Ready to run it?" body={`${config.package_public} runs entirely on your machine. Nothing to sign up for.`} />
+  <CTASection heading="Ready to run it?" body="Try the built-in demo without an AI account. Connected clients use your existing provider." />
 </BaseLayout>

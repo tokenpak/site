@@ -2,16 +2,18 @@
 import { config } from '../lib/config';
 ---
 <a class="brand" href="/" aria-label={config.brand_name}>
-  <svg aria-hidden="true" viewBox="0 0 34 34" width="34" height="34" fill="currentColor">
-    <path d="m17 1 16 8-16 8L1 9Z M1 16l4-2 12 6 12-6 4 2-16 8Z M1 23l4-2 12 6 12-6 4 2-16 8Z"/>
-  </svg>
-  <span>Token<span data-wordmark-accent>Pak</span></span>
+  <img src="/favicon.svg" width="43" height="40" alt="" />
+  <span>Token<span class="pak">Pak</span></span>
 </a>
 <style>
-  .brand { display:inline-flex; align-items:center; gap:9px; white-space:nowrap; text-decoration:none; color:var(--tp-ink); font-size:1.5rem; font-weight:670; letter-spacing:-.054em; line-height:1; }
-  .brand svg, [data-wordmark-accent] { color:var(--tp-accent); }
+  .brand { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; text-decoration:none; color:var(--tp-ink); font-size:1.62rem; font-weight:720; letter-spacing:-.056em; line-height:1; }
+  .pak { color:#00a1a7; }
+  @supports (background-clip:text) {
+    .pak { background:linear-gradient(#11decd 10%,#00babb 52%,#009da8 90%); background-clip:text; color:transparent; }
+  }
+  @media (forced-colors:active) { .pak { background:none; color:LinkText; } }
   @media (max-width:520px) {
     .brand { font-size:1.24rem; gap:6px; }
-    .brand svg { width:28px; }
+    .brand img { width:32px; }
   }
 </style>

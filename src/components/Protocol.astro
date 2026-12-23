@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { config } from '../lib/config';
+const parts = [
+  {icon:'box', name:'Context', headline:'Carry the work forward', body:'Choose the decisions, files, failed attempts, and open questions the next agent needs. Save them in a portable bundle called a Pak.'},
+  {icon:'shield', name:'Controls', headline:'Check before sending', body:'Estimate what a request could cost. Compare a shorter handoff with the full conversation and pause requests that exceed your limit.'},
+  {icon:'receipt', name:'Receipts', headline:'See what each agent used', body:'Check the model, response time, amount of text, and estimated cost in a local receipt. Compare requests to spot repeated work.'},
+] as const;
+---
+<section class="protocol" id="protocol" aria-labelledby="protocol-title">
+  <div class="wrap block-pad">
+    <p class="eyebrow">TokenPak Protocol (TPK)</p>
+    <div class="intro">
+      <h2 class="display" id="protocol-title">What travels in<br />a Pak?</h2>
+      <div>
+        <p class="sub">A Pak bundles the context an AI agent needs for a task. The TokenPak Protocol gives different tools a shared format for that context, the rules for using it and the record of each request.</p>
+        <a class="more" href={config.docs_base_url}>Read the documentation <Icon name="external" size={16} /></a>
+      </div>
+    </div>
+    <div class="parts">
+      {parts.map(part => (
+        <article>
+          <div class="kind"><Icon name={part.icon} size={22}/>{part.name}</div>
+          <h3>{part.headline}</h3>
+          <p>{part.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .protocol { background:var(--tp-paper); border-bottom:1px solid var(--tp-rule); }
+  .intro,.parts { display:grid; gap:6%; }
+  .intro { grid-template-columns:1fr 1fr; }
+  .sub { margin-top:0; max-width:55ch; }
+  .more { margin-top:15px; }
+  .parts { grid-template-columns:repeat(3,1fr); margin-top:52px; padding-top:36px; border-top:1px solid var(--tp-rule); }
+  .kind { display:flex; gap:10px; align-items:center; font:550 .79rem var(--mono); letter-spacing:.065em; text-transform:uppercase; color:var(--tp-accent); }
+  h3 { margin:17px 0 9px; font-size:clamp(1.2rem,1.72vw,1.53rem); }
+  article p { color:var(--tp-mute); line-height:1.58; }
+  @media(max-width:830px) {
+    .wrap { max-width:600px; }
+    .intro, .parts { grid-template-columns:100%; gap:24px; }
+    .parts { margin-top:30px; padding-top:30px; }
+    h3 { margin-top:10px; }
+  }
+</style>

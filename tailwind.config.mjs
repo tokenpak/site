@@ -7,16 +7,16 @@ export default {
       // exposes these values as CSS custom properties through theme(), so a
       // color is changed here and nowhere else.
       colors: {
-        'tp-base': '#070a0c',
-        'tp-ink': '#f5f8f9',
-        'tp-paper': '#0e1316',
-        'tp-charcoal': '#090e10',
-        'tp-accent': '#47f2cd',
-        'tp-signal-value': '#EDE085',
-        'tp-warn': '#F5A623',
+        'tp-base': '#fbfefd',
+        'tp-ink': '#09272e',
+        'tp-paper': '#effaf8',
+        'tp-charcoal': '#e1f5f2',
+        'tp-accent': '#006f70',
+        'tp-signal-value': '#1ce0d0',
+        'tp-warn': '#ff872e',
         'tp-danger': '#E5484D',
-        'tp-mute': '#a6b1b9',
-        'tp-rule': '#242c30',
+        'tp-mute': '#425d63',
+        'tp-rule': '#cce4e2',
       },
       fontFamily: {
         sans: [

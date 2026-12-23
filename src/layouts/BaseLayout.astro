@@ -9,7 +9,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'TokenPak is the local TokenPak Protocol (TPK) control plane for coding agents: automatic Session Reroute, pre-send TokenPakGuard, prompt-cache forensics, calibrated forecasting, and Knowledge Paks.' } = Astro.props;
+const { title, description = 'TokenPak is an open context protocol for AI agents. Share decisions between tools, manage spending, and track each request.' } = Astro.props;
 
 // Self-referential canonical + social-share metadata. Astro.site is set in
 // astro.config (https://tokenpak.ai), so these resolve to absolute URLs at
@@ -40,7 +40,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="theme-color" content="#070a0c" />
+    <meta name="theme-color" content="#fbfefd" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {/* Content Security Policy. Self-hosted scripts, no analytics, no
@@ -53,10 +53,10 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={canonical} />
-    <meta property="og:image" content={new URL('/context-stack.webp', Astro.site).href} />
-    <meta property="og:image:width" content="1536" />
-    <meta property="og:image:height" content="1024" />
-    <meta property="og:image:alt" content="TokenPak’s stack of glowing glass layers." />
+    <meta property="og:image" content={new URL('/agent-social.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The TokenPak box and its tracking label alongside the words “Pack every AI request before it ships.”" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />

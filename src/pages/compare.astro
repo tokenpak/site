@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { model } from '../lib/session-example';
 import { config } from '../lib/config';
+import Command from '../components/Command.astro';
 
 const diff = [
   {
@@ -99,11 +101,14 @@ const overlaps = [
   <section class="mx-auto max-w-prose-wide px-6 py-8">
     <h2>Compare session costs locally</h2>
     <p class="mt-2 text-body">
-      Use Claude Fable 5.2 pricing to simulate an expired cache and a change of topic. Both commands run offline. You can also <a href="/#how-it-works">try the interactive example</a>.
+      After <a href="/#start">installing TokenPak</a>, compare the same conversation with a warm or expired cache. Both commands use Claude Fable 5.2 pricing and run offline.
+      You can also <a href="/#features">try the interactive example</a>.
     </p>
-    <pre class="mt-4 rounded-card border border-tp-rule p-4 bg-tp-paper font-mono text-small overflow-x-auto" tabindex="0" role="region" aria-label="Quick-start commands"><code>uv tool install tokenpak
-tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired
-tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 95000 --cache warm --drift 0.85</code></pre>
+    <div class="mt-4 grid gap-3">
+      {['warm', 'expired'].map(state => (
+        <Command command={`${config.package_public} reroute simulate --model ${model} --history-tokens 80000 --cache ${state}`} />
+      ))}
+    </div>
     <p class="mt-4 text-small text-tp-mute">
       Or inspect your own live proxy sessions with <code class="font-mono">tokenpak cache-audit --hours 24</code>
       and <code class="font-mono">tokenpak reroute status --hours 24</code>.

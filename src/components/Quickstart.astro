@@ -1,63 +1,144 @@
 ---
 import { config } from '../lib/config';
+import { clients, guideUrl } from '../lib/clients';
 import Command from './Command.astro';
 import Icon from './Icon.astro';
 
 const pkg = config.package_public;
+const prompt = 'Prepare a handoff for the next AI agent. List confirmed decisions with source names and dates, exceptions that supersede earlier instructions, failed approaches and their evidence, and the next check. Flag any missing records or unresolved conflicts. Leave sensitive details out.';
 ---
-<section id="start" class="wrap block-pad">
-  <div>
-    <p class="eyebrow">Get started</p>
-    <h2 class="display">Run it locally.</h2>
-    <p class="sub">Use Python 3.10 or later in a virtual environment. Sign in to Claude Code or Codex as usual.</p>
-    <p class="sub">TokenPak runs on your machine. Requests go directly to your configured provider, and your provider’s usual charges apply.</p>
-    <a href={config.cta_urls.get_started} class="more">Full setup guide <Icon name="external" size={16} /></a>
+<section id="start" aria-labelledby="start-title" data-setup>
+  <span id="offline" class="target"></span>
+  {clients.map(({id}) => <span id={id} class="target"></span>)}
+  <div class="wrap block-pad start">
+    <div class="intro">
+      <p class="eyebrow">Get started</p>
+      <h2 class="display" id="start-title">Try it on your machine.</h2>
+      <p class="sub">Run a sample without an AI account or connect a tool you already use.</p>
+      <fieldset hidden>
+        <legend class="sr-only">Choose your setup</legend>
+        <label>
+          <input type="radio" name="client" value="offline" checked />
+          <Icon name="terminal" size={21} /> Offline demo
+        </label>
+        {clients.map(({id, label, icon}) => (
+          <label>
+            <input type="radio" name="client" value={id} />
+            <span aria-hidden="true" set:html={icon} />{label}
+          </label>
+        ))}
+      </fieldset>
+      <span class="sr-only" role="status" data-instructions></span>
+    </div>
+    <ol>
+      <li>
+        <h3>Install TokenPak</h3>
+        <p>Use Python 3.10 or newer in an active virtual environment.</p>
+        <Command command={`python -m pip install ${pkg}`} />
+      </li>
+      <li data-for="offline">
+        <h3>Run the offline demo</h3>
+        <p>The demo uses built-in sample data. It sends no requests to a model provider.</p>
+        <Command command={`${pkg} demo`} />
+        <div class="result">
+          <Icon name="box" size={22} />
+          <p><strong>What you’ll see</strong>A table compares the sample’s original and shortened token counts. Use a connected client to measure a real request.</p>
+        </div>
+      </li>
+      <li data-for="live">
+        <h3>Start tracking in terminal 1</h3>
+        <p>Leave this terminal open to see each request receipt.</p>
+        <Command command={`${pkg} serve --profile balanced --stats-footer`} />
+      </li>
+      <li data-for="live">
+        <h3>Open a client in terminal 2</h3>
+        <p>Activate the same environment in your project. Use your existing sign-in. Provider charges may apply.</p>
+        {clients.map(({id, label, command, guide}) => (
+          <div class="client" data-for={id}>
+            <h4>{label}</h4>
+            <Command command={`${pkg} ${command}`} label={`Copy launch command for ${label}`} />
+            <p>
+              {guide === 'gemini-cli' && 'Requires TokenPak 1.36 or later. '}
+              <a href={guideUrl(guide)}>{guide === 'gemini-cli' ? 'Gemini CLI' : label} guide <Icon name="external" size={14} /></a>
+            </p>
+          </div>
+        ))}
+        <p>Send a message and look for a receipt in terminal 1. Zero tokens saved is normal when TokenPak forwards your message unchanged.</p>
+        <details>
+          <summary>No receipt?</summary>
+          <p>Check that the proxy is running and your client says it’s using TokenPak. Run this in a shell in the same environment.</p>
+          <Command command={`${pkg} status`} />
+        </details>
+      </li>
+    </ol>
+    <div class="help">
+      <a href={config.cta_urls.get_started} class="more">Full setup guide <Icon name="external" size={16} /></a>
+      <a href="/compliance/privacy/" class="more">What stays local <Icon name="arrow" size={16} /></a>
+      <details>
+        <summary>Try a handoff without installing</summary>
+        <p>Ask your current agent for a plain-text summary. Check its references before sharing it with another tool.</p>
+        <Command command={prompt} label="Copy handoff prompt" />
+      </details>
+    </div>
   </div>
-  <ol>
-    <li>
-      <h3>Install TokenPak</h3>
-      <Command command={`pip install ${pkg}`} />
-    </li>
-    <li>
-      <h3>Start the proxy</h3>
-      <p>Leave this terminal running.</p>
-      <Command command={`${pkg} serve --profile balanced --stats-footer`} />
-    </li>
-    <li>
-      <h3>Launch your agent</h3>
-      <p>In a second terminal, activate the same environment. Choose one command.</p>
-      <div class="agents">
-        <Command command={`${pkg} claude`} />
-        <Command command={`${pkg} codex`} />
-      </div>
-      <p class="receipt">Send a request and check the first terminal for a receipt. Zero tokens saved is normal when TokenPak forwards your conversation unchanged.</p>
-    </li>
-  </ol>
 </section>
 <style>
-  section { display:grid; grid-template-columns:.85fr 1.15fr; align-items:start; gap:8%; }
-  .more { margin-top:26px; }
-  ol { counter-reset:step; }
+  section { position:relative; background:radial-gradient(ellipse at 10% 20%,#07535766,transparent 60%),var(--midnight);
+    color:#fff; --tp-mute:#bed6db; --tp-rule:#34535c; --tp-accent:var(--aqua-light); --focus-ring:var(--tp-accent); }
+  .eyebrow::before { color:var(--aqua); }
+  .target { position:absolute; top:0; scroll-margin-top:12px; }
+  .start { display:grid; grid-template-columns:.9fr 1.1fr; grid-template-rows:auto 1fr; align-items:start; column-gap:8%; row-gap:25px; }
+  .sub { max-width:36ch; }
+  fieldset:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:24px; }
+  label { display:flex; align-items:center; gap:9px; min-height:48px; padding:10px 13px; border-radius:9px; font-size:.92rem; border:1px solid #548086; cursor:pointer; line-height:1.3; }
+  label:first-of-type { grid-column:1/-1; }
+  label:hover { border-color:var(--tp-accent); }
+  label:has(:checked) { background:#09474a; border-color:var(--tp-accent); color:var(--aqua-light); }
+  label:has(:focus-visible) { outline:2px solid var(--focus-ring); outline-offset:2px; }
+  label span { font-size:1.3rem; }
+  label input { color-scheme:dark; order:1; flex:none; margin-left:auto; width:16px; height:16px; accent-color:var(--tp-accent); }
+  .help .more { margin-right:20px; }
+  details { margin-top:20px; border-top:1px solid var(--tp-rule); padding-top:18px; }
+  summary { cursor:pointer; font-size:.955rem; font-weight:530; }
+  summary::marker { color:var(--tangerine); }
+  .client { margin-block:16px; }
+  .client h4 { font-weight:570; font-size:.94rem; margin:0 0 6px; }
+  .client a { display:inline-flex; align-items:center; gap:5px; margin-block:5px; }
+  details p, details :global(.command) { margin-top:12px; }
+  .help :global(.command) { font:400 .945rem/1.5 "Geist Variable",sans-serif; }
+  .help :global(.command > span:first-child) { display:none; }
+  ol { grid-area:1 / 2 / span 2; counter-reset:step; }
   li { counter-increment:step; padding-left:48px; position:relative; }
   li::before {
     content:counter(step); display:grid; place-items:center; position:absolute; left:0; top:0;
     width:31px; height:31px; font:.88rem var(--mono); border-radius:50%; color:var(--tp-accent);
-    background:#0b1e1b; border:1px solid #205049;
+    background:#0a3a40; border:1px solid #1b9a98;
   }
-  li:not(:last-child)::after { content:""; position:absolute; width:1px; left:15px; top:31px; height:100%; background:var(--tp-rule); }
-  li + li { margin-top:32px; }
-  .receipt { margin-top:14px; }
+  li:has(~ li:not([hidden]))::after { content:""; position:absolute; width:1px; left:15px; top:31px; height:100%; border-left:1px dashed #457b7c; }
+  li + li { margin-top:30px; }
   h3 { line-height:31px; font-size:1.13rem; }
-  li p { font-size:.915rem; color:var(--tp-mute); margin-top:4px; }
-  li > :global(.command), .agents { margin-top:14px; }
-  .agents { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:1150px) {
-    section { gap:4%; }
+  li p, details p { font-size:.94rem; color:var(--tp-mute); line-height:1.6; }
+  li p { margin-top:4px; }
+  li > :global(.command) { margin-top:14px; }
+  .result { display:flex; gap:14px; margin-top:25px; border-top:1px dashed #43777a; padding-top:23px; color:var(--tp-accent); }
+  .result :global(svg) { flex:none; }
+  .result p { margin:0; }
+  .result :global(svg) { color:var(--tangerine); }
+  .result strong { display:block; color:white; font-weight:550; margin-bottom:4px; }
+  @media (max-width:1160px) {
+    .start { column-gap:4%; }
+    label { gap:6px; padding:9px; font-size:.86rem; }
     ol :global(.command) { gap:5px; font-size:.835rem; padding-left:10px; }
   }
-  @media (max-width:830px) { section { grid-template-columns:100%; gap:36px; } }
-  @media (max-width:580px), (min-width:831px) and (max-width:960px) {
-    .agents { grid-template-columns:100%; }
+  @media (max-width:830px) {
+    .start { grid-template-columns:100%; grid-template-rows:auto; max-width:600px; }
+    ol { grid-area:auto; }
+    .sub { max-width:none; }
     li { padding-left:40px; }
+    h3 { font-size:1.05rem; }
+  }
+  @media (max-width:450px), (min-width:831px) and (max-width:960px) {
+    label { font-size:.8rem; }
+    label span { font-size:1.05rem; }
   }
 </style>
