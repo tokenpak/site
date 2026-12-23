@@ -17,7 +17,11 @@ Use Node 20 and run `npm ci` followed by `npm run dev`. Run `npm run build` to v
 
 ## Homepage data
 
-The version badge reads `data/releases.json` and the integration links read `data/docs-links.json`. The launch examples use the package name in `data/product-config.json`. The font, artwork and icons ship with the site. The browser does not call the proxy or a model provider.
+The homepage uses the original box artwork in `src/assets/tokenpak.png`. The label and demo link both open the four-step fictional handoff. Selecting a client in the integration strip opens its setup instructions. The setup picker defaults to an offline demo and supports direct links to `#offline`, `#claude`, `#codex`, `#antigravity` and `#gemini`. Without JavaScript the page shows every step and command. The font, artwork and icons ship with the site. The browser does not call the proxy or a model provider.
+
+The release archive reads `data/releases.json`. Integration links and launch commands use `src/lib/clients.ts`, `data/docs-links.json` and the public package name in `data/product-config.json`.
+
+After a build, run `npm run preview`. In another terminal run `node scripts/check-journey.mjs http://127.0.0.1:4321/` using the preview address. The test uses Playwright with Chromium, Firefox and WebKit. To install the browsers, run `npx playwright install chromium firefox webkit`.
 
 The session comparison uses TokenPak 1.37.0 and Claude Fable 5.2. On December 21, 2026 the [current models](https://platform.claude.com/docs/en/models/overview) and [standard global text prices](https://platform.claude.com/docs/en/about-claude/pricing) matched the CLI catalog for this model. Per million tokens the example uses $8 input, $40 output, $10 for a five-minute cache write and $0.20 for a cache read.
 
@@ -28,7 +32,7 @@ tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cach
 tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired --json
 ```
 
-In `src/components/Simulator.astro`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. Check the model, token assumptions, version label, and all eight steps of the slider. These are example costs for one workload.
+In `src/lib/session-example.ts`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. The demo uses the first expired-cache row. Keep its illustrative budget between the two first-message prices. Check the model, token assumptions, version label, break-even message and all eight steps of the slider. These are example costs for one workload.
 
 ## Contributing
 

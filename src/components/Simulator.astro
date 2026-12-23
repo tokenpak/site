@@ -2,19 +2,9 @@
 import Command from './Command.astro';
 import Icon from './Icon.astro';
 import { config } from '../lib/config';
+import { curves, model, version } from '../lib/session-example';
 
-// Rebuild both turn_curve arrays together with --json (see README).
-const version = '1.37.0';
-const model = 'claude-fable-5-2';
-const curves = {
-  warm: [.0456, .09728, .14916, .20124, .25352, .306, .35868, .41156],
-  expired: [.908, .95968, 1.01156, 1.06364, 1.11592, 1.1684, 1.22108, 1.27396],
-  fresh: [.133, .16918, .20556, .24214, .27892, .3159, .35308, .39046],
-};
-const turns = 4;
-const current = curves.warm[turns - 1];
-const handoff = curves.fresh[turns - 1];
-const choice = current < handoff ? 'Continuing' : 'Starting fresh';
+const turns = 1;
 const states = ['warm', 'expired'];
 ---
 <div class="sim" data-curves={JSON.stringify(curves)}>
@@ -23,36 +13,37 @@ const states = ['warm', 'expired'];
     <span>Simulation</span>
   </div>
   <fieldset hidden>
-    <legend class="sr-only">Prompt cache state</legend>
+    <legend class="sr-only">Can the provider reuse earlier text?</legend>
     {states.map((state,i) => (
       <label>
-        <input class="sr-only" type="radio" name="cache" value={state} checked={i===0}/>
-        <span>{i===0 ? 'Warm cache' : 'Expired cache'}</span>
+        <input class="sr-only" type="radio" name="cache" value={state} checked={state==='expired'}/>
+        <span>{i===0 ? 'Can reuse text' : 'Can’t reuse text'}</span>
       </label>
     ))}
   </fieldset>
-  <label for="turns">Upcoming turns <span data-turns>{turns}</span></label>
-  <input hidden type="range" min="1" max={curves.warm.length} value={turns} id="turns" />
-  <noscript>Warm cache</noscript>
+  <label for="turns">Messages left to send <span data-turns>{turns}</span></label>
+  <input hidden type="range" min="1" max={curves.fresh.length} value={turns} id="turns" />
+  <noscript>Earlier text can’t be reused.</noscript>
   <div class="chart" aria-live="polite" aria-atomic="true">
-    {['Continue session', 'Start with a handoff'].map((label,i) => {
-      const cost = i ? handoff : current;
+    {['Keep this chat', 'Start with a handoff'].map((label,i) => {
+      const cost = (i ? curves.fresh : curves.expired)[turns-1];
       return (
         <div>
           <div class="row">{label} <strong>${cost.toFixed(4)}</strong></div>
-          <div class="track"><div class="bar" style={`width:${cost / Math.max(current, handoff) * 100}%`}></div></div>
+          <div class="track"><div class="bar" style={`width:${cost / curves.expired[turns-1] * 100}%`}></div></div>
         </div>
       );
     })}
-    <p class="verdict"><Icon name="check" size={17} /><span>{choice} costs less over {turns} turns.</span></p>
+    <p class="verdict"><Icon name="check" size={17} /><span>Starting fresh costs less for this message.</span></p>
+    <p class="threshold">With an expired cache, the handoff costs less from the first message.</p>
   </div>
-  <p class="note">Claude Fable 5.2 · TokenPak {version} · USD estimates as of Dec 21, 2026. The handoff includes 2,500 input tokens. Extra work to prepare it or recover context is excluded.</p>
+  <p class="note">80,000 tokens of history or a 2,500-token handoff. Estimates in USD for Claude Fable 5.2 using TokenPak {version} on Dec 21, 2026. Preparing a handoff or restoring missing context can add cost.</p>
   <details>
-    <summary>Reproduce this example</summary>
-    <p class="note">Run this command offline with TokenPak {version}. Read the row for the selected turn. The example uses 8,000 system tokens and assumes 400 input and 600 output tokens per turn.</p>
-    <p class="note">After the first turn, each request reuses the cached prompt and adds the previous answer and your next message as new input. These estimates use five-minute cache writes and assume the cache stays warm between turns.</p>
-    {states.map((state,i) => (
-      <div data-scenario={state} hidden={i>0}>
+    <summary>How these estimates were calculated</summary>
+    <p class="note">Run this offline with TokenPak {version} and check the row for the selected message. The example includes 8,000 system tokens, 400 new input tokens and 600 output tokens per turn.</p>
+    <p class="note">Only the first request changes with the setting above. After that, both chats reuse cached text, with five-minute cache writes. The model receives the previous answer and your next message as new input.</p>
+    {states.map(state => (
+      <div data-scenario={state} hidden={state!=='expired'}>
         <Command command={`${config.package_public} reroute simulate --model ${model} --history-tokens 80000 --cache ${state}`} />
       </div>
     ))}
@@ -60,24 +51,26 @@ const states = ['warm', 'expired'];
 </div>
 <script is:inline src="/simulation.js" defer></script>
 <style>
-  .sim { padding:clamp(21px,2.6vw,38px); background:var(--tp-base); border-radius:18px; border:1px solid #293735; font-size:.945rem; }
+  .sim { padding:clamp(21px,2.6vw,38px); background:white; border-radius:16px; border:1px solid var(--tp-rule); font-size:.945rem; box-shadow:0 15px 32px #00565f10; }
   .sim-title, h3, .row, .verdict, label[for] { display:flex; align-items:center; justify-content:space-between; gap:10px; }
   h3 { font-size:1.1rem; }
-  h3 :global(svg), .verdict, [data-turns] { color:var(--tp-accent); }
+  h3 :global(svg), [data-turns] { color:var(--tp-accent); }
+  .verdict { color:var(--success); }
   .sim-title > span { font:.76rem var(--mono); color:var(--tp-mute); }
-  fieldset:not([hidden]) { display:flex; background:#101618; padding:4px; border-radius:9px; margin-top:24px; }
+  fieldset:not([hidden]) { display:flex; background:var(--tp-paper); padding:4px; border-radius:9px; margin-top:24px; }
   fieldset label { flex:1; text-align:center; cursor:pointer; }
   label input + span { display:block; padding:8px; font-size:.89rem; border-radius:6px; color:var(--tp-mute); }
   label input:focus-visible + span { outline:2px solid var(--tp-accent); }
-  label input:checked + span { background:#223735; color:var(--tp-accent); }
+  label input:checked + span { background:var(--aqua); color:var(--tp-ink); box-shadow:0 1px 4px #08465a1a; font-weight:560; }
   label[for] { margin:21px 0 5px; }
-  [type=range] { width:100%; min-height:30px; margin:0; accent-color:var(--tp-accent); cursor:pointer; }
+  [type=range] { width:100%; min-height:40px; margin:0; accent-color:var(--tp-accent); cursor:pointer; }
   .chart { padding-top:22px; }
   .row strong { font:500 .925rem var(--mono); }
   .track { height:7px; background:var(--tp-paper); border-radius:6px; margin:9px 0 18px; }
-  .bar { border-radius:inherit; height:100%; background:#97adb7; transition:width .18s; }
-  .chart > div + div .bar { background:var(--tp-accent); }
+  .bar { border-radius:inherit; height:100%; background:var(--tangerine); transition:width .18s; }
+  .chart > div + div .bar { background:var(--turquoise); }
   .verdict { justify-content:start; font-weight:525; margin:24px 0 8px; }
+  .threshold { font-size:.91rem; line-height:1.5; margin-bottom:15px; }
   .note { font-size:.835rem; line-height:1.6; color:var(--tp-mute); }
   details { padding-top:16px; font-size:.85rem; }
   summary { cursor:pointer; }

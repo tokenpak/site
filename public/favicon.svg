@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="9" fill="#070a0c"/>
-  <path fill="#47f2cd" d="m20 4 16 8-16 8-16-8Z M4 19l4-2 12 6 12-6 4 2-16 8Z M4 26l4-2 12 6 12-6 4 2-16 8Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44">
+  <!-- A taped carton with the far edge dissolving into aqua pixels. -->
+  <path fill="#ffb457" d="M1 10 19 1l18 9-18 9z"/>
+  <path fill="#ec812d" d="M1 11.8 18.2 20.5V42L1 32.8z"/>
+  <path fill="#be581e" d="M20 20.5 37 11.8v7.4h-5v5.1h-5v5h4v7L20 42z"/>
+  <path fill="#ffe0a5" d="m7.7 13.35 18-9 4.6 2.3-18 9z"/>
+  <path fill="#ffd08a" d="m7.7 15.2 4.6 2.3v7.2l-2.3-2.3-2.3.1z"/>
+  <path fill="#009eaa" d="M28.4 25.7h4v4h-4zm4.5 6.1h3.6v3.6h-3.6z"/>
+  <path fill="#00c9c4" d="M33.6 20.7h5.2v5.2h-5.2zm5.5-7.3h3.7v3.7h-3.7zm1.3 14h3.4v3.4h-3.4z"/>
+  <path fill="#37e6d0" d="M35.4 27.4h2.7v2.7h-2.7zm8.4-7.9h3v3h-3zm-5.1 16h2.6v2.6h-2.6z"/>
 </svg>

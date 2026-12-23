@@ -2,94 +2,126 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Integrations from '../components/Integrations.astro';
+import Protocol from '../components/Protocol.astro';
+import Journey from '../components/Journey.astro';
+import UseCases from '../components/UseCases.astro';
 import Icon from '../components/Icon.astro';
 import Simulator from '../components/Simulator.astro';
 import Quickstart from '../components/Quickstart.astro';
-import { config } from '../lib/config';
 
 const features = [
-  { icon:'stack', title:'Handoff Paks', body:'Pack your task, decisions, and open questions into a portable record. Bring it into a new session or share it with a teammate.' },
-  { icon:'shield', title:'TokenPakGuard', body:'Set a cap for one request or a whole session. TokenPak can pause a request before it reaches your provider.' },
-  { icon:'cache', title:'Cache insights', body:'See which prompts hit the cache and what changed when they missed, down to a new tool or a system prompt edit.' },
-  { icon:'route', title:'Session Reroute', body:'Compare the cost of continuing a thread with starting fresh. See how many turns it takes for a handoff to pay off.' },
-  { icon:'forecast', title:'Spend forecasts', body:'Estimate the cost and duration of the next request from past sessions. New models show “learning” until there’s enough history.' },
-  { icon:'log', title:'Local request history', body:'Review token counts, latency, and estimated costs on your machine. See cache reuse separately from optional compression.' },
+  {
+    icon: 'stack', name: 'Vault search',
+    title: 'Where did we record that decision?',
+    body: 'Index project notes and files on your computer. Search for the original decision or failed test, then choose what to bring into another session. A file that was never indexed or shared still needs to be supplied.',
+  },
+  {
+    icon: 'box', name: 'Paks & the TokenPak Protocol',
+    title: 'Can I take my work to another tool?',
+    body: 'A Pak carries the parts you choose, like a project brief, decisions, and open questions. The TokenPak Protocol (TPK) defines a shared format for that information. Compatible tools know where to find the details, so you can switch tools without rewriting the brief.',
+  },
+  {
+    icon: 'forecast', name: 'Forecast',
+    title: 'What could my next request cost?',
+    body: 'Get an estimate of cost and wait time before you send. Forecast uses past requests when available and relies on defaults when there’s little history. Compare the estimate with your receipt afterward.',
+  },
+  {
+    icon: 'shield', name: 'TokenPakGuard',
+    title: 'Can I put a limit on spending?',
+    body: 'Set an optional spending limit for one request or an entire session. TokenPak can pause a request on your computer if it’s likely to cross that limit. You decide whether to shorten it or let it through.',
+  },
+  {
+    icon: 'receipt', name: 'Stats footer & receipts',
+    title: 'How do I know what I used?',
+    body: 'Turn on the stats footer to see a short summary in the TokenPak terminal after each request. Your local receipts let you check the model, text volume, response time, and estimated cost later. Your provider handles the final bill.',
+  },
+  {
+    icon: 'cache', name: 'Cache insights',
+    title: 'Why am I paying for the same text again?',
+    body: 'Your provider may reuse part of a recent request. See how much it reused and investigate what changed when reuse dropped. A tiny change near the start of your instructions can make a long, repeated section cost more.',
+  },
+  {
+    icon: 'file', name: 'Prompt preview & compression',
+    title: 'Can I see what would be removed?',
+    body: 'TokenPak forwards conversations unchanged by default. When you choose to shorten a prompt, preview the edits locally. Check that names, exceptions, and instructions are intact before using the shorter version.',
+  },
+  {
+    icon: 'route', name: 'Session Reroute',
+    title: 'When does a fresh start pay off?',
+    body: 'A new chat has a setup cost. Reroute compares that cost with keeping the full conversation and estimates how many more messages it takes for a handoff to cost less. You can review the recommendation before you change sessions.',
+  },
+  {
+    icon: 'lock', name: 'Local storage',
+    title: 'Where does my information go?',
+    body: 'TokenPak runs on your computer and keeps its request records there. When you use a connected tool, your requests still go to your chosen AI provider. Check the contents of a Pak before you share it.',
+  },
 ] as const;
 ---
 <BaseLayout
-  title="TokenPak — Context and spend controls for AI coding agents"
-  description="Carry context across sessions, inspect cache usage, and set spending limits with TokenPak, an open-source local proxy for Claude Code, Codex, and AI SDKs."
+  title="TokenPak — AI context logistics for agents"
+  description="An open protocol for AI agents to share context across tools and sessions. Carry decisions forward, set spending limits, and inspect request receipts."
 >
   <Hero />
   <Integrations />
-  <section id="features" class="wrap block-pad">
-    <p class="eyebrow">Features</p>
-    <h2 class="display">Inside TokenPak</h2>
-    <p class="sub intro">Keep using your usual coding agent. TokenPak runs between the agent and your model provider, right on your machine.</p>
-    <div class="features">
-      {features.map(({icon,title,body}) => (
-        <article>
-          <Icon name={icon} size={26} />
-          <h3>{title}</h3>
-          <p>{body}</p>
-        </article>
-      ))}
-    </div>
-    <details class="pak">
-      <summary>What’s in a Pak, and where does the TokenPak Protocol fit?</summary>
-      <p>A Pak (Portable AI Knowledge) is a bundle of context you can reuse. The TokenPak Protocol (TPK) defines its format so different tools can read it.</p>
-      <p>For example, a teammate taking over a bug fix could start with this handoff.</p>
-      <ul>
-        <li><strong>Task</strong> · Fix duplicate receipts after checkout.</li>
-        <li><strong>Finding</strong> · Retrying a payment sends the same email twice.</li>
-        <li><strong>Next check</strong> · Replay the retry test and confirm only one email is sent.</li>
-      </ul>
-      <a href="/about/">Learn more about handoffs</a>
-    </details>
-    <a class="more" href="/compare/">Compare with other tools <Icon name="arrow" size={17} /></a>
-  </section>
-  <section id="how-it-works">
-    <div class="wrap block-pad example">
+  <Journey />
+  <Protocol />
+  <UseCases />
+  <section id="features" class="wrap block-pad" aria-labelledby="features-title">
+    <div class="split">
       <div>
-        <p class="eyebrow">How it works</p>
-        <h2 class="display">Keep the thread<br />or start fresh?</h2>
-        <p class="sub">TokenPak sits between your agent and your provider. Before a request goes out, it can compare the cost of sending the full history with sending a short handoff.</p>
-        <p class="sub">Try an 80,000-token conversation. Change the cache state and the number of turns you expect to need.</p>
-        <a href={config.cta_urls.read_docs} class="more">Read the docs <Icon name="external" size={16} /></a>
+        <p class="eyebrow">Session Reroute</p>
+        <h2 id="features-title" class="display">Keep the session<br />or start fresh?</h2>
+        <p class="sub">A quick follow-up can cost less in the same chat if your AI can still reuse earlier messages. For a longer task, a new chat with a short handoff may be cheaper.</p>
+        <p class="sub">Change whether the model can reuse earlier text. Move the slider to see the total cost over the next few messages.</p>
       </div>
       <Simulator />
+    </div>
+    <div class="split questions">
+      <div>
+        <p class="eyebrow">Features</p>
+        <h2 class="display">Inside TokenPak.</h2>
+        <p class="sub">Start with local tracking. Add the tools you need to find past work, reduce repetition, and decide what can go out.</p>
+        <a class="more" href="/compare/">Compare tools <Icon name="arrow" size={17} /></a>
+      </div>
+      <div>
+        {features.map(({icon,name,title,body}, i) => (
+          <details open={i === 0}>
+            <summary><Icon name={icon} size={22} /><span><small>{name}</small>{title}</span><Icon name="plus" size={18} /></summary>
+            <p>{body}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
   <Quickstart />
 </BaseLayout>
 <style>
-  .intro { max-width:62ch; }
-  .pak { margin-top:20px; border-bottom:1px solid var(--tp-rule); padding-bottom:18px; }
-  .pak summary { cursor:pointer; padding:8px 0; font-weight:540; }
-  .pak summary:hover, .pak summary::marker { color:var(--tp-accent); }
-  .pak p, .pak ul { max-width:72ch; color:var(--tp-mute); margin:10px 0 16px; }
-  .pak ul { padding:8px 18px; border-left:2px solid var(--tp-accent); }
-  .pak li + li { margin-top:6px; }
-  .pak strong { font-weight:560; color:var(--tp-ink); }
-  .features {
-    margin-top:42px; display:grid; grid-template-columns:repeat(3,1fr);
-    border:1px solid var(--tp-rule); border-radius:16px; gap:1px; overflow:hidden;
-    background:var(--tp-rule);
+  .split { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:9%; }
+  .sub { max-width:41ch; }
+  strong { color:var(--tp-ink); font-weight:600; }
+  .questions { align-items:start; margin-top:clamp(65px,7vw,115px); padding-top:clamp(65px,7vw,115px); border-top:1px solid var(--tp-rule); }
+  .more { margin-top:26px; }
+  @media (min-width:831px) { .questions > div:first-child { position:sticky; top:110px; } }
+  details { border-bottom:1px solid var(--tp-rule); }
+  summary {
+    display:flex; cursor:pointer; list-style:none; gap:16px; align-items:center;
+    font-size:1.135rem; font-weight:550; letter-spacing:-.022em; padding-block:21px;
   }
-  article { background:var(--tp-charcoal); padding:clamp(24px,2.6vw,40px); }
-  article :global(svg) { color:var(--tp-accent); }
-  h3 { margin:23px 0 9px; font-weight:560; font-size:1.3rem; }
-  article p { font-size:.98rem; color:var(--tp-mute); }
-  .more { margin-top:28px; }
-  #how-it-works { background:linear-gradient(110deg,#0b1414,#0c1012); border-block:1px solid var(--tp-rule); }
-  .example { display:grid; grid-template-columns:.85fr 1.15fr; align-items:center; gap:8%; }
-  @media (max-width:950px) {
-    .features { grid-template-columns:1fr 1fr; }
-    .example { gap:4%; }
-  }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover, small { color:var(--tp-accent); }
+  summary :global(svg) { flex:none; }
+  summary :global(svg:first-child) { color:var(--tp-accent); }
+  summary :global(svg:last-child) { margin-left:auto; transition:transform .2s; }
+  details[open] summary :global(svg:last-child) { transform:rotate(45deg); }
+  small { display:block; font-size:.825rem; font-weight:595; letter-spacing:0; margin-bottom:3px; }
+  details p { margin:6px 20px 23px 38px; color:var(--tp-mute); line-height:1.62; }
+  @media (max-width:1000px) { .split { gap:4%; } }
   @media (max-width:830px) {
-    .example { grid-template-columns:100%; gap:32px; }
+    .wrap { max-width:600px; }
+    .split { grid-template-columns:100%; gap:29px; }
     .sub { max-width:none; }
+    summary { font-size:1rem; gap:11px; }
+    details p { margin-left:33px; margin-right:0; }
+    .more { margin-top:15px; }
   }
-  @media (max-width:600px) { .features { grid-template-columns:1fr; margin-top:26px; } }
 </style>

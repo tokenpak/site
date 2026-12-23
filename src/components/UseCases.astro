@@ -1,0 +1,136 @@
+---
+const cases = [
+  {
+    audience: 'Research teams',
+    heading: 'Keep sources attached to conclusions.',
+    body: 'A research agent finds two versions of a study. A writing agent has the first draft but missed the correction that changed the conclusion.',
+    steps: [
+      ['Vault search', 'Find the original study and its correction in your indexed notes. Check which figures changed.'],
+      ['Knowledge Pak', 'Include the revised figure, both source references, and the reason the earlier number was rejected.'],
+      ['Review', 'Give the Pak to the writing agent and compare its citation with the corrected study.'],
+    ],
+    outcome: 'The writer can trace a claim back to the right source without repeating the research.',
+    art: 'brief',
+  },
+  {
+    audience: 'AI product teams',
+    heading: 'Explain a sudden jump in model costs.',
+    body: 'You run the same 60 evaluation prompts after every model update. Halfway through a run, each request starts costing more.',
+    steps: [
+      ['Receipts', 'Compare the model, input size, and estimated cost before and after the jump.'],
+      ['Cache insights', 'Check how much text the provider reused. In this example, a new timestamp at the top of each prompt changed the shared instructions.'],
+      ['Preview and verify', 'Move changing details below the shared instructions, preview the revised prompt, then compare the next few receipts.'],
+    ],
+    outcome: 'You can test one change before paying to rerun the entire evaluation.',
+    art: 'cost',
+  },
+  {
+    audience: 'Engineering teams',
+    heading: 'Keep long agent runs within budget.',
+    body: 'A coding agent is stuck in a loop. Each retry sends more logs, even though the same test keeps failing.',
+    steps: [
+      ['Forecast', 'Estimate the next request from recent runs. Check how much of your session budget remains.'],
+      ['TokenPakGuard', 'Set a spending cap so a request that would go over budget can pause for review.'],
+      ['Session Reroute', 'Compare keeping the thread with starting fresh. Carry the failing test, attempted fixes, and next check into a smaller Pak.'],
+    ],
+    outcome: 'You choose whether to retry, switch agents, or stop before sending another costly request.',
+    art: 'guard',
+  },
+];
+---
+<section id="use-cases" aria-labelledby="cases-title">
+  <div class="wrap block-pad">
+    <p class="eyebrow">Use cases</p>
+    <h2 id="cases-title" class="display">How teams use TokenPak</h2>
+    <div class="examples">
+      {cases.map(({audience, heading, body, art, steps, outcome}) => (
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 152 105" width="135" height="94" fill="none" stroke="#0c424b" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+            {art === 'brief' && (
+              <>
+                <path fill="#00b4a8" d="M14 30 51 19l12 9 44-13v60L14 95z"/>
+                <path fill="#fffdfa" d="M29 37 83 8l24 50-54 28z"/>
+                <path fill="#fffdfa" d="M41 30 98 7l18 51-57 25z"/>
+                <path d="m55 36 34-14M58 43l26-11"/>
+                <path fill="#49dfd1" d="m14 95 17-44 94-25-18 49z"/>
+                <path fill="#a2f9eb" d="m78 54 22-5-4 10-22 5z"/>
+                <path stroke="var(--tangerine)" d="M17 12v10m-5-5h10m94-5h6m-3-3v6"/>
+              </>
+            )}
+            {art === 'cost' && (
+              <>
+                <rect x="9" y="19" width="107" height="69" rx="7" fill="#49dfd1"/>
+                <rect x="15" y="13" width="107" height="69" rx="7" fill="#fffdfa"/>
+                <path d="M16 29h105M25 21h1m6 0h1m6 0h1"/>
+                <path d="M28 43h76M28 57h76M28 71h76" stroke="#c9ecea"/>
+                <path d="M28 65h14l8-4 13 2 10-15 8 4 12-15 12 6v27H28Z" fill="#a2f9eb" stroke="none"/>
+                <path d="M28 65h14l8-4 13 2 10-15 8 4 12-15 12 6" stroke="var(--tp-accent)" stroke-width="3"/>
+                <circle cx="94" cy="37" r="3" fill="var(--tangerine)"/>
+                <circle cx="113" cy="74" r="20" fill="#00b4a8"/>
+                <circle cx="110" cy="72" r="19" fill="#a2f9eb"/>
+                <path d="M116 65c-8-5-16 1-9 5l6 2c9 5-1 10-9 6m6-17v21" stroke-width="2"/>
+              </>
+            )}
+            {art === 'guard' && (
+              <>
+                <path fill="#49dfd1" d="m57 8 41 14v25q0 29-41 48Q16 76 16 47V22Z"/>
+                <path fill="#fffdfa" d="m57 17 32 11v19q0 23-32 39-32-16-32-39V28Z"/>
+                <path fill="#a2f9eb" d="m57 10 40 14v23q0 28-40 47Z" stroke="none"/>
+                <path d="m39 48 13 13 24-27" stroke-width="5" stroke="var(--tp-accent)"/>
+                <path d="M84 80h40m-30-9h39m-23-10h20" stroke="var(--tp-accent)" stroke-width="2"/>
+                <circle cx="119" cy="71" r="4" fill="var(--tangerine)"/>
+              </>
+            )}
+            <path fill="var(--tangerine)" stroke="none" d="M127 19h6v6h-6zm11 7h4v4h-4zm-13 5h3v3h-3zm8-19h3v3h-3z"/>
+          </svg>
+          <p class="audience">{audience}</p>
+          <h3>{heading}</h3>
+          <p class="scenario">{body}</p>
+          <div>
+            <details>
+              <summary>See the workflow<span class="sr-only"> for {audience}</span></summary>
+              <ol>
+                {steps.map(([name,action]) => <li><strong>{name}</strong>{action}</li>)}
+              </ol>
+            </details>
+            <p class="outcome">{outcome}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section { background:var(--tp-paper); border-block:1px solid var(--tp-rule); }
+  .examples { display:grid; grid-template-columns:repeat(3,1fr); margin-top:54px; }
+  article { padding-inline:clamp(25px,3.8vw,60px); border-left:1px solid var(--tp-rule); }
+  article:first-child { padding-left:0; border:0; }
+  article:last-child { padding-right:0; }
+  @media (min-width:831px) {
+    article { display:grid; grid-template-rows:subgrid; grid-row:span 5; }
+  }
+  svg { display:block; margin:0 0 27px -7px; }
+  @media (prefers-reduced-motion:no-preference) {
+    article:has(details[open]) > svg { animation:lift .34s ease-out; }
+    @keyframes lift { 45% { transform:translateY(-6px) rotate(-4deg); } }
+  }
+  .audience { color:var(--tp-accent); font-weight:580; font-size:.9rem; }
+  h3 { font-size:clamp(1.35rem,2.02vw,1.89rem); line-height:1.2; letter-spacing:-.036em; margin:11px 0 15px; max-width:19ch; }
+  .scenario, li { color:var(--tp-mute); line-height:1.58; }
+  details { margin-top:18px; }
+  summary { cursor:pointer; font-size:.96rem; font-weight:570; color:var(--tp-accent); }
+  summary:hover { text-decoration:underline; text-underline-offset:4px; }
+  li { font-size:.9375rem; margin-top:14px; }
+  li strong { display:block; font-weight:600; color:var(--tp-ink); }
+  .outcome { margin-top:22px; border-top:1px dashed var(--tp-rule); padding-top:17px; font-size:.98rem; font-weight:530; line-height:1.55; }
+  @media (max-width:830px) {
+    .wrap { max-width:600px; }
+    .examples { grid-template-columns:100%; margin-top:32px; }
+    article { padding:26px 0; border:0; border-top:1px solid var(--tp-rule); }
+    article:first-child { padding-top:0; }
+    article:last-child { padding-bottom:0; }
+    svg { width:92px; height:64px; margin-bottom:15px; }
+
+    h3 { margin:6px 0 9px; max-width:none; }
+  }
+</style>

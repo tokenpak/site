@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import box from '../assets/tokenpak.png';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const size = compact
+  ? { width:152, height:152, loading:'lazy' as const }
+  : {
+      widths:[440, 720, 1000, 1254],
+      sizes:'(max-width: 830px) min(98vw, 540px), min(48vw, 700px)',
+      quality:87, loading:'eager' as const, fetchpriority:'high' as const,
+    };
+---
+<div class:list={['parcel', { compact }]}>
+  <Image src={box} {...size} alt="A tangerine TokenPak box dissolving into aqua pixels" />
+  <Image src={box} {...size} class="pixels" alt="" aria-hidden="true" />
+</div>
+<style>
+  .parcel {
+    position:absolute; width:95%; left:-2%; top:-4%; mix-blend-mode:multiply;
+    mask-image:radial-gradient(ellipse 64% 63%,#000 78%,transparent 100%);
+  }
+  .compact { position:relative; width:152px; left:auto; top:auto; }
+  img { display:block; width:100%; height:auto; filter:saturate(1.22) hue-rotate(-5deg); }
+  /* Both layers share the same responsive asset. Follow the steps in the pixel trail. */
+  .pixels {
+    position:absolute; inset:0; pointer-events:none;
+    filter:hue-rotate(130deg) saturate(1.25);
+    clip-path:polygon(
+      59% 0,100% 0,100% 100%,61% 100%,61% 75%,58% 75%,58% 70%,56% 70%,
+      56% 66%,58% 66%,58% 63%,56% 63%,56% 58%,58% 58%,58% 56%,55% 56%,
+      55% 52%,53% 52%,53% 49%,55% 49%,55% 47%,54% 47%,54% 44%,52% 44%,
+      52% 40%,54% 40%,54% 38%,52% 38%,52% 35%,54% 35%,54% 31%,56% 31%,
+      56% 29%,57% 29%,57% 26%,58% 26%,58% 24%,59% 24%,59% 21%,60% 21%,60% 19%,59% 19%
+    );
+    mask-image:linear-gradient(to bottom,black 76%,transparent 85%);
+  }
+</style>

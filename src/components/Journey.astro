@@ -1,0 +1,239 @@
+---
+import Icon from './Icon.astro';
+import { curves, budget } from '../lib/session-example';
+import claude from '@lobehub/icons-static-svg/icons/claude.svg?raw';
+
+const limit = '$' + budget.toFixed(2);
+const records = [
+  { source: 'Trial policy', detail: '14 days. Keep all existing chats.' },
+  { source: 'Codex notes', detail: 'Prompt and FAQ edits both failed.' },
+  { source: 'Test log', detail: 'New chats use v3. Older chats still use v2.' },
+];
+---
+<section id="how-it-works" class="wrap journey" aria-labelledby="journey-title">
+  <article class="ticket" id="agent-demo" data-journey>
+    <div class="heading">
+      <h2 class="eyebrow" id="journey-title">TPK-0001 · Agent demo</h2>
+      <div class="progress" hidden aria-hidden="true">
+        <span data-count></span>
+        <div class="track"><span><img src="/favicon.svg" alt="" width="24" height="22" /></span></div>
+      </div>
+    </div>
+    <div data-page id="example-0" data-next="Find the missing clues">
+      <div class="story">
+        <h3>One question. Two answers.</h3>
+        <p>Codex tried two fixes for your AI assistant’s conflicting answers. You switch to Claude Code, but it only sees the bug report. How will it know what already failed?</p>
+      </div>
+      <div class="scene">
+        <h4><Icon name="chat" size={19} />Bug report</h4>
+        <blockquote>“How long is the free trial?”</blockquote>
+        <dl>
+          <div><dt>New conversation</dt><dd>14 days</dd></div>
+          <div><dt>Older conversation</dt><dd>30 days</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div data-page id="example-1" data-next="Compare costs">
+      <div class="story">
+        <h3>Pass along the evidence.</h3>
+        <p>Search your files in TokenPak’s Vault. Put the three clues in a Handoff Pak for Claude Code.</p>
+        <p class="feedback" data-evidence role="status">Try removing a source to see what the next agent would miss.</p>
+      </div>
+      <div class="scene">
+        <h4><Icon name="box" size={20} />Handoff Pak</h4>
+        <fieldset>
+          <legend class="sr-only">Sources to share with Claude Code</legend>
+          {records.map(({ source, detail }) => (
+            <label>
+              <input type="checkbox" checked disabled />
+              <span><strong>{source}</strong>{detail}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+    </div>
+    <div data-page id="example-2" data-next="See the agent’s plan">
+      <div class="story">
+        <h3>Check the spending limit.</h3>
+        <p>Compare the first request with and without a Pak. In this example, the model can’t reuse earlier text and your limit is {limit}.</p>
+        <p class="feedback" data-budget role="status">Within budget. The Pak carries all three clues.</p>
+      </div>
+      <div class="scene">
+        <h4><Icon name="route" size={20} />Request forecast</h4>
+        <fieldset>
+          <legend class="sr-only">Choose what to send</legend>
+          <label>
+            <input type="radio" name="path" value="history" disabled />
+            <span><strong>Full chat</strong>80,000 tokens</span>
+            <b>${curves.expired[0].toFixed(4)}</b>
+          </label>
+          <label>
+            <input type="radio" name="path" value="handoff" checked disabled />
+            <span><strong>Handoff Pak</strong>2,500 tokens</span>
+            <b>${curves.fresh[0].toFixed(4)}</b>
+          </label>
+        </fieldset>
+        <div class="limit"><Icon name="shield" size={16} />TokenPakGuard · {limit} limit</div>
+      </div>
+    </div>
+    <div data-page id="example-3" data-next="Replay demo">
+      <div class="story">
+        <h3>Pick up where Codex left off.</h3>
+        <p>Claude Code has the rule, the failed fixes and the test log. It can now check the older policy without repeating the work.</p>
+        <a class="more" href="#features">Compare longer chats <Icon name="arrow" size={17}/></a>
+      </div>
+      <div class="scene">
+        <div class="delivery"><Icon name="check" size={16} />Pak delivered</div>
+        <h4><span aria-hidden="true" set:html={claude} />Claude Code · Next step</h4>
+        <p class="result">“Older conversations still use policy v2. I’ll test loading v3 without clearing any messages, then check that both chats say 14 days.”</p>
+        <div class="receipt"><Icon name="receipt" size={17} />First request estimate <b>${curves.fresh[0].toFixed(4)}</b></div>
+      </div>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" class="back" aria-label="Previous step" title="Previous step" disabled>
+        <Icon name="arrow" size={18} />
+      </button>
+      <button type="button" class="next primary"><span></span><Icon name="arrow" size={18} /></button>
+    </div>
+    <span class="sr-only" role="status" aria-atomic="true" data-announce></span>
+  </article>
+  <p class="caption">Simulated handoff · Claude Fable 5.2 estimates · No AI requests</p>
+</section>
+<script is:inline src="/journey.js" defer></script>
+<style>
+  .journey { padding-block:clamp(38px,5.2vw,82px); max-width:1100px; }
+  .ticket {
+    --pad:clamp(27px,3.6vw,50px);
+    border-radius:19px; border:1px solid var(--tp-rule); background:white;
+    box-shadow:0 12px 35px #0748420d,0 2px 6px #07484208;
+    transition:border-color .2s, box-shadow .2s;
+    scroll-margin-top:32px;
+  }
+  .ticket[data-ready] {
+    display:grid; grid-template-columns:54% 46%; grid-template-rows:auto 1fr auto;
+    grid-template-areas:"head scene" "story scene" "controls scene"; cursor:pointer;
+  }
+  .ticket:not([data-ready]) { padding:var(--pad); }
+  .ticket:not([data-ready]) .scene { border-radius:12px; }
+  [data-page] { display:contents; }
+  /* Share the same grid cells so changing steps never moves the buttons. */
+  [data-page][aria-hidden=true] > * { visibility:hidden; }
+  .heading, .progress, .controls, h4, dl div, label, .limit, .receipt { display:flex; align-items:center; }
+  .heading { grid-area:head; padding:calc(var(--pad) * .8) var(--pad) 0; justify-content:space-between; gap:10px; }
+  .eyebrow { margin:0; }
+  .progress { gap:18px; white-space:nowrap; font:500 .76rem var(--mono); color:var(--tp-mute); }
+  .track { position:relative; width:76px; margin:0 12px 0 6px; height:3px; background:var(--tp-rule); }
+  .track::before { content:""; display:block; width:var(--progress); height:100%; background:var(--turquoise); transition:width .35s ease; }
+  .track::after { content:""; position:absolute; right:-3px; top:-2px; width:7px; height:7px; background:var(--tangerine); }
+  .track span { position:absolute; z-index:1; width:24px; background:white; left:var(--progress); top:50%; transform:translate(-50%,-50%); transition:left .35s ease; }
+  .delivery {
+    display:inline-flex; align-items:center; gap:5px; align-self:flex-start; margin:0 0 21px;
+    padding:4px 9px; font:600 .76rem/1.3 var(--mono); letter-spacing:.07em; text-transform:uppercase;
+    border:2px solid currentColor; border-radius:5px; color:var(--aqua-light); transform:rotate(-3deg);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-page][aria-hidden=false] .delivery { animation:stamp .35s ease-out; }
+    @keyframes stamp {
+      from { opacity:0; transform:scale(1.45) rotate(-10deg); }
+      66% { opacity:1; transform:scale(.93) rotate(-2deg); }
+    }
+  }
+  .story { grid-area:story; align-self:center; padding:24px var(--pad); }
+  h3 { font-size:clamp(1.85rem,2.8vw,2.6rem); line-height:1.1; letter-spacing:-.044em; font-weight:620; }
+  .story p { margin-top:14px; line-height:1.55; color:var(--tp-mute); text-wrap:pretty; }
+  .story a { margin-top:14px; }
+  .story .feedback { font-size:.92rem; font-weight:530; color:var(--tp-accent); margin-top:10px; }
+  .story .feedback[data-warning] { color:#974000; }
+  .story .feedback:not([data-warning]) { color:var(--success); }
+  .scene {
+    grid-area:scene; display:flex; flex-direction:column; justify-content:center;
+    min-width:0; padding:32px var(--pad); border-radius:0 18px 18px 0;
+    --focus-ring:var(--aqua-light); color:#f3ffff;
+    background:radial-gradient(ellipse at 90% 0%,#007f7b66,transparent 75%),
+               radial-gradient(#82fff21a 1px,transparent 1px) 0 0 / 16px 16px,var(--midnight);
+  }
+  h4 { gap:10px; color:var(--aqua-light); font:500 .805rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px; }
+  h4 span { font-size:1.18rem; color:var(--tangerine); }
+  blockquote { font-size:clamp(1.28rem,1.8vw,1.6rem); letter-spacing:-.032em; font-weight:550; }
+  dl { margin-top:20px; }
+  dl div { justify-content:space-between; gap:10px; padding:13px 0; border-top:1px dashed #3c676c; }
+  dt, .limit, .receipt { color:#c3dcdc; font-size:.94rem; }
+  dd { color:var(--aqua-light); font-size:1.22rem; font-weight:600; letter-spacing:-.022em; }
+  dl div:last-child dd { color:var(--tangerine); }
+  label {
+    gap:13px; padding:9px 13px; background:#0b252f; border:1px solid #3c676c; border-radius:9px;
+    font-size:.87rem; line-height:1.42; color:#c3dcdc; cursor:pointer;
+  }
+  label + label { margin-top:8px; }
+  input { width:17px; height:17px; flex:none; cursor:pointer; accent-color:var(--aqua-light); }
+  label:has(:checked) { background:#0c4144; border-color:#16adab; }
+  label:hover { border-color:var(--aqua-light); }
+  label strong { display:block; color:white; font-size:.95rem; font-weight:580; }
+  b { font:500 1rem var(--mono); margin-left:auto; color:var(--aqua-light); }
+  [value=history] ~ b { color:var(--tangerine); }
+  .limit, .receipt { gap:8px; margin-top:16px; font-size:.85rem; }
+  .receipt { padding-top:16px; border-top:1px dashed #3c676c; }
+  .result { font-size:1.13rem; line-height:1.55; letter-spacing:-.012em; }
+  .controls { grid-area:controls; gap:12px; padding:0 var(--pad) calc(var(--pad) * .8); }
+  .controls button { min-height:46px; }
+  .next { padding-inline:19px; font-size:.95rem; gap:10px; }
+  .back { display:grid; place-items:center; border:1px solid var(--tp-rule); width:46px; border-radius:9px; color:var(--tp-accent); }
+  .back :global(svg) { transform:rotate(180deg); }
+  .back:hover:enabled { border-color:var(--turquoise); }
+  .back:disabled { cursor:default; opacity:.45; }
+  [hidden] { display:none; }
+  .caption { text-wrap:balance; margin-top:15px; color:var(--tp-mute); text-align:center; font-size:.81rem; }
+  @media (hover:hover) {
+    .ticket[data-ready]:hover { border-color:#50c5b9; box-shadow:0 15px 40px #07484216; }
+    .ticket[data-ready]:hover:not(:has(label:hover,.back:hover)) .next :global(svg) { transform:translateX(3px); }
+  }
+  @media (max-width:1000px) {
+    .ticket { --pad:25px; }
+    .track { width:46px; }
+  }
+  @media (max-width:830px) {
+    .journey { max-width:575px; }
+    .ticket { --pad:clamp(17px,5vw,26px); }
+    .ticket[data-ready] {
+      grid-template-columns:100%; grid-template-rows:auto auto 1fr auto;
+      grid-template-areas:"head" "story" "scene" "controls";
+    }
+    .heading { padding-top:var(--pad); }
+    .eyebrow { font-size:.7rem; letter-spacing:.08em; }
+    .story { padding-block:18px; align-self:start; }
+    .story p { margin-top:9px; font-size:.94rem; line-height:1.48; }
+    .story .feedback { font-size:.86rem; margin-top:7px; }
+    h3 { font-size:1.7rem; }
+    .scene { margin:0 10px; padding:19px 16px; border-radius:12px; }
+    h4 { font-size:.735rem; margin-bottom:11px; }
+    dl { margin-top:14px; }
+    dt { font-size:.885rem; }
+    dl div { padding-block:10px; }
+    label { padding:7px 10px; gap:10px; font-size:.8rem; }
+    label strong { font-size:.885rem; }
+    .result { font-size:1.02rem; }
+    .controls { padding:16px var(--pad); gap:10px; }
+    .next { flex:1; min-width:0; padding-inline:9px; }
+    .caption { font-size:.77rem; }
+  }
+  @media (max-width:520px) {
+    .track { width:36px; }
+    .delivery { margin:0 0 14px; font-size:.68rem; }
+  }
+  @media (max-width:400px) {
+    .eyebrow { font-size:.64rem; letter-spacing:.055em; }
+    .heading .eyebrow::before { display:none; }
+    .progress { gap:11px; font-size:.68rem; }
+    .track { width:28px; }
+    .track span { width:21px; }
+  }
+  @media (max-width:370px) {
+    .ticket { --pad:14px; }
+    .scene { padding:16px 12px; margin:0 6px; }
+    h3 { font-size:1.55rem; }
+    .next, b { font-size:.83rem; }
+    .controls { gap:7px; padding:12px; }
+    .limit, .receipt { font-size:.76rem; gap:5px; }
+    .caption { font-size:.7rem; }
+  }
+</style>
