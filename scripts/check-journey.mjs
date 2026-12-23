@@ -29,8 +29,21 @@ export async function checkJourney(browser, url) {
   assert.equal(await $('.art .pixels').count(), 0);
   assert.ok(await $('.progress .track img').evaluate(img => img.naturalWidth > 0 && img.src === document.querySelector('header .brand img').src));
   const trail = $('.art .trail');
+  const fragments = $('.art .fragments');
+  const stillPixels = $('.art .still-pixels');
   assert.equal(await trail.evaluate(el => getComputedStyle(el).animationName), 'none');
+  await fragments.waitFor({ state:'hidden' });
+  assert.ok(await stillPixels.isVisible());
+  assert.equal(await hero.evaluate(img => getComputedStyle(img).clipPath), 'none');
   await page.emulateMedia({ reducedMotion:'no-preference' });
+  await fragments.waitFor({ state:'visible' });
+  assert.ok(await stillPixels.isHidden());
+  assert.match(await hero.evaluate(img => getComputedStyle(img).clipPath), /#box-edge/);
+  assert.ok(await fragments.evaluate(async canvas => {
+    const before = canvas.toDataURL();
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    return canvas.toDataURL() !== before;
+  }), 'The detached pixels drift between frames');
   const loop = await trail.evaluateHandle(el => el.getAnimations()[0]);
   assert.ok(await loop.evaluate(a => a?.effect.getTiming().iterations === Infinity && a.playState === 'running'));
   await $('.art .label').hover();
@@ -38,6 +51,9 @@ export async function checkJourney(browser, url) {
   await loop.dispose();
   await page.emulateMedia({ reducedMotion:'reduce' });
   assert.equal(await trail.evaluate(el => getComputedStyle(el).animationName), 'none');
+  await fragments.waitFor({ state:'hidden' });
+  assert.ok(await stillPixels.isVisible());
+  assert.equal(await hero.evaluate(img => getComputedStyle(img).clipPath), 'none');
   await $('[data-nav] summary').click();
   await page.keyboard.press('Escape');
   assert.equal(await $('[data-nav] nav').isVisible(), false);
@@ -138,6 +154,8 @@ export async function checkJourney(browser, url) {
 
   const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:740}});
   await plain.goto(url);
+  assert.ok(await plain.locator('.still-pixels').isVisible());
+  assert.equal(await plain.locator('.art img').evaluate(img => getComputedStyle(img).clipPath), 'none');
   assert.equal(await plain.locator('[data-page] h3:visible').count(),4);
   assert.deepEqual(await plain.locator('.client code:visible').allTextContents(), Object.values(launch));
   assert.equal(await plain.locator('[data-copy]:visible').count(),0);
