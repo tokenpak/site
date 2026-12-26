@@ -34,4 +34,12 @@ function updateEstimate() {
 slider.hidden = false;
 sim.querySelector('fieldset').hidden = false;
 sim.addEventListener('input', updateEstimate);
+document.querySelector('[data-compare]')?.addEventListener('click', event => {
+  const state = event.currentTarget.dataset.compare;
+  const option = sim.querySelector('input[value="' + state + '"]');
+  if (!option) return;
+  option.checked = true;
+  slider.value = slider.min;
+  updateEstimate();
+});
 updateEstimate();

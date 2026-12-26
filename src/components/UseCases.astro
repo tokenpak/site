@@ -26,7 +26,7 @@ const cases = [
   },
   {
     audience: 'Engineering teams',
-    heading: 'Keep long agent runs within budget.',
+    heading: 'Catch an expensive retry.',
     body: 'A coding agent is stuck in a loop. Each retry sends more logs, even though the same test keeps failing.',
     steps: [
       ['Forecast', 'Estimate the next request from recent runs. Check how much of your session budget remains.'],
@@ -41,7 +41,7 @@ const cases = [
 <section id="use-cases" aria-labelledby="cases-title">
   <div class="wrap block-pad">
     <p class="eyebrow">Use cases</p>
-    <h2 id="cases-title" class="display">How teams use TokenPak</h2>
+    <h2 id="cases-title" class="display">Three ways to use TokenPak</h2>
     <div class="examples">
       {cases.map(({audience, heading, body, art, steps, outcome}) => (
         <article>
