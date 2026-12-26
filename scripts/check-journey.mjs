@@ -78,41 +78,76 @@ export async function checkJourney(browser, url) {
     assert.ok(Math.abs(progress - index / 3) < .05, 'Parcel matches the current demo step');
     await checkWidth();
   };
+  const curves = JSON.parse(await $('[data-curves]').getAttribute('data-curves'));
+  const amount = cost => '$' + cost.toFixed(4);
+  const warm = $('[name=demo-cache][value=warm]');
+  const expired = $('[name=demo-cache][value=expired]');
+  const detected = $('[data-sample] input');
+  const full = $('[value=history]');
+  const pak = $('[value=handoff]');
+  const back = $('.ticket .back');
+  const limit = Number(await $('.ticket').getAttribute('data-limit'));
+  assert.ok(curves.expired[0] > limit && curves.fresh[0] < limit && curves.warm[0] < curves.fresh[0]);
   await step(0);
+  assert.ok(await expired.isChecked());
+  assert.deepEqual(await $('#example-0 b').allTextContents(), [amount(curves.warm[0]), amount(curves.expired[0])]);
   await next.press('Enter');
   await step(1);
-  const sources = $('.ticket input[type=checkbox]');
-  assert.ok(await sources.first().evaluate(el => document.activeElement === el));
-  for (const source of await sources.all()) {
-    await source.uncheck();
-    assert.ok(await $('[data-evidence][data-warning]').count());
-    await source.check();
-  }
-  await sources.first().uncheck();
+  assert.ok(await detected.evaluate(el => document.activeElement === el));
+  await detected.press('Space');
+  assert.ok(await $('[data-blocked]').isVisible());
+  assert.ok(await $('[data-brief]').isHidden());
+  assert.match(await next.textContent(), /clean example/);
+  await next.click();
+  await step(1);
+  assert.ok(await $('[data-brief]').isVisible());
+  assert.ok(await $('[data-blocked]').isHidden());
   await next.click();
   await step(2);
-  assert.equal(await $('.ticket input[type=checkbox]:checked').count(), 3);
-  const [full, pak] = (await $('#example-2 b').allTextContents()).map(value => Number(value.slice(1)));
-  const limit = Number((await $('.limit').textContent()).match(/\$([\d.]+)/)[1]);
-  assert.ok(full > limit && pak < limit, 'Only the Pak should fit the demo budget');
-  await $('[value=history]').check();
+  await full.check();
   assert.match(await $('[data-budget]').textContent(), /Paused/);
   await next.press('Space');
+  await step(2);
+  assert.ok(await pak.isChecked());
+  await next.click();
   await step(3);
-  assert.match(await $('#example-3 .result').textContent(), /14 days/);
-  await $('.ticket .back').click();
-  assert.equal(await $('[value=handoff]').isChecked(), true);
+  assert.equal(await $('[data-estimate]').textContent(), amount(curves.fresh[0]));
+  assert.match(await $('[data-route]').textContent(), /Fresh/);
+  await back.click();
+  assert.ok(await pak.isChecked());
   await next.click();
   await $('#example-3 a').click();
   assert.equal(hash(), '#features');
+  assert.deepEqual(await $('.chart strong').allTextContents(), await $('#example-2 b').allTextContents());
+  await $('#turns').fill('5');
   await $('.watch').click();
   await step(0);
 
+  // The cheaper choice reverses when the provider can reuse the history.
+  await warm.check();
+  await next.click();
+  await next.click();
+  await step(2);
+  assert.equal(await $('[data-history]').textContent(), amount(curves.warm[0]));
+  await full.check();
+  assert.match(await $('[data-budget]').textContent(), /Within budget/);
+  await next.click();
+  await step(3);
+  assert.equal(await $('[data-estimate]').textContent(), amount(curves.warm[0]));
+  assert.match(await $('[data-route]').textContent(), /Same/);
+  await $('[data-compare]').click();
+  assert.equal(await $('#turns').inputValue(), '1');
+  assert.ok(await $('.sim [value=warm]').isChecked());
   assert.deepEqual(await $('.chart strong').allTextContents(), await $('#example-2 b').allTextContents());
-  const curves = JSON.parse(await $('[data-curves]').getAttribute('data-curves'));
+  await next.click();
+  await step(0);
+  assert.ok(await expired.isChecked());
+  assert.ok(await pak.isChecked());
+  assert.ok(!(await detected.isChecked()));
+
   await $('.sim details summary').click();
   for (const state of ['warm', 'expired']) {
-    await $('input[value=' + state + '] + span').click();
+    await $('.sim input[value=' + state + '] + span').click();
     assert.match(await $('[data-scenario]:visible code').textContent(), new RegExp('--cache ' + state + '$'));
     assert.match(await $('.threshold').textContent(), state === 'warm' ? /message 7/ : /first message/);
     for (let i=0; i<8; i++) {
@@ -148,6 +183,9 @@ export async function checkJourney(browser, url) {
   for (const width of [320,360,390,520,680,768,831,960,1101,1161,1280,1440,1920]) {
     await page.setViewportSize({width,height:850});
     await checkWidth();
+    assert.ok(await $('.ticket b').evaluateAll(prices => prices.every(price =>
+      price.offsetHeight < 2 * parseFloat(getComputedStyle(price).fontSize)
+    )), 'Demo prices must fit on one line at ' + width + 'px');
   }
   assert.deepEqual(errors, []);
   await page.close();
@@ -157,6 +195,9 @@ export async function checkJourney(browser, url) {
   assert.ok(await plain.locator('.still-pixels').isVisible());
   assert.equal(await plain.locator('.art img').evaluate(img => getComputedStyle(img).clipPath), 'none');
   assert.equal(await plain.locator('[data-page] h3:visible').count(),4);
+  assert.ok(await plain.locator('[data-brief]').isVisible());
+  assert.ok(await plain.locator('[data-blocked]').isHidden());
+  assert.ok(await plain.locator('[data-sample]').isHidden());
   assert.deepEqual(await plain.locator('.client code:visible').allTextContents(), Object.values(launch));
   assert.equal(await plain.locator('[data-copy]:visible').count(),0);
   await plain.close();

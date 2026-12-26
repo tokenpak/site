@@ -17,7 +17,11 @@ Use Node 20 and run `npm ci` followed by `npm run dev`. Run `npm run build` to v
 
 ## Homepage data
 
-The homepage uses the original box artwork in `src/assets/tokenpak.png`. The label and demo link both open the four-step fictional handoff. Selecting a client in the integration strip opens its setup instructions. The setup picker defaults to an offline demo and supports direct links to `#offline`, `#claude`, `#codex`, `#antigravity` and `#gemini`. Without JavaScript the page shows every step and command. The font, artwork and icons ship with the site. The browser does not call the proxy or a model provider.
+The homepage uses the original box artwork in `src/assets/tokenpak.png`. The label and demo link both open a four-step checkout debugging example. Visitors can compare cache states, simulate a detected credential, try a request limit and inspect a sample receipt. The comparison link carries the selected cache state into the calculator. The browser does not inspect real chats, write a Pak or call a model provider.
+
+The demo, roadmap and status line example use the published release list in `src/lib/releases.ts` to label v1.38 as a preview until the stable 1.38.0 release appears. The [release log](https://github.com/tokenpak/tokenpak/blob/main/docs/release-log/v1.38.0.md) describes the handoff check and approval rules. Automatic recall remains a roadmap goal.
+
+Selecting a client in the integration strip opens its setup instructions. The setup picker defaults to an offline demo and supports direct links to `#offline`, `#claude`, `#codex`, `#antigravity` and `#gemini`. Without JavaScript the page shows every step and command. The font, artwork and icons ship with the site.
 
 The release archive reads `data/releases.json`. Integration links and launch commands use `src/lib/clients.ts`, `data/docs-links.json` and the public package name in `data/product-config.json`.
 
@@ -32,7 +36,7 @@ tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cach
 tokenpak reroute simulate --model claude-fable-5-2 --history-tokens 80000 --cache expired --json
 ```
 
-In `src/lib/session-example.ts`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. The demo uses the first expired-cache row. Keep its illustrative budget between the two first-message prices. Check the model, token assumptions, version label, break-even message and all eight steps of the slider. These are example costs for one workload.
+In `src/lib/session-example.ts`, use `turn_curve[].continue_cum_usd` for each cache state and confirm that the two `cold_start_cum_usd` arrays still match before updating the shared fresh-session estimates. The demo uses both first-message rows. Keep the warm-cache estimate below the handoff estimate, and the demo limit between the handoff and expired-cache estimates. Check the model, token assumptions, version label, break-even message and all eight steps of the slider. These are example costs for one workload.
 
 ## Contributing
 

@@ -24,3 +24,7 @@ export function publishedReleases(): ReleaseEntry[] {
     .filter((r) => !r.prerelease)
     .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 }
+
+// The site syncs published releases separately from the product's Git tags.
+export const release138 = publishedReleases().find(r => r.version === '1.38.0');
+export const label138 = release138 ? 'v1.38' : 'v1.38 preview';

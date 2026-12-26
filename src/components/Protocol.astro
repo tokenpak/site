@@ -1,20 +1,30 @@
 ---
 import Icon from './Icon.astro';
 import { config } from '../lib/config';
+import { label138, release138 } from '../lib/releases';
 const parts = [
-  {icon:'box', name:'Context', headline:'Carry the work forward', body:'Choose the decisions, files, failed attempts, and open questions the next agent needs. Save them in a portable bundle called a Pak.'},
-  {icon:'shield', name:'Controls', headline:'Check before sending', body:'Estimate what a request could cost. Compare a shorter handoff with the full conversation and pause requests that exceed your limit.'},
-  {icon:'receipt', name:'Receipts', headline:'See what each agent used', body:'Check the model, response time, amount of text, and estimated cost in a local receipt. Compare requests to spot repeated work.'},
+  {
+    icon:'receipt', name:'Available now', headline:'See where the tokens went',
+    body:'Check a local receipt for the model, token counts, and estimated cost. See how much input your provider reused and set a limit for the next request.',
+  },
+  {
+    icon:'shield', name:label138, headline:'Know what you’re approving',
+    body:'In v1.38, a one-time approval applies only to the request you reviewed. If the connection breaks after a request may have arrived, the proxy leaves the retry decision to you.',
+  },
+  {
+    icon:'box', name:'On the roadmap', headline:'Resume without repeating yourself',
+    body:'We’re exploring how a new session could automatically recall a project decision, check that it still applies, and use it only where you’ve given permission.',
+  },
 ] as const;
 ---
 <section class="protocol" id="protocol" aria-labelledby="protocol-title">
   <div class="wrap block-pad">
-    <p class="eyebrow">TokenPak Protocol (TPK)</p>
+    <p class="eyebrow">Product roadmap</p>
     <div class="intro">
-      <h2 class="display" id="protocol-title">What travels in<br />a Pak?</h2>
+      <h2 class="display" id="protocol-title">What carries over<br />to the next chat?</h2>
       <div>
-        <p class="sub">A Pak bundles the context an AI agent needs for a task. The TokenPak Protocol gives different tools a shared format for that context, the rules for using it and the record of each request.</p>
-        <a class="more" href={config.docs_base_url}>Read the documentation <Icon name="external" size={16} /></a>
+        <p class="sub">A Handoff Pak is a short brief for your next session. Include the decision, the evidence behind it, and the next test. The TokenPak Protocol gives compatible tools a shared format for that brief.</p>
+        <a class="more" href={release138 ? `/releases/${release138.version}/` : config.github_repo + '/blob/main/docs/release-log/v1.38.0.md'}>Read the v1.38 notes <Icon name={release138 ? 'arrow' : 'external'} size={16} /></a>
       </div>
     </div>
     <div class="parts">

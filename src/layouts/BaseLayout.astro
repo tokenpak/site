@@ -9,7 +9,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'TokenPak is an open context protocol for AI agents. Share decisions between tools, manage spending, and track each request.' } = Astro.props;
+const { title, description = 'TokenPak runs locally with your coding agent. Compare request costs, set spending limits, and carry key decisions into a fresh session.' } = Astro.props;
 
 // Self-referential canonical + social-share metadata. Astro.site is set in
 // astro.config (https://tokenpak.ai), so these resolve to absolute URLs at
@@ -56,7 +56,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
     <meta property="og:image" content={new URL('/agent-social.png', Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The TokenPak box and its tracking label alongside the words “Pack every AI request before it ships.”" />
+    <meta property="og:image:alt" content="The TokenPak box and its tracking label alongside the words “Keep the context. Control the cost.”" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />

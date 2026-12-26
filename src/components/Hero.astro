@@ -12,13 +12,13 @@ const accents = [
 <section class="hero" aria-labelledby="headline">
   <div class="wrap stage">
     <div class="intro">
-      <p class="eyebrow">The open logistics layer for AI context</p>
-      <h1 id="headline">Pack every AI<br />request before<br /><span>it ships.</span></h1>
-      <p class="lead">Your AI can resend the same files and chat history with every message. TokenPak helps you choose what to carry forward, set a spending limit and see what each request costs.</p>
+      <p class="eyebrow">Open-source controls for coding agents</p>
+      <h1 id="headline">Keep the context.<br /><span>Control the cost.</span></h1>
+      <p class="lead">TokenPak runs on your machine. See how much of your chat the model reuses, estimate the next request’s cost, and set spending limits. When you start fresh, take the key decisions with you.</p>
       <div class="actions">
         <a href="#start" class="primary">Get started <Icon name="arrow" size={20} /></a>
         <a class="watch" href="#how-it-works" data-step-link>
-          <Icon name="play" size={17} /> Try the agent demo
+          <Icon name="play" size={17} /> Try the demo
         </a>
       </div>
     </div>
@@ -85,7 +85,7 @@ const accents = [
   .stage { position:relative; min-height:clamp(545px,47.6vw,696px); display:flex; align-items:center; padding-block:clamp(58px,5vw,82px); }
   .intro { position:relative; z-index:1; }
   .eyebrow { color:var(--tp-accent); font-size:clamp(.65rem,.86vw,.8rem); letter-spacing:.112em; font-weight:550; margin:0 0 26px; }
-  h1 { font-size:clamp(3.05rem,5.9vw,5.38rem); letter-spacing:-.054em; line-height:1.035; font-weight:640; margin-left:-.04em; }
+  h1 { font-size:min(5.45vw,4.88rem); letter-spacing:-.054em; line-height:1.065; font-weight:640; margin-left:-.04em; }
   h1 span { color:var(--turquoise); }
   .lead { color:var(--tp-mute); font-size:clamp(1.05rem,1.36vw,1.21rem); max-width:min(39vw,555px); line-height:1.55; letter-spacing:-.012em; margin-top:25px; }
   .actions, .watch { display:flex; align-items:center; }
@@ -145,7 +145,7 @@ const accents = [
     .stage { flex-direction:column; padding:50px 0 10px; }
     .intro { width:min(100%,560px); }
     .eyebrow { font-size:clamp(.56rem,2.43vw,.745rem); letter-spacing:.085em; margin-bottom:20px; }
-    h1 { font-size:clamp(2.48rem,12.05vw,4.9rem); }
+    h1 { font-size:min(10.55vw,4.4rem); }
     .lead { max-width:100%; font-size:clamp(1rem,3.9vw,1.15rem); margin-top:19px; }
     .actions { margin-top:24px; gap:10px; }
     .art { position:relative; left:auto; top:auto; width:min(105%,555px); transform:none; margin-top:24px; }

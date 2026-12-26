@@ -8,6 +8,7 @@ import UseCases from '../components/UseCases.astro';
 import Icon from '../components/Icon.astro';
 import Simulator from '../components/Simulator.astro';
 import Quickstart from '../components/Quickstart.astro';
+import { label138 } from '../lib/releases';
 
 const features = [
   {
@@ -28,12 +29,13 @@ const features = [
   {
     icon: 'shield', name: 'TokenPakGuard',
     title: 'Can I put a limit on spending?',
-    body: 'Set an optional spending limit for one request or an entire session. TokenPak can pause a request on your computer if it’s likely to cross that limit. You decide whether to shorten it or let it through.',
+    body: 'Set a limit for one request or an entire session. When a request pauses for approval, you can cancel it or let it through. Hard limits still apply. In versions before v1.38, look for Spend Guard.',
   },
   {
     icon: 'receipt', name: 'Stats footer & receipts',
     title: 'How do I know what I used?',
-    body: 'Turn on the stats footer to see a short summary in the TokenPak terminal after each request. Your local receipts let you check the model, text volume, response time, and estimated cost later. Your provider handles the final bill.',
+    body: 'Your local receipt shows the model, token counts, response time, and estimated cost of a recorded request. Your provider determines the final bill.',
+    preview: 'Choose what appears in the terminal footer, including whether you’re using a subscription or an API key.',
   },
   {
     icon: 'cache', name: 'Cache insights',
@@ -53,13 +55,13 @@ const features = [
   {
     icon: 'lock', name: 'Local storage',
     title: 'Where does my information go?',
-    body: 'TokenPak runs on your computer and keeps its request records there. When you use a connected tool, your requests still go to your chosen AI provider. Check the contents of a Pak before you share it.',
+    body: 'TokenPak keeps receipts on your computer. Requests you send through the local proxy still go to your chosen model provider. Review the contents of a Pak before sharing it, just as you would a project file.',
   },
 ] as const;
 ---
 <BaseLayout
-  title="TokenPak — AI context logistics for agents"
-  description="An open protocol for AI agents to share context across tools and sessions. Carry decisions forward, set spending limits, and inspect request receipts."
+  title="TokenPak — Context and cost controls for coding agents"
+  description="Keep the context. Control the cost. Compare AI request estimates, set spending limits, and carry key decisions into a fresh chat with open-source tools that run locally."
 >
   <Hero />
   <Integrations />
@@ -70,9 +72,9 @@ const features = [
     <div class="split">
       <div>
         <p class="eyebrow">Session Reroute</p>
-        <h2 id="features-title" class="display">Keep the session<br />or start fresh?</h2>
-        <p class="sub">A quick follow-up can cost less in the same chat if your AI can still reuse earlier messages. For a longer task, a new chat with a short handoff may be cheaper.</p>
-        <p class="sub">Change whether the model can reuse earlier text. Move the slider to see the total cost over the next few messages.</p>
+        <h2 id="features-title" class="display">What if you need<br />a few more turns?</h2>
+        <p class="sub">Reusing a cached chat can make a quick follow-up cheaper. Over several messages, a short handoff can pull ahead.</p>
+        <p class="sub">Try the same 80,000-token chat from the demo. Change the cache setting and move the slider to see when the estimates cross.</p>
       </div>
       <Simulator />
     </div>
@@ -80,14 +82,15 @@ const features = [
       <div>
         <p class="eyebrow">Features</p>
         <h2 class="display">Inside TokenPak.</h2>
-        <p class="sub">Start with local tracking. Add the tools you need to find past work, reduce repetition, and decide what can go out.</p>
+        <p class="sub">Start with a local receipt. Then check why a request cost more, set a limit, or find the decision you need for the next session.</p>
         <a class="more" href="/compare/">Compare tools <Icon name="arrow" size={17} /></a>
       </div>
       <div>
-        {features.map(({icon,name,title,body}, i) => (
+        {features.map((feature, i) => (
           <details open={i === 0}>
-            <summary><Icon name={icon} size={22} /><span><small>{name}</small>{title}</span><Icon name="plus" size={18} /></summary>
-            <p>{body}</p>
+            <summary><Icon name={feature.icon} size={22} /><span><small>{feature.name}</small>{feature.title}</span><Icon name="plus" size={18} /></summary>
+            <p>{feature.body}</p>
+            {'preview' in feature && <p><strong>{label138}</strong> · {feature.preview} Run <code>tokenpak statusline</code> to customize it.</p>}
           </details>
         ))}
       </div>
